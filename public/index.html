@@ -1,5 +1,4 @@
 <title>Sheba AI</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Sheba AI — Bangla assistant for Bangladesh government services: NID correction, lost NID, e-passport. Answers cite official and published sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,6 +141,30 @@ table.cmp td.bad{background:var(--stamp-soft);color:var(--stamp);font-weight:600
 table.cmp td.good{background:var(--seal-soft);color:var(--seal);font-weight:600}
 .fix{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-top:6px}
 .fix s{color:var(--stamp)} .fix b{color:var(--seal)}
+.src.official{border-color:var(--seal);color:var(--seal)}
+.cite{white-space:nowrap}.cite .src{font-size:.7rem;padding:0 6px;margin-left:2px}
+.journey{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:j}
+.journey li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;color:var(--muted);font-size:.92rem}
+.journey li::before{counter-increment:j;content:counter(j);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 .8rem var(--f-display);border:1.5px solid var(--line);background:var(--sheet)}
+.journey li.done{color:var(--ink)}.journey li.done::before{content:"✓";background:var(--seal);border-color:var(--seal);color:#fff}
+.journey li.cur{color:var(--ink);font-weight:600}.journey li.cur::before{border-color:var(--seal);color:var(--seal)}
+.badge{display:inline-block;font:600 .75rem var(--f-display);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.badge.ok{background:var(--seal-soft);color:var(--seal)}.badge.bad{background:var(--stamp-soft);color:var(--stamp)}
+.badge.mid{background:var(--paper);color:var(--muted);border:1px solid var(--line)}.badge.warn{background:#FFF3D6;color:#7A5300}
+@media (prefers-color-scheme:dark){.badge.warn{background:#3A2E12;color:#F2C46B}}
+.level{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;margin:8px 0;border:1px solid var(--line)}
+.level.human,.level.blocked{background:var(--stamp-soft);border-color:var(--stamp)}.level.ok{background:var(--seal-soft);border-color:var(--seal)}
+.level ul{margin:4px 0 0;padding-left:1.2em;font-size:.88rem}
+.cf{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.cf.high{background:var(--seal)}.cf.medium{background:#D49A1E}.cf.low{background:var(--stamp)}
+.dec{border-top:1px solid var(--line);padding:10px 0 4px}
+.dec .q{font-weight:600;margin-bottom:4px}
+.dec label{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;margin:3px 0;cursor:pointer}
+.dec input[type=radio]{margin-top:6px;accent-color:var(--seal)}
+.dec input[type=text]{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit;background:var(--paper);color:var(--ink);min-width:0;width:100%}
+.form dd.pending{color:#7A5300;font-weight:400}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.stamp{display:inline-block;margin-left:8px;font:600 .75rem var(--f-display);color:var(--seal);border:1.5px solid var(--seal);border-radius:6px;padding:0 6px;transform:rotate(-2deg)}
 .foot{max-width:1240px;margin:0 auto;padding-block:0 24px;color:var(--muted);font-size:.8rem}
 </style>
 
@@ -156,7 +179,7 @@ table.cmp td.good{background:var(--seal-soft);color:var(--seal);font-weight:600}
     <p>সরকারি সেবা, ধাপে ধাপে · দেশে ও প্রবাসে</p>
   </div>
   <div class="spacer"></div>
-  <button class="pill toggle" id="aiPill" type="button" title="লাইভ AI চালু/বন্ধ">
+  <button class="pill" id="aiPill" type="button" disabled title="AI সার্ভারের অবস্থা">
     <span class="dot"></span><span id="aiLabel">যাচাই করা তথ্যভান্ডার</span>
   </button>
   <button class="btn" id="reset" type="button">নতুন করে শুরু</button>
@@ -182,62 +205,63 @@ table.cmp td.good{background:var(--seal-soft);color:var(--seal);font-weight:600}
 
   <aside class="file" id="file" aria-label="আপনার কেস ফাইল"></aside>
 </main>
-<p class="foot">ডেমো প্রোটোটাইপ · টিম Inverse · International AI Builders Congress 2026. তথ্য প্রকাশ্য সরকারি ও সংবাদ সূত্র থেকে নেওয়া, শেষ যাচাই ১৪ নভেম্বর ২০২৬। নিয়ম ও ফি বদলাতে পারে, আবেদনের আগে অফিসিয়াল পোর্টালে মিলিয়ে নিন।</p>
+<p class="foot">ডেমো প্রোটোটাইপ · টিম Inverse · International AI Builders Congress 2026. তথ্য অফিসিয়াল সরকারি পোর্টাল (✓ চিহ্নিত) ও প্রকাশিত সংবাদ সূত্র থেকে; প্রতিটি সূত্রের পাশে যাচাইয়ের তারিখ আছে। নিয়ম ও ফি বদলাতে পারে, আবেদনের আগে অফিসিয়াল পোর্টালে মিলিয়ে নিন।</p>
 
 <script>
 /* ---------------- Knowledge base (curated from cited sources) ---------------- */
-const VERIFIED = "১৪ নভেম্বর ২০২৬";
+/* KB:BEGIN generated from kb/knowledge-base.json by scripts/sync-kb.mjs, do not edit by hand */
+const VERIFIED = "১ ডিসেম্বর ২০২৬";
 const SRC = {
-  unb_nid:{t:"UNB · NID সংশোধন প্রক্রিয়া",u:"https://unb.com.bd/category/Lifestyle/bangladesh-smart-national-id-card-correction-process-payments-and-necessary-documents/85744"},
-  tbs_nid:{t:"TBS · NID সংশোধনের ভোগান্তি",u:"https://www.tbsnews.net/features/panorama/never-ending-nightmare-nid-corrections-bangladesh-1099006"},
-  palo_45:{t:"Prothom Alo · ৪৫ দিনে নিষ্পত্তির নির্দেশ",u:"https://en.prothomalo.com/bangladesh/3r56fv59jr"},
-  nid_fees:{t:"NID Wing · অফিসিয়াল ফি পেজ",u:"https://services.nidw.gov.bd/nid-pub/fees"},
-  unb_broker:{t:"UNB · NID দালাল আটক",u:"https://unb.com.bd/news/tag/61715"},
-  dt_nid:{t:"Dhaka Tribune · সংশোধন আবেদন প্রক্রিয়া",u:"https://www.dhakatribune.com/bangladesh/385651/nearly-350-000-nids-pending-correction"},
-  bcg_dubai:{t:"বাংলাদেশ কনস্যুলেট দুবাই · NID",u:"https://bcgdubai.gov.bd/?p=1061"},
-  tbs_gd:{t:"TBS · হারানো NID-তে জিডি লাগবে না",u:"https://www.tbsnews.net/bangladesh/now-no-need-file-gd-if-nid-lost-ec-1229221"},
-  nidw_dup:{t:"NID Wing · ডুপ্লিকেট কার্ড",u:"https://nidw.gov.bd/IssuanceDuplicateNID.php"},
-  unb_dl:{t:"UNB · NID অনলাইন কপি",u:"https://unb.com.bd/news/tag/114317"},
-  unb_ep_start:{t:"UNB · ই-পাসপোর্ট আবেদন",u:"https://unb.com.bd/news/tag/106478"},
-  unb_ep_fees:{t:"UNB · ই-পাসপোর্ট ফি ও সময়",u:"https://unb.com.bd/category/Lifestyle/how-to-get-e-passport-in-bangladesh-things-you-need-to-know/80603"},
-  wiki_pass:{t:"Wikipedia · বাংলাদেশি পাসপোর্ট ফি",u:"https://en.wikipedia.org/wiki/Bangladeshi_passport"},
-  unb_police:{t:"UNB · পুলিশ ভেরিফিকেশন ছাড়া ই-পাসপোর্ট",u:"https://unb.com.bd/category/Bangladesh/getting-e-passport-without-police-verification-in-bangladesh-documents-fees-and-online-application-process/154686"},
-  visafoto:{t:"Visafoto · বিদেশ থেকে ফি",u:"https://visafoto.com/bangladesh/e-passport-application-and-photo"},
-  wego:{t:"Wego · সুপার এক্সপ্রেস শুধু দেশে",u:"https://blog.wego.com/bangladesh-passport-renewal/"},
-  dt_lost:{t:"Dhaka Tribune · হারানো পাসপোর্টের নতুন নিয়ম",u:"https://www.dhakatribune.com/bangladesh/420982/the-curious-case-of-600-%E2%80%98lost%E2%80%99-passports-a-day"}
+  ep_fees:{"t":"ই-পাসপোর্ট পোর্টাল · ফি ও পরিশোধ","u":"https://www.epassport.gov.bd/instructions/passport-fees","type":"official","v":"১ ডিসেম্বর ২০২৬"},
+  ep_instr:{"t":"ই-পাসপোর্ট পোর্টাল · আবেদনের নির্দেশাবলী","u":"https://www.epassport.gov.bd/instructions/instructions","type":"official","v":"১ ডিসেম্বর ২০২৬"},
+  nid_portal:{"t":"NID Wing · অনলাইন সেবা পোর্টাল","u":"https://services.nidw.gov.bd/nid-pub/","type":"official","v":"১ ডিসেম্বর ২০২৬"},
+  nid_fees:{"t":"NID Wing · অফিসিয়াল ফি ক্যালকুলেটর","u":"https://services.nidw.gov.bd/nid-pub/fees","type":"official","v":"১ ডিসেম্বর ২০২৬"},
+  nidw_dup:{"t":"NID Wing · ডুপ্লিকেট কার্ড","u":"https://nidw.gov.bd/IssuanceDuplicateNID.php","type":"official","v":"১ ডিসেম্বর ২০২৬"},
+  bcg_dubai:{"t":"বাংলাদেশ কনস্যুলেট দুবাই · NID","u":"https://bcgdubai.gov.bd/?p=1061","type":"official","v":"১৪ নভেম্বর ২০২৬"},
+  bdnews_ka:{"t":"bdnews24 · জন্ম তারিখ সংশোধন মাঠ অফিসে","u":"https://bdnews24.com/bangladesh/c08c51b8d3d6","type":"news","v":"১ ডিসেম্বর ২০২৬"},
+  unb_nid:{"t":"UNB · NID সংশোধন প্রক্রিয়া","u":"https://unb.com.bd/category/Lifestyle/bangladesh-smart-national-id-card-correction-process-payments-and-necessary-documents/85744","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  tbs_nid:{"t":"TBS · NID সংশোধনের ভোগান্তি","u":"https://www.tbsnews.net/features/panorama/never-ending-nightmare-nid-corrections-bangladesh-1099006","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  palo_45:{"t":"Prothom Alo · ৪৫ দিনে নিষ্পত্তির নির্দেশ","u":"https://en.prothomalo.com/bangladesh/3r56fv59jr","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  unb_broker:{"t":"UNB · NID দালাল আটক","u":"https://unb.com.bd/news/tag/61715","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  dt_nid:{"t":"Dhaka Tribune · সংশোধন আবেদন প্রক্রিয়া","u":"https://www.dhakatribune.com/bangladesh/385651/nearly-350-000-nids-pending-correction","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  tbs_gd:{"t":"TBS · হারানো NID-তে জিডি লাগবে না","u":"https://www.tbsnews.net/bangladesh/now-no-need-file-gd-if-nid-lost-ec-1229221","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  unb_police:{"t":"UNB · পুলিশ ভেরিফিকেশন ছাড়া ই-পাসপোর্ট","u":"https://unb.com.bd/category/Bangladesh/getting-e-passport-without-police-verification-in-bangladesh-documents-fees-and-online-application-process/154686","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  dt_lost:{"t":"Dhaka Tribune · হারানো পাসপোর্টের নিয়ম","u":"https://www.dhakatribune.com/bangladesh/420982/the-curious-case-of-600-%E2%80%98lost%E2%80%99-passports-a-day","type":"news","v":"১৪ নভেম্বর ২০২৬"}
 };
 const KB = [
-  {id:"n1",svc:"nid_correction",scope:"all",src:"unb_nid",t:"NID সংশোধন অনলাইনে services.nidw.gov.bd পোর্টালে হয়: নিজের NID নম্বর দিয়ে অ্যাকাউন্ট খুলে লগইন, নির্ধারিত ফি পরিশোধ, তারপর তথ্য সম্পাদনা করে প্রমাণপত্র আপলোড।"},
-  {id:"n2",svc:"nid_correction",scope:"all",src:"unb_nid",t:"সংশোধন ফি বিকাশ, রকেটসহ মোবাইল ব্যাংকিংয়ে ঘরে বসে দেওয়া যায়। ফি দেওয়ার ৩০ মিনিট পর তথ্য সম্পাদনা শুরু করা যায়। সংশোধিত স্মার্ট কার্ড পেতে দুই মাস পর্যন্ত লাগতে পারে।"},
-  {id:"n3",svc:"nid_correction",scope:"all",src:"unb_nid",t:"নাম বা জন্ম তারিখ সংশোধনে জন্ম নিবন্ধন সনদ এবং অন্তত মাধ্যমিক (SSC) বা সমমানের পরীক্ষার সনদ লাগে।"},
-  {id:"n4",svc:"nid_correction",scope:"all",src:"tbs_nid",t:"জন্ম তারিখ সংশোধনে SSC সনদ বা জন্ম নিবন্ধনের সত্যায়িত কপি লাগে। নাম সংশোধনে ম্যাজিস্ট্রেট আদালতের হলফনামা ও পত্রিকায় বিজ্ঞপ্তি চাওয়া হতে পারে। আবেদনের পর সাক্ষাৎকার বা মাঠ পর্যায়ে যাচাই হতে পারে।"},
-  {id:"n5",svc:"nid_correction",scope:"all",src:"palo_45",t:"নির্বাচন কমিশন যেকোনো ধরনের NID সংশোধন আবেদন ৪৫ দিনের মধ্যে নিষ্পত্তি করার নির্দেশ দিয়েছে।"},
-  {id:"n6",svc:"nid_correction",scope:"all",src:"unb_nid",t:"ঠিকানা সংশোধনে বাড়ির দলিল, ইউটিলিটি বিল, ভাড়ার চুক্তি বা ভাড়ার রসিদের সত্যায়িত কপি লাগে। বিবাহিতদের স্বামী বা স্ত্রীর NID ও বিয়ের সনদের সত্যায়িত কপি লাগে।"},
-  {id:"n7",svc:"nid_correction",scope:"all",src:"unb_nid",t:"NID বিষয়ে তথ্যের জন্য হটলাইন ১০৫, সরকারি কর্মদিবসে সকাল ৯টা থেকে বিকাল ৫টা।"},
-  {id:"n8",svc:"nid_correction",scope:"all",src:"nid_fees",t:"সংশোধনের ফি সংশোধনের ধরন অনুযায়ী আলাদা; সঠিক অঙ্ক NID Wing-এর অফিসিয়াল ফি পেজে দেখা যায়।"},
-  {id:"n9",svc:"nid_correction",scope:"all",src:"tbs_nid",t:"দালাল ও মধ্যস্বত্বভোগীরা দ্রুত কাজের কথা বলে নির্ধারিত ফির অনেক বেশি টাকা নেয়; নির্বাচন অফিসের কম্পিউটার অপারেটর বাড়তি সার্ভিস ফি চাওয়ার ঘটনাও ঘটেছে।"},
-  {id:"n10",svc:"nid_correction",scope:"all",src:"unb_broker",t:"নির্বাচন কমিশন ভবনে NID সংশোধনের জন্য এক আবেদনকারীর কাছ থেকে ১ লাখ ৫ হাজার টাকা নেওয়ার অভিযোগে একজন দালাল আটক হয়েছিল।"},
-  {id:"n11",svc:"nid_correction",scope:"abroad",src:"dt_nid",t:"NID সংশোধনের সব আবেদন অনলাইনে গ্রহণ করে সংশ্লিষ্ট উপজেলা বা থানা নির্বাচন অফিস প্রক্রিয়া করে, কিছু ক্ষেত্রে নির্বাচন কমিশনের NID উইং।"},
-  {id:"n12",svc:"nid_correction",scope:"abroad",src:"bcg_dubai",t:"বিদেশে মিশনের মাধ্যমে NID নিবন্ধনে services.nidw.gov.bd/nid-pub-এ অনলাইন আবেদন, তারপর নির্ধারিত দিনে কনস্যুলেটে আঙুলের ছাপ, চোখের মণি, ছবি ও স্বাক্ষর দিতে হয়; যাচাই করে দেশের সংশ্লিষ্ট উপজেলা নির্বাচন অফিস। ফি ফেরতযোগ্য নয়।"},
-  {id:"l1",svc:"nid_lost",scope:"all",src:"tbs_gd",t:"NID হারালে এখন আর থানায় জিডি করতে হয় না; ফি দিয়ে অনলাইনে আবার আবেদন করলেই হয়। নির্বাচন কমিশন ৪ সেপ্টেম্বর ২০২৫-এ এই সিদ্ধান্ত নেয়।"},
-  {id:"l2",svc:"nid_lost",scope:"all",src:"nidw_dup",t:"কার্ড হারালে বা নষ্ট হলে নির্ধারিত পদ্ধতিতে আবেদন ও ফি পরিশোধ করে নির্বাচন কমিশনের কাছ থেকে নতুন কার্ড পাওয়া যায়।"},
-  {id:"l3",svc:"nid_lost",scope:"all",src:"unb_dl",t:"services.nidw.gov.bd-তে অ্যাকাউন্ট খুলে NID-এর অনলাইন কপি ডাউনলোড করা যায়।"},
-  {id:"l4",svc:"nid_lost",scope:"all",src:"nid_fees",t:"রি-ইস্যু ফি অফিসিয়াল ফি পেজে দেখা যায়।"},
-  {id:"p1",svc:"passport",scope:"all",src:"unb_ep_start",t:"ই-পাসপোর্টের আবেদন epassport.gov.bd-তে অনলাইনে করতে হয়; শুরুতেই বেছে নিতে হয় আপনি বাংলাদেশে আছেন নাকি বিদেশে। ফির চালান সরকারের ই-চালান ওয়েবসাইট থেকে নেওয়া যায়; দেশে ফির মধ্যে ১৫% ভ্যাট ধরা।"},
-  {id:"p2",svc:"passport",scope:"bd",src:"unb_ep_fees",t:"দেশে ই-পাসপোর্ট ফি (ভ্যাটসহ): ৪৮ পৃষ্ঠা ৫ বছর রেগুলার ৪,০২৫, এক্সপ্রেস ৬,৩২৫, সুপার এক্সপ্রেস ৮,৬২৫ টাকা; ৪৮ পৃষ্ঠা ১০ বছর ৫,৭৫০ / ৮,০৫০ / ১০,৩৫০; ৬৪ পৃষ্ঠা ৫ বছর ৬,৩২৫ / ৮,৬২৫ / ১২,০৭৫; ৬৪ পৃষ্ঠা ১০ বছর ৮,০৫০ / ১০,৩৫০ / ১৩,৮০০ টাকা।"},
-  {id:"p3",svc:"passport",scope:"bd",src:"unb_ep_fees",t:"ডেলিভারির সময়: রেগুলার ২১ কর্মদিবস, এক্সপ্রেস ১০ কর্মদিবস, সুপার এক্সপ্রেস ২ কর্মদিবস।"},
-  {id:"p4",svc:"passport",scope:"bd",src:"unb_police",t:"ই-পাসপোর্টে এখন পুলিশ ভেরিফিকেশন লাগে না। জমা দিতে লাগে পূরণ করা অনলাইন আবেদনের প্রিন্ট কপি ও ফি পরিশোধের রসিদ; কোনো কাগজ সত্যায়িত করতে হয় না।"},
-  {id:"p5",svc:"passport",scope:"all",src:"unb_police",t:"৬ বছরের কম বয়সী শিশুর জন্য ল্যাবে তোলা ধূসর ব্যাকগ্রাউন্ডের সাম্প্রতিক পাসপোর্ট সাইজ ছবি লাগে; ৬ বছরের বেশি বয়সীদের আলাদা ছবি লাগে না।"},
-  {id:"p6",svc:"passport",scope:"abroad",src:"visafoto",t:"বিদেশ থেকে আবেদনের ফি মার্কিন ডলারে; সাধারণ আবেদনকারীদের জন্য ৪৮ পৃষ্ঠা ৫ বছর রেগুলার থেকে শুরু, ছাত্র ও কিছু শ্রমিক কম ফিতে পান।"},
-  {id:"p7",svc:"passport",scope:"abroad",src:"wego",t:"সুপার এক্সপ্রেস ডেলিভারি শুধু বাংলাদেশের ভেতরের আবেদনে পাওয়া যায়, বিদেশ থেকে নয়।"},
-  {id:"x1",svc:"passport_lost",scope:"all",src:"dt_lost",t:"পাসপোর্ট হারালে, চুরি হলে বা নষ্ট হলে অনলাইনে জানাতে হয়। প্রথমবার হলে শুধু রেগুলার পুনঃইস্যুর ফি দিতে হয়।"},
-  {id:"x2",svc:"passport_lost",scope:"bd",src:"dt_lost",t:"নির্ধারিত সময়ের মধ্যে পুলিশ ভেরিফিকেশন রিপোর্ট না এলে জিডির কপি দিয়ে পুনঃইস্যুর প্রক্রিয়া এগোনো যায়, তারপর 'Lost Circular' জারি হয়।"},
-  {id:"x3",svc:"passport_lost",scope:"abroad",src:"dt_lost",t:"বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"}
+  {"id":"n1","svc":"nid_correction","scope":"all","src":"nid_portal","t":"যাদের জাতীয় পরিচয়পত্র আছে তারা NID Wing-এর অনলাইন পোর্টাল services.nidw.gov.bd-তে সংশোধন বা ডুপ্লিকেট কপির আবেদন করতে পারেন।"},
+  {"id":"n1b","svc":"nid_correction","scope":"all","src":"unb_nid","t":"সংশোধনের আবেদনে নিজের NID নম্বর দিয়ে পোর্টালে অ্যাকাউন্ট খুলে লগইন, নির্ধারিত ফি পরিশোধ, তারপর তথ্য সম্পাদনা করে প্রমাণপত্র আপলোড করতে হয়।"},
+  {"id":"n2","svc":"nid_correction","scope":"all","src":"unb_nid","t":"সংশোধন ফি বিকাশ, রকেটসহ মোবাইল ব্যাংকিংয়ে ঘরে বসে দেওয়া যায়। ফি দেওয়ার ৩০ মিনিট পর তথ্য সম্পাদনা শুরু করা যায়। সংশোধিত স্মার্ট কার্ড পেতে দুই মাস পর্যন্ত লাগতে পারে।"},
+  {"id":"n3","svc":"nid_correction","scope":"all","src":"unb_nid","t":"নাম বা জন্ম তারিখ সংশোধনে জন্ম নিবন্ধন সনদ এবং অন্তত মাধ্যমিক (SSC) বা সমমানের পরীক্ষার সনদ লাগে।"},
+  {"id":"n4","svc":"nid_correction","scope":"all","src":"tbs_nid","t":"জন্ম তারিখ সংশোধনে SSC সনদ বা জন্ম নিবন্ধনের সত্যায়িত কপি লাগে। নাম সংশোধনে ম্যাজিস্ট্রেট আদালতের হলফনামা ও পত্রিকায় বিজ্ঞপ্তি চাওয়া হতে পারে। আবেদনের পর সাক্ষাৎকার বা মাঠ পর্যায়ে যাচাই হতে পারে।"},
+  {"id":"n13","svc":"nid_correction","scope":"all","src":"bdnews_ka","t":"অনলাইনে যাচাইযোগ্য SSC, JSC বা সমমানের সনদের ভিত্তিতে জন্ম তারিখ সংশোধন ('ক' শ্রেণি) এখন উপজেলা বা থানা নির্বাচন কর্মকর্তাসহ মাঠ পর্যায়ের কর্মকর্তারা নিষ্পত্তি করতে পারেন। নাম, জন্ম তারিখ বা পিতা-মাতার নাম সম্পূর্ণ বদলের আবেদন মহাপরিচালক পর্যায়ে যায়, আর একই তথ্য একবার সংশোধনের পর আবার সংশোধন করা যায় না।"},
+  {"id":"n5","svc":"nid_correction","scope":"all","src":"palo_45","t":"নির্বাচন কমিশন যেকোনো ধরনের NID সংশোধন আবেদন ৪৫ দিনের মধ্যে নিষ্পত্তি করার নির্দেশ দিয়েছে।"},
+  {"id":"n6","svc":"nid_correction","scope":"all","src":"unb_nid","t":"ঠিকানা সংশোধনে বাড়ির দলিল, ইউটিলিটি বিল, ভাড়ার চুক্তি বা ভাড়ার রসিদের সত্যায়িত কপি লাগে। বিবাহিতদের স্বামী বা স্ত্রীর NID ও বিয়ের সনদের সত্যায়িত কপি লাগে।"},
+  {"id":"n7","svc":"nid_correction","scope":"all","src":"nid_fees","t":"NID বিষয়ে তথ্যের জন্য হেল্পলাইন ১০৫ ও +৮৮ ০১৭০৮-৫০১২৬১, ই-মেইল info@nidw.gov.bd; রবিবার থেকে বৃহস্পতিবার সকাল ৯টা থেকে বিকাল ৫টা।"},
+  {"id":"n8","svc":"nid_correction","scope":"all","src":"nid_fees","t":"সংশোধন বা রিইস্যুর ফি নির্ভর করে আবেদনের ধরন (জাতীয় পরিচয়পত্র সংশোধন, অন্যান্য তথ্য সংশোধন, দুটোই, বা রিইস্যু) ও বিতরণের ধরনের ওপর; সঠিক অঙ্ক NID Wing-এর অফিসিয়াল ফি ক্যালকুলেটরে হিসাব করা যায়।"},
+  {"id":"n9","svc":"nid_correction","scope":"all","src":"tbs_nid","t":"দালাল ও মধ্যস্বত্বভোগীরা দ্রুত কাজের কথা বলে নির্ধারিত ফির অনেক বেশি টাকা নেয়; নির্বাচন অফিসের কম্পিউটার অপারেটর বাড়তি সার্ভিস ফি চাওয়ার ঘটনাও ঘটেছে।"},
+  {"id":"n10","svc":"nid_correction","scope":"all","src":"unb_broker","t":"নির্বাচন কমিশন ভবনে NID সংশোধনের জন্য এক আবেদনকারীর কাছ থেকে ১ লাখ ৫ হাজার টাকা নেওয়ার অভিযোগে একজন দালাল আটক হয়েছিল।"},
+  {"id":"n11","svc":"nid_correction","scope":"abroad","src":"dt_nid","t":"NID সংশোধনের সব আবেদন অনলাইনে গ্রহণ করে সংশ্লিষ্ট উপজেলা বা থানা নির্বাচন অফিস প্রক্রিয়া করে, কিছু ক্ষেত্রে নির্বাচন কমিশনের NID উইং।"},
+  {"id":"n12","svc":"nid_correction","scope":"abroad","src":"bcg_dubai","t":"বিদেশে মিশনের মাধ্যমে NID নিবন্ধনে services.nidw.gov.bd/nid-pub-এ অনলাইন আবেদন, তারপর নির্ধারিত দিনে কনস্যুলেটে আঙুলের ছাপ, চোখের মণি, ছবি ও স্বাক্ষর দিতে হয়; যাচাই করে দেশের সংশ্লিষ্ট উপজেলা নির্বাচন অফিস। ফি ফেরতযোগ্য নয়।"},
+  {"id":"l1","svc":"nid_lost","scope":"all","src":"tbs_gd","t":"NID হারালে এখন আর থানায় জিডি করতে হয় না; ফি দিয়ে অনলাইনে আবার আবেদন করলেই হয়। নির্বাচন কমিশন ৪ সেপ্টেম্বর ২০২৫-এ এই সিদ্ধান্ত নেয়।"},
+  {"id":"l2","svc":"nid_lost","scope":"all","src":"nidw_dup","t":"কার্ড হারালে বা নষ্ট হলে নির্ধারিত পদ্ধতিতে আবেদন ও ফি পরিশোধ করে নির্বাচন কমিশনের কাছ থেকে নতুন কার্ড পাওয়া যায়।"},
+  {"id":"l3","svc":"nid_lost","scope":"all","src":"nid_portal","t":"নিবন্ধিত নাগরিক services.nidw.gov.bd-তে অ্যাকাউন্ট রেজিস্টার করে ডাউনলোড অপশন থেকে জাতীয় পরিচয়পত্রের কপি সংগ্রহ করতে পারেন।"},
+  {"id":"l4","svc":"nid_lost","scope":"all","src":"nid_fees","t":"রিইস্যু ফি আবেদনের ধরন ও বিতরণের ধরন অনুযায়ী NID Wing-এর অফিসিয়াল ফি ক্যালকুলেটরে দেখা যায়।"},
+  {"id":"p1","svc":"passport","scope":"all","src":"ep_instr","t":"ই-পাসপোর্টের আবেদন epassport.gov.bd-তে অনলাইনে পূরণ করতে হয় এবং বর্তমান ঠিকানার পাসপোর্ট অফিসে বা বিদেশে বাংলাদেশ মিশনে জমা দিতে হয়। কোনো কাগজপত্র বা ছবি সত্যায়ন করতে হয় না।"},
+  {"id":"p1b","svc":"passport","scope":"all","src":"ep_instr","t":"আবেদন NID বা অনলাইন জন্ম নিবন্ধন সনদ (ইংরেজি) অনুযায়ী পূরণ করতে হয়: ১৮ বছরের কম হলে জন্ম নিবন্ধন সনদ, ১৮–২০ বছর হলে NID বা জন্ম নিবন্ধন, ২০ বছরের বেশি হলে NID আবশ্যক (বিদেশের মিশনে জন্ম নিবন্ধনও গ্রহণযোগ্য)। পাসপোর্ট রিইস্যুতে মূল পুরোনো পাসপোর্ট দেখাতে হয়।"},
+  {"id":"p2","svc":"passport","scope":"bd","src":"ep_fees","t":"দেশে ই-পাসপোর্ট ফি (১৫% ভ্যাটসহ): ৪৮ পৃষ্ঠা ৫ বছর রেগুলার ৪,০২৫, এক্সপ্রেস ৬,৩২৫, সুপার এক্সপ্রেস ৮,৬২৫ টাকা; ৪৮ পৃষ্ঠা ১০ বছর ৫,৭৫০ / ৮,০৫০ / ১০,৩৫০; ৬৪ পৃষ্ঠা ৫ বছর ৬,৩২৫ / ৮,৬২৫ / ১২,০৭৫; ৬৪ পৃষ্ঠা ১০ বছর ৮,০৫০ / ১০,৩৫০ / ১৩,৮০০ টাকা।"},
+  {"id":"p3","svc":"passport","scope":"bd","src":"ep_fees","t":"বায়োমেট্রিক দেওয়ার দিন থেকে ডেলিভারি: রেগুলার ১৫ কর্মদিবস (২১ দিন), এক্সপ্রেস ৭ কর্মদিবস (১০ দিন), সুপার এক্সপ্রেস ২ কর্মদিবস। ফি অনলাইনে এ-চালান, DGePay বা ShurjoPay দিয়ে (কার্ড, বিকাশ, নগদ, রকেট ইত্যাদি) অথবা ব্যাংকে এ-চালানে দেওয়া যায়।"},
+  {"id":"p4","svc":"passport","scope":"bd","src":"unb_police","t":"ই-পাসপোর্টে এখন পুলিশ ভেরিফিকেশন লাগে না। জমা দিতে লাগে পূরণ করা অনলাইন আবেদনের প্রিন্ট কপি ও ফি পরিশোধের রসিদ।"},
+  {"id":"p5","svc":"passport","scope":"all","src":"ep_instr","t":"৬ বছরের কম বয়সী আবেদনকারীর জন্য ল্যাবে প্রিন্ট করা ধূসর ব্যাকগ্রাউন্ডের ৩আর (3R) সাইজের ছবি জমা দিতে হয়।"},
+  {"id":"p6","svc":"passport","scope":"abroad","src":"ep_fees","t":"বিদেশের বাংলাদেশ মিশন থেকে সাধারণ আবেদনকারীর ফি: ৪৮ পৃষ্ঠা ৫ বছর রেগুলার ১০০, এক্সপ্রেস ১৫০ মার্কিন ডলার; ৪৮ পৃষ্ঠা ১০ বছর ১২৫ / ১৭৫; ৬৪ পৃষ্ঠা ৫ বছর ১৫০ / ২০০; ৬৪ পৃষ্ঠা ১০ বছর ১৭৫ / ২২৫ ডলার। শ্রমিক ও ছাত্রদের জন্য ৪৮ পৃষ্ঠা ৫ বছর রেগুলার ৩০, এক্সপ্রেস ৪৫ ডলার; ৪৮ পৃষ্ঠা ১০ বছর ৫০ / ৭৫ ডলার।"},
+  {"id":"p7","svc":"passport","scope":"abroad","src":"ep_fees","t":"মিশন থেকে আবেদনের ফি তালিকায় শুধু রেগুলার ও এক্সপ্রেস ডেলিভারি আছে; সুপার এক্সপ্রেস দেশের ভেতরের আবেদনের জন্য।"},
+  {"id":"x1","svc":"passport_lost","scope":"all","src":"dt_lost","t":"পাসপোর্ট হারালে, চুরি হলে বা নষ্ট হলে অনলাইনে জানাতে হয়। প্রথমবার হলে শুধু রেগুলার পুনঃইস্যুর ফি দিতে হয়।"},
+  {"id":"x2","svc":"passport_lost","scope":"all","src":"ep_instr","t":"পাসপোর্ট হারিয়ে গেলে বা চুরি হলে দ্রুত নিকটস্থ থানায় জিডি করতে হয়। নতুন আবেদনের সময় পুরোনো পাসপোর্টের ফটোকপি ও জিডির কপিসহ আবেদন জমা দিতে হয় এবং মূল জিডির কপি দেখাতে হয়।"},
+  {"id":"x3","svc":"passport_lost","scope":"abroad","src":"dt_lost","t":"বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"}
 ];
-const FEES = { // BDT incl. 15% VAT, in-country (UNB, Wikipedia)
-  48:{5:{regular:4025,express:6325,super:8625},10:{regular:5750,express:8050,super:10350}},
-  64:{5:{regular:6325,express:8625,super:12075},10:{regular:8050,express:10350,super:13800}}
-};
+const FEES = {"48":{"5":{"regular":4025,"express":6325,"super":8625},"10":{"regular":5750,"express":8050,"super":10350}},"64":{"5":{"regular":6325,"express":8625,"super":12075},"10":{"regular":8050,"express":10350,"super":13800}}}; // BDT incl. 15% VAT, inside Bangladesh (official e-passport portal)
+const FEES_USD = {"general":{"48":{"5":{"regular":100,"express":150},"10":{"regular":125,"express":175}},"64":{"5":{"regular":150,"express":200},"10":{"regular":175,"express":225}}},"labour_student":{"48":{"5":{"regular":30,"express":45},"10":{"regular":50,"express":75}},"64":{"5":{"regular":150,"express":200},"10":{"regular":175,"express":225}}}}; // USD, applications through Bangladesh missions
+/* KB:END */
 const DEL = {regular:"রেগুলার",express:"এক্সপ্রেস",super:"সুপার এক্সপ্রেস"};
 const SVC = {
   nid_correction:{name:"NID তথ্য সংশোধন",portal:"https://services.nidw.gov.bd",portalName:"services.nidw.gov.bd"},
@@ -318,7 +342,7 @@ function readMoney(t){
 }
 
 let S; // conversation state
-function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,correction:null,lastQ:null,asked:{},turns:[]}; }
+function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false}; }
 
 function understand(raw){
   const t = asciiDigits(raw.toLowerCase());
@@ -350,20 +374,23 @@ function plan(s){
       : ["অনলাইন জন্ম নিবন্ধন সনদ","SSC বা সমমানের সনদ (সত্যায়িত কপি)"].concat(
           s.field==="name" ? ["প্রয়োজনে: ম্যাজিস্ট্রেট আদালতের হলফনামা ও পত্রিকার বিজ্ঞপ্তি"] :
           s.field==="dob" ? ["প্রস্তুত থাকুন: উপজেলা নির্বাচন অফিসের সাক্ষাৎকার বা মাঠ যাচাই"] : []);
+    const fixRows = s.doc ? journeyRows(s) : (s.correction?[["বর্তমান তথ্য (NID)",s.correction.from],["সঠিক তথ্য",s.correction.to],["প্রমাণ",s.correction.proof]]:[]);
     return {
       summary:`${FIELD[s.field]||"তথ্য"} সংশোধন পুরোটাই অনলাইনে শুরু হয়: পোর্টালে লগইন, মোবাইল ব্যাংকিংয়ে ফি, তারপর প্রমাণপত্রসহ সম্পাদনা।`,
       steps:[
-        "services.nidw.gov.bd-তে নিজের NID নম্বর দিয়ে অ্যাকাউন্ট খুলে লগইন করুন।",
-        "বিকাশ বা রকেটে সংশোধন ফি দিন। ফি দেওয়ার ৩০ মিনিট পর পরের ধাপ।",
-        `প্রোফাইলে ${FIELD[s.field]?`“${FIELD[s.field]}”`:"ভুল তথ্যটি"} সম্পাদনা করে প্রমাণপত্র আপলোড করুন।`,
-        abroad ? "আবেদন প্রক্রিয়া করে দেশে আপনার উপজেলা বা থানা নির্বাচন অফিস; যাচাইয়ের ডাক এলে কীভাবে উপস্থিত হবেন তা আগেই মিশনের NID ডেস্কে জেনে নিন।"
-               : "যাচাইয়ের জন্য ডাক পেলে উপজেলা নির্বাচন অফিসে যান।",
-        "কমিশনের নির্দেশ: ৪৫ দিনের মধ্যে নিষ্পত্তি। সংশোধিত কার্ড হাতে পেতে দুই মাস পর্যন্ত লাগতে পারে।"],
-      docs, fee:{v:"ধরন অনুযায়ী",k:"সঠিক অঙ্ক অফিসিয়াল ফি পেজে। শুধু বিকাশ/রকেটে দিন, কারও হাতে নয়।",link:"nid_fees"},
+        ["services.nidw.gov.bd-তে নিজের NID নম্বর দিয়ে অ্যাকাউন্ট খুলে লগইন করুন।","nid_portal"],
+        ["অফিসিয়াল ফি ক্যালকুলেটরে ফি দেখে বিকাশ বা রকেটে দিন। ফি দেওয়ার ৩০ মিনিট পর পরের ধাপ।","unb_nid"],
+        [`প্রোফাইলে ${FIELD[s.field]?`“${FIELD[s.field]}”`:"ভুল তথ্যটি"} সম্পাদনা করে প্রমাণপত্র আপলোড করুন।`,"unb_nid"],
+        abroad ? ["আবেদন প্রক্রিয়া করে দেশে আপনার উপজেলা বা থানা নির্বাচন অফিস; যাচাইয়ের ডাক এলে কীভাবে উপস্থিত হবেন তা আগেই মিশনের NID ডেস্কে জেনে নিন।","dt_nid"]
+          : s.field==="dob" ? ["অনলাইনে যাচাইযোগ্য SSC সনদ থাকলে জন্ম তারিখ সংশোধন উপজেলা বা থানা নির্বাচন অফিসেই নিষ্পত্তি হতে পারে; ডাক পেলে সেখানে যান।","bdnews_ka"]
+          : ["যাচাইয়ের জন্য ডাক পেলে উপজেলা নির্বাচন অফিসে যান।","tbs_nid"],
+        ["কমিশনের নির্দেশ: ৪৫ দিনের মধ্যে নিষ্পত্তি। সংশোধিত কার্ড হাতে পেতে দুই মাস পর্যন্ত লাগতে পারে।","palo_45"]],
+      docs, docsNote: s.field==="address" ? null : "একই তথ্য একবার সংশোধনের পর আবার সংশোধন করা যায় না, তাই জমা দেওয়ার আগে খসড়া ভালো করে মিলিয়ে নিন।",
+      fee:{v:"ধরন অনুযায়ী",k:"সঠিক অঙ্ক অফিসিয়াল ফি ক্যালকুলেটরে। শুধু বিকাশ/রকেটে দিন, কারও হাতে নয়।",link:"nid_fees"},
       time:"নিষ্পত্তি ৪৫ দিনের মধ্যে (নির্দেশিত) · কার্ড: দুই মাস পর্যন্ত",
-      help:"হটলাইন ১০৫ · সরকারি কর্মদিবসে ৯টা–৫টা",
-      src:["unb_nid","tbs_nid","palo_45","nid_fees"].concat(abroad?["dt_nid"]:[]),
-      form:{title:"NID সংশোধন · আবেদনের খসড়া",rows:[["সেবা","তথ্য সংশোধন"],["কোন তথ্য",FIELD[s.field]||null],...(s.correction?[["বর্তমান তথ্য (NID)",s.correction.from],["সঠিক তথ্য",s.correction.to],["প্রমাণ",s.correction.proof]]:[]),["আপনি আছেন",s.loc?where:null],["প্রমাণপত্র",docs.slice(0,2).join("; ")],["ফি পরিশোধ","বিকাশ / রকেট"]]}
+      help:"হেল্পলাইন ১০৫ · রবি–বৃহস্পতি ৯টা–৫টা",
+      src:["nid_portal","nid_fees","unb_nid","bdnews_ka","palo_45"].concat(abroad?["dt_nid"]:[]),
+      form:{title:"NID সংশোধন · আবেদনের খসড়া",rows:[["সেবা","তথ্য সংশোধন"],["কোন তথ্য",FIELD[s.field]||null],...fixRows,["আপনি আছেন",s.loc?where:null],["প্রমাণপত্র",docs.slice(0,2).join("; ")],["ফি পরিশোধ","বিকাশ / রকেট"]]}
     };
   }
   if(s.svc==="nid_lost"){
@@ -371,12 +398,12 @@ function plan(s){
       summary:"হারানো NID-এর জন্য এখন আর থানায় জিডি লাগে না। ফি দিয়ে অনলাইনে রি-ইস্যুর আবেদন করলেই হয়।",
       steps:["জিডি লাগবে না: নির্বাচন কমিশন ৪ সেপ্টেম্বর ২০২৫-এ নিয়মটি তুলে দিয়েছে।",
         "services.nidw.gov.bd-তে লগইন করে কার্ড পুনরায় পাওয়ার আবেদন করুন।",
-        "অফিসিয়াল ফি পেজে দেখানো রি-ইস্যু ফি দিন।",
-        "অপেক্ষার সময় পোর্টাল থেকে NID-এর অনলাইন কপি ডাউনলোড করে রাখুন।"],
+        ["অফিসিয়াল ফি ক্যালকুলেটরে দেখানো রিইস্যু ফি দিন।","nid_fees"],
+        ["অপেক্ষার সময় পোর্টালে অ্যাকাউন্ট খুলে NID-এর কপি ডাউনলোড করে রাখুন।","nid_portal"]],
       docs:["services.nidw.gov.bd-তে আপনার অ্যাকাউন্ট (NID নম্বর ও জন্ম তারিখ দিয়ে খোলা)"],
       fee:{v:"রি-ইস্যু ফি",k:"অফিসিয়াল ফি পেজে দেখুন। জিডির জন্য কাউকে টাকা দেবেন না।",link:"nid_fees"},
-      time:"পোর্টালে আবেদনের পর", help:"হটলাইন ১০৫ · সরকারি কর্মদিবসে ৯টা–৫টা",
-      src:["tbs_gd","nidw_dup","unb_dl","nid_fees"],
+      time:"পোর্টালে আবেদনের পর", help:"হেল্পলাইন ১০৫ · রবি–বৃহস্পতি ৯টা–৫টা",
+      src:["tbs_gd","nidw_dup","nid_portal","nid_fees"],
       form:{title:"হারানো NID · আবেদনের খসড়া",rows:[["সেবা","কার্ড রি-ইস্যু (হারানো)"],["আপনি আছেন",s.loc?where:null],["জিডি","লাগবে না"],["ফি পরিশোধ","অনলাইনে"]]}
     };
   }
@@ -389,32 +416,32 @@ function plan(s){
       steps: abroad ? [
         "epassport.gov.bd-তে “বিদেশে আছি” বেছে অ্যাকাউন্ট খুলুন ও আবেদন পূরণ করুন।",
         "পৃষ্ঠা (৪৮/৬৪), মেয়াদ (৫/১০ বছর) ও ডেলিভারি (রেগুলার/এক্সপ্রেস) বেছে নিন।",
-        "আপনার মিশনের নির্ধারিত ফি মার্কিন ডলারে দিন; ছাত্র ও কিছু শ্রমিকের জন্য ফি কম।",
+        ["মিশনের ফি মার্কিন ডলারে দিন: সাধারণ আবেদনকারী ১০০–২২৫ ডলার; শ্রমিক ও ছাত্রদের জন্য কম।","ep_fees"],
         "নির্ধারিত দিনে মিশনে বায়োমেট্রিক দিন ও ডেলিভারি স্লিপ সংরক্ষণ করুন।"] : [
         "epassport.gov.bd-তে “বাংলাদেশে আছি” বেছে অ্যাকাউন্ট খুলুন ও আবেদন পূরণ করুন।",
-        "পৃষ্ঠা, মেয়াদ ও ডেলিভারি বেছে ই-চালানে বা ব্যাংকে ফি দিন (১৫% ভ্যাটসহ)।",
+        ["পৃষ্ঠা, মেয়াদ ও ডেলিভারি বেছে অনলাইনে (এ-চালান, DGePay, ShurjoPay) বা ব্যাংকে ফি দিন (১৫% ভ্যাটসহ)।","ep_fees"],
         "আবেদনের প্রিন্ট ও ফির রসিদ নিয়ে নির্ধারিত দিনে পাসপোর্ট অফিসে বায়োমেট্রিক দিন।",
-        "পুলিশ ভেরিফিকেশন লাগে না; ডেলিভারির সময় শেষে পাসপোর্ট সংগ্রহ করুন।"],
-      docs:["পূরণ করা অনলাইন আবেদনের প্রিন্ট কপি","ফি পরিশোধের রসিদ","প্রাপ্তবয়স্ক: NID · অপ্রাপ্তবয়স্ক: অনলাইন জন্ম নিবন্ধন সনদ", s.kind==="new"?null:"পুরোনো পাসপোর্ট (নবায়নের ক্ষেত্রে)","৬ বছরের কম শিশু: ল্যাবে তোলা ধূসর ব্যাকগ্রাউন্ডের ছবি"].filter(Boolean),
-      docsNote:"কোনো কাগজ সত্যায়িত করতে হয় না।",
-      fee: abroad ? {v:"USD",k:"মিশনভেদে নির্ধারিত; আপনার মিশনের ওয়েবসাইটে দেখুন।"}
+        ["পুলিশ ভেরিফিকেশন লাগে না; ডেলিভারির সময় শেষে পাসপোর্ট সংগ্রহ করুন।","unb_police"]],
+      docs:["পূরণ করা অনলাইন আবেদনের প্রিন্ট কপি","ফি পরিশোধের রসিদ","২০ বছরের বেশি: মূল NID · ১৮–২০: NID বা অনলাইন জন্ম নিবন্ধন (ইংরেজি) · ১৮-এর কম: অনলাইন জন্ম নিবন্ধন (ইংরেজি)", s.kind==="new"?null:"মূল পুরোনো পাসপোর্ট (নবায়নে দেখাতে হয়)","৬ বছরের কম শিশু: ল্যাবে প্রিন্ট করা ধূসর ব্যাকগ্রাউন্ডের ৩আর (3R) ছবি"].filter(Boolean),
+      docsNote:"কোনো কাগজপত্র বা ছবি সত্যায়ন করতে হয় না (অফিসিয়াল নির্দেশাবলী)।",
+      fee: abroad ? {v:"USD ১০০–২২৫",k:"সাধারণ আবেদনকারী, পৃষ্ঠা-মেয়াদ-ডেলিভারি অনুযায়ী; শ্রমিক ও ছাত্রদের জন্য USD ৩০ থেকে। সুপার এক্সপ্রেস নেই।",link:"ep_fees"}
         : exact ? {v:taka(exact),k:`${bn(s.pages)} পৃষ্ঠা · ${bn(s.validity)} বছর · ${DEL[s.delivery]} · ভ্যাটসহ`}
         : {v:"৳৪,০২৫–১৩,৮০০",k:"পৃষ্ঠা, মেয়াদ ও ডেলিভারি অনুযায়ী · নিচের সারণি দেখুন",table:true},
       highlight: !abroad ? s : null,
-      time: abroad ? "মিশনভেদে আলাদা" : "রেগুলার ২১ · এক্সপ্রেস ১০ · সুপার এক্সপ্রেস ২ কর্মদিবস",
-      src: abroad ? ["unb_ep_start","visafoto","wego","unb_police"] : ["unb_ep_start","unb_ep_fees","wiki_pass","unb_police"],
-      form:{title:"ই-পাসপোর্ট · আবেদনের খসড়া",rows:[["আবেদনের ধরন",s.kind==="renew"?"নবায়ন":s.kind==="new"?"নতুন":null],["আপনি আছেন",s.loc?where:null],["পৃষ্ঠা",s.pages?bn(s.pages):null],["মেয়াদ",s.validity?bn(s.validity)+" বছর":null],["ডেলিভারি",s.delivery?(abroad&&s.delivery==="super"?"বিদেশে নেই":DEL[s.delivery]):null],["ফি",exact?taka(exact):abroad?"মিশনের USD ফি":null]]}
+      time: abroad ? "মিশনভেদে আলাদা" : "বায়োমেট্রিকের পর: রেগুলার ১৫ · এক্সপ্রেস ৭ · সুপার এক্সপ্রেস ২ কর্মদিবস",
+      src: abroad ? ["ep_fees","ep_instr"] : ["ep_fees","ep_instr","unb_police"],
+      form:{title:"ই-পাসপোর্ট · আবেদনের খসড়া",rows:[["আবেদনের ধরন",s.kind==="renew"?"নবায়ন":s.kind==="new"?"নতুন":null],["আপনি আছেন",s.loc?where:null],["পৃষ্ঠা",s.pages?bn(s.pages):null],["মেয়াদ",s.validity?bn(s.validity)+" বছর":null],["ডেলিভারি",s.delivery?(abroad&&s.delivery==="super"?"বিদেশে নেই":DEL[s.delivery]):null],["ফি",exact?taka(exact):abroad?"মিশনের USD ফি (অফিসিয়াল তালিকা)":null]]}
     };
   }
   if(s.svc==="passport_lost"){
     return {
       summary: abroad ? "বিদেশে পাসপোর্ট হারালে প্রথমে আপনার বাংলাদেশ মিশনে জানান; মিশন Lost Circular জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"
-        : "পাসপোর্ট হারালে অনলাইনে জানাতে হয়। প্রথমবার হারালে শুধু রেগুলার পুনঃইস্যু ফি দিতে হয়।",
+        : "পাসপোর্ট হারালে বা চুরি হলে আগে থানায় জিডি করুন, তারপর জিডির কপি ও পুরোনো পাসপোর্টের ফটোকপি দিয়ে আবার আবেদন।",
       steps: abroad ? ["নিকটস্থ বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে হারানোর বিষয়টি জানান।","মিশন Lost Circular জারি করবে ও পুনঃইস্যুর আবেদন প্রক্রিয়া করবে।","প্রথমবার হারালে শুধু রেগুলার পুনঃইস্যু ফি দিতে হয়।"]
-        : ["অনলাইনে পাসপোর্ট হারানো/চুরি/নষ্টের তথ্য জানান।","পুলিশ যাচাই চলবে; নির্ধারিত সময়ে রিপোর্ট না এলে জিডির কপি দিয়ে এগোতে পারবেন।","Lost Circular জারির পর পুনঃইস্যুর আবেদন; প্রথমবার হলে শুধু রেগুলার ফি।"],
-      docs: abroad ? ["পাসপোর্টের ফটোকপি বা নম্বর জানা থাকলে সাথে রাখুন (মিশনকে দেখাতে)"] : ["জিডির কপি (পুলিশ রিপোর্ট দেরি হলে)"],
+        : [["দ্রুত নিকটস্থ থানায় জিডি করুন।","ep_instr"],["epassport.gov.bd-তে নতুন আবেদন করুন; পুরোনো পাসপোর্টের ফটোকপি ও জিডির কপি সংযুক্ত করুন, মূল জিডি দেখাতে হবে।","ep_instr"],["প্রথমবার হারালে শুধু রেগুলার পুনঃইস্যুর ফি।","dt_lost"]],
+      docs: abroad ? ["পাসপোর্টের ফটোকপি বা নম্বর জানা থাকলে সাথে রাখুন (মিশনকে দেখাতে)"] : ["জিডির কপি (মূল জিডি দেখাতে হবে)","পুরোনো পাসপোর্টের ফটোকপি (থাকলে)"],
       fee:{v:"রেগুলার পুনঃইস্যু ফি",k:"প্রথমবার হারালে, চুরি বা নষ্ট হলে"},
-      time:"পুলিশ বা মিশনের যাচাইয়ের পর", src:["dt_lost"],
+      time:"পুলিশ বা মিশনের যাচাইয়ের পর", src: abroad ? ["dt_lost","ep_instr"] : ["ep_instr","dt_lost"],
       form:{title:"হারানো পাসপোর্ট · খসড়া",rows:[["সেবা","পুনঃইস্যু (হারানো)"],["আপনি আছেন",s.loc?where:null],["প্রথমবার হারিয়েছেন?",null]]}
     };
   }
@@ -426,11 +453,13 @@ function scroll(){ msgs.scrollTop = msgs.scrollHeight; }
 function addUser(text){ const d=document.createElement("div"); d.className="m u"; d.textContent=text; msgs.append(d); scroll(); }
 function addBot(html, opts={}){
   const d=document.createElement("div"); d.className="m b";
-  d.innerHTML=`<div class="who">SHEBA AI${opts.ai?`<span class="ai-tag">${API?"AI":"Claude লাইভ"}</span>`:""}</div><div class="bub">${html}</div>`;
+  d.innerHTML=`<div class="who">SHEBA AI${opts.ai?`<span class="ai-tag">AI</span>`:""}</div><div class="bub">${html}</div>`;
   msgs.append(d); scroll(); return d.querySelector(".bub");
 }
 function chipsHtml(list){ return `<div class="chips">${list.map(c=>`<button class="chip" type="button" data-say="${esc(c)}">${esc(c)}</button>`).join("")}</div>`; }
-function srcHtml(ids){ return `<div class="srcs">${ids.map(i=>`<a class="src" href="${SRC[i].u}" target="_blank" rel="noopener">সূত্র: ${esc(SRC[i].t)}</a>`).join("")}</div>`; }
+function srcLink(i,short){ const x=SRC[i]; return `<a class="src ${x.type}" href="${x.u}" target="_blank" rel="noopener" title="${x.type==="official"?"অফিসিয়াল সরকারি সূত্র":"সংবাদ সূত্র"} · যাচাই: ${esc(x.v)}">${x.type==="official"?"✓ অফিসিয়াল · ":"সংবাদ · "}${esc(short?x.t.split(" · ").pop():x.t)}</a>`; }
+function srcHtml(ids){ return `<div class="srcs">${[...new Set(ids)].map(i=>srcLink(i)).join("")}</div>`; }
+const stepText = x => Array.isArray(x) ? x[0] : x;
 
 function feeTable(h){
   const rows=[[48,5],[48,10],[64,5],[64,10]];
@@ -441,7 +470,79 @@ function feeTable(h){
   }</tbody></table></div><div class="note">টাকায়, ১৫% ভ্যাটসহ, দেশের ভেতরের আবেদন।</div>`;
 }
 
+/* ---------------- NID correction journey: question → checklist → upload → review → reviewed draft ---------------- */
+const STATUS = {match:["মিলেছে","ok"],mismatch:["অমিল","bad"],variant:["সংক্ষিপ্ত রূপ","mid"],uncertain:["নিশ্চিত নয়","warn"],missing:["পড়া যায়নি","warn"],conflict:["প্রমাণপত্রে অমিল","warn"]};
+const LEVEL = {ok:["AI নিশ্চিতভাবে পড়েছে · তবুও জমার আগে আপনি মিলিয়ে নিন","ok"],check:["একটি-দুটি তথ্য একবার মিলিয়ে নিন","check"],
+  human:["মানুষের যাচাই দরকার: খসড়া স্বয়ংক্রিয়ভাবে পূরণ করা হয়নি","human"],blocked:["সঠিক ডকুমেন্ট পাওয়া যায়নি","blocked"]};
+const CONF_BN = {high:"উচ্চ",medium:"মাঝারি",low:"কম"};
+const cf = c => `<i class="cf ${c}" title="AI-এর আস্থা: ${CONF_BN[c]||"-"}" aria-label="আস্থা ${CONF_BN[c]||"-"}"></i>`;
+const badge = st => `<span class="badge ${(STATUS[st]||["",""])[1]}">${(STATUS[st]||[st])[0]}</span>`;
+function journeyItems(s){ return s.doc && s.doc.review.level!=="blocked" ? s.doc.comparisons.filter(c=>c.status!=="match") : []; }
+function defaultDecisions(r){
+  const d={};
+  for(const c of r.comparisons){
+    if(c.status==="mismatch" && c.conf==="high" && r.review.level!=="human") d[c.field]={from:"proof",v:c.proof_value};
+    if(c.status==="variant") d[c.field]={from:"nid",v:c.nid_value};
+  }
+  return d;
+}
+function journeyRows(s){
+  const items = journeyItems(s); if(!s.doc) return [];
+  if(s.doc.review.level==="blocked") return [["ডকুমেন্ট যাচাই",{pending:true,t:"সঠিক ডকুমেন্টের ছবি দিন"}]];
+  const rows=[]; let fixes=0;
+  for(const c of items){
+    const d=s.dec[c.field];
+    if(!d){ rows.push([`${c.field_bn}: সঠিক তথ্য`,{pending:true,t:"আপনার যাচাই বাকি"}]); continue; }
+    if(d.from==="nid") continue;
+    fixes++;
+    rows.push([`${c.field_bn}: বর্তমান (NID)`,fmtVal(c.field,c.nid_value)],[`${c.field_bn}: সঠিক তথ্য`,fmtVal(c.field,d.v)+(d.from==="typed"?" (আপনার লেখা)":"")],["প্রমাণ",c.proof_label||"প্রমাণপত্র"]);
+  }
+  if(!fixes && items.every(c=>s.dec[c.field])) rows.push(["ফলাফল","মিলিয়ে দেখা তথ্যে সংশোধনের দরকার নেই"]);
+  return rows;
+}
+function journeyState(s){
+  const items=journeyItems(s), ok=s.doc&&s.doc.review.level!=="blocked";
+  const done=[s.svc==="nid_correction", !!s.loc, !!ok, !!ok&&items.every(c=>s.dec[c.field]), !!s.confirmed];
+  return {done, cur: done.indexOf(false)};
+}
+function journeyCard(s){
+  const {done,cur}=journeyState(s);
+  const L=["প্রশ্ন বোঝা","চেকলিস্ট · অফিসিয়াল সূত্র থেকে","ডকুমেন্ট আপলোড · AI পাঠ","অমিল ও অনিশ্চয়তা যাচাই","যাচাই করা আবেদনের খসড়া"];
+  const act = cur===2 ? `<button class="btn solid" type="button" data-act="upload">ডকুমেন্ট মিলিয়ে দেখুন</button>`
+    : cur===3 ? `<button class="btn solid" type="button" data-act="review">চিহ্নিত তথ্য যাচাই করুন</button>`
+    : cur===4 ? `<button class="btn solid" type="button" data-act="draft">খসড়া চূড়ান্ত করুন</button>` : "";
+  return `<div class="card"><div class="eyebrow">NID সংশোধন · পুরো যাত্রা</div>
+    <ol class="journey">${L.map((l,i)=>`<li class="${done[i]?"done":i===cur?"cur":""}">${l}</li>`).join("")}</ol>
+    ${act?`<div class="row">${act}</div>`:cur<0?`<div class="note">সব ধাপ শেষ। এখন অফিসিয়াল পোর্টালে নিজে আবেদন জমা দিন।</div>`:""}</div>`;
+}
+function reviewCard(s){
+  const r=s.doc, lv=LEVEL[r.review.level];
+  const docs=r.documents.map(d=>`<span class="tag">${esc(d.label_bn)} · ছবির মান: ${{good:"ভালো",fair:"মাঝারি",poor:"খারাপ"}[d.quality]}</span>`).join(" ");
+  const rows=r.comparisons.map(c=>{
+    const nid=r.documents.find(d=>d.type==="nid"), pr=r.documents[c.proof_doc_index];
+    return `<tr><td>${esc(c.field_bn)}</td><td>${esc(fmtVal(c.field,c.nid_value))}${nid?cf(nid.fields[c.field].conf):""}</td><td>${esc(fmtVal(c.field,c.proof_value))}${pr?cf(pr.fields[c.field].conf):""}</td><td>${badge(c.status)}</td></tr>`;}).join("");
+  const items=journeyItems(s);
+  const dec=items.map(c=>{
+    const d=s.dec[c.field]||{}, nm=`dec-${c.field}`;
+    const why = c.detail ? `<div class="note" style="margin:0 0 4px">${esc(c.detail)}${c.needs_check?" · AI পুরোপুরি নিশ্চিত নয়, কাগজ দেখে মিলিয়ে নিন":""}</div>` : "";
+    const opt=(v,label,checked)=>`<label><input type="radio" name="${nm}" value="${v}" ${checked?"checked":""}><span>${label}</span></label>`;
+    const proofOpt = c.proof_value && ["mismatch","variant"].includes(c.status) ? opt("proof",`প্রমাণপত্র অনুযায়ী: <b>${esc(fmtVal(c.field,c.proof_value))}</b>`,d.from==="proof") : "";
+    return `<div class="dec" data-field="${c.field}"><div class="q">${esc(c.field_bn)} ${badge(c.status)}</div>${why}
+      ${proofOpt}
+      ${opt("nid",`NID-এর তথ্যই ঠিক: <b>${esc(fmtVal(c.field,c.nid_value))}</b> (সংশোধন লাগবে না)`,d.from==="nid")}
+      ${opt("typed",`নিজের কাগজ দেখে লিখব`,d.from==="typed")}
+      <input type="text" data-typed="${c.field}" ${d.from==="typed"?"":"hidden"} value="${d.from==="typed"?esc(d.v||""):""}" placeholder="${c.field==="dob"?"যেমন ২১/০৩/১৯৯৮":"প্রমাণপত্রে যেভাবে লেখা"}" aria-label="${esc(c.field_bn)} নিজে লিখুন"></div>`;}).join("");
+  return `<div class="card" id="reviewCard"><div class="eyebrow">ডকুমেন্ট যাচাই · AI পড়েছে, নিয়ম অনুযায়ী তুলনা</div>
+    <div class="case-head">${docs}</div>
+    <div class="level ${lv[1]}"><div><b>${lv[0]}</b>${r.review.reasons_bn.length?`<ul>${r.review.reasons_bn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></div>
+    ${rows?`<div class="tbl-wrap"><table class="cmp"><tr><th>তথ্য</th><th>NID</th><th>প্রমাণপত্র</th><th>ফল</th></tr>${rows}</table></div>
+    <div class="note">${cf("high")} উচ্চ ${cf("medium")} মাঝারি ${cf("low")} কম: প্রতিটি ঘর AI কতটা নিশ্চিতভাবে পড়েছে। কম আস্থার ঘর থেকে কোনো সিদ্ধান্ত নেওয়া হয় না।</div>`:""}
+    ${dec?`<div style="margin-top:10px"><b>আপনার যাচাই</b><div class="note" style="margin-top:2px">প্রতিটি চিহ্নিত তথ্যের জন্য একটি বেছে নিন। আপনার সিদ্ধান্তই খসড়ায় যাবে।</div>${dec}</div>`:""}
+    ${r.model?`<div class="note">মডেল: ${esc(r.model)} · ${bn(Math.round((r.ms||0)/1000))} সেকেন্ড · ছবি সংরক্ষণ করা হয়নি</div>`:""}</div>`;
+}
+let LAST_HITS = [];
 function renderFile(p, s, hits){
+  if(hits) LAST_HITS = hits; else hits = LAST_HITS;
   if(!p){
     fileEl.innerHTML = `<div class="card"><div class="eyebrow">আপনার কেস ফাইল</div><h2>এখানে আপনার কাজের পরিকল্পনা তৈরি হবে</h2>
       <p class="empty">একটা সেবার কথা লিখুন। Sheba AI ধাপ, কাগজপত্রের তালিকা, সরকারি ফি, আবেদনের খসড়া ও প্রতিটি তথ্যের সূত্র এখানে সাজিয়ে দেবে।</p>
@@ -450,12 +551,16 @@ function renderFile(p, s, hits){
   }
   const where = s.loc==="abroad" ? (s.country||"বিদেশে") : s.loc==="bd" ? "বাংলাদেশে" : "অবস্থান জানা নেই";
   const missing = p.form.rows.filter(r=>r[1]==null).map(r=>r[0]);
+  const gated = s.svc==="nid_correction" && !!s.doc;
+  const js = journeyState(s), canConfirm = gated && js.done[2] && js.done[3];
   fileEl.innerHTML = `
   <div class="card">
     <div class="eyebrow">আপনার কেস ফাইল</div>
     <h2>${esc(SVC[s.svc].name)}</h2>
-    <div class="case-head"><span class="tag">${esc(where)}</span>${s.field?`<span class="tag">${esc(FIELD[s.field])}</span>`:""}<span class="tag">যাচাই: ${VERIFIED}</span></div>
+    <div class="case-head"><span class="tag">${esc(where)}</span>${s.field?`<span class="tag">${esc(FIELD[s.field])}</span>`:""}<span class="tag">তথ্য যাচাই: ${VERIFIED}</span></div>
   </div>
+  ${s.svc==="nid_correction"?journeyCard(s):""}
+  ${s.svc==="nid_correction"&&s.doc?reviewCard(s):""}
   <div class="card">
     <div class="eyebrow">সরকারি ফি</div>
     <div class="fee"><span class="v">${esc(p.fee.v)}</span><span class="k">${esc(p.fee.k)}${p.fee.link?` · <a href="${SRC[p.fee.link].u}" target="_blank" rel="noopener">ফি পেজ</a>`:""}</span></div>
@@ -464,67 +569,69 @@ function renderFile(p, s, hits){
   </div>
   <div class="card">
     <div class="eyebrow">ধাপ</div>
-    <ol class="steps">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <ol class="steps">${p.steps.map(x=>`<li>${esc(stepText(x))}${Array.isArray(x)?` <span class="cite">${srcLink(x[1],true)}</span>`:""}</li>`).join("")}</ol>
   </div>
   <div class="card">
     <div class="eyebrow">কাগজপত্র · টিক দিয়ে গুছিয়ে নিন</div>
     <ul class="docs">${p.docs.map((d,i)=>`<li><label><input type="checkbox" id="doc-${s.svc}-${i}"><span>${esc(d)}</span></label></li>`).join("")}</ul>
     ${p.docsNote?`<div class="note">${esc(p.docsNote)}</div>`:""}
   </div>
-  <div class="card form">
-    <div class="eyebrow">ফর্মের খসড়া · আপনি যাচাই করে জমা দেবেন</div>
-    <h2>${esc(p.form.title)}</h2>
-    <dl>${p.form.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="${v==null?"miss":""}">${v==null?"এখনো জানা নেই":esc(v)}</dd>`).join("")}</dl>
+  <div class="card form" id="draftCard">
+    <div class="eyebrow">${gated?(s.confirmed?"যাচাই করা খসড়া":"খসড়া · আপনার যাচাই বাকি"):"ফর্মের খসড়া · আপনি যাচাই করে জমা দেবেন"}</div>
+    <h2>${esc(p.form.title)}${s.confirmed?`<span class="stamp">✓ আপনি যাচাই করেছেন</span>`:""}</h2>
+    <dl>${p.form.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="${v==null?"miss":v&&v.pending?"pending":""}">${v==null?"এখনো জানা নেই":v.pending?esc(v.t):esc(v)}</dd>`).join("")}</dl>
     ${missing.length?`<div class="note">বাকি: ${missing.map(esc).join(", ")}। চ্যাটে বললেই এখানে বসে যাবে।</div>`:""}
+    ${gated&&!s.confirmed?`<div class="note">ডকুমেন্ট থেকে নেওয়া তথ্য আপনি নিশ্চিত না করা পর্যন্ত খসড়া চূড়ান্ত হবে না।</div>`:""}
     <div class="note">NID বা পাসপোর্ট নম্বর এখানে নয়, শুধু অফিসিয়াল পোর্টালে নিজে লিখবেন।</div>
-    <div class="row"><a class="btn solid" href="${SVC[s.svc].portal}" target="_blank" rel="noopener">${esc(SVC[s.svc].portalName)} খুলুন</a><button class="btn" type="button" id="copyForm">খসড়া কপি করুন</button></div>
+    <div class="row">${gated&&!s.confirmed?`<button class="btn solid" type="button" id="confirmDraft" ${canConfirm?"":"disabled"}>খসড়া চূড়ান্ত করুন</button>`:`<a class="btn solid" href="${SVC[s.svc].portal}" target="_blank" rel="noopener">${esc(SVC[s.svc].portalName)} খুলুন</a>`}<button class="btn" type="button" id="copyForm" ${gated&&!s.confirmed?"disabled":""}>খসড়া কপি করুন</button></div>
   </div>
   <div class="card">
-    <div class="eyebrow">সূত্র</div>
+    <div class="eyebrow">সূত্র · ✓ = অফিসিয়াল সরকারি পোর্টাল</div>
     ${srcHtml(p.src)}
+    <div class="note">প্রতিটি সূত্রের ওপর মাউস রাখলে যাচাইয়ের তারিখ দেখাবে। ধাপগুলোর পাশে সেই ধাপের নির্দিষ্ট সূত্র দেওয়া আছে।</div>
     <details style="margin-top:12px"><summary>কেন এই উত্তর? তথ্যভান্ডার থেকে খুঁজে পাওয়া অংশ</summary>
       <div class="ret">${hits.length?hits.map(h=>`<div class="r">${esc(h.c.t)}<div class="note">${esc(SRC[h.c.src].t)} · স্কোর ${h.s.toFixed(2)}</div><div class="bar"><i style="width:${Math.min(100,h.s/hits[0].s*100)}%"></i></div></div>`).join(""):'<div class="note">মিল পাওয়া যায়নি।</div>'}</div>
     </details>
   </div>`;
   fileEl.querySelectorAll(".docs input").forEach(cb=>cb.addEventListener("change",()=>cb.closest("li").classList.toggle("done",cb.checked)));
+  const rerender = ()=>renderFile(plan(s),s);
+  fileEl.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{
+    const a=b.dataset.act;
+    if(a==="upload") openDocCheck();
+    else (a==="review"?$("#reviewCard"):$("#draftCard"))?.scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  fileEl.querySelectorAll(".dec input[type=radio]").forEach(rb=>rb.addEventListener("change",()=>{
+    const f=rb.closest(".dec").dataset.field, c=s.doc.comparisons.find(x=>x.field===f);
+    if(rb.value==="proof") s.dec[f]={from:"proof",v:c.proof_value};
+    else if(rb.value==="nid") s.dec[f]={from:"nid",v:c.nid_value};
+    else { delete s.dec[f]; s.typing=f; }
+    s.confirmed=null; rerender();
+    if(rb.value==="typed") fileEl.querySelector(`[data-typed="${f}"]`)?.removeAttribute("hidden"), fileEl.querySelector(`[data-typed="${f}"]`)?.focus();
+  }));
+  fileEl.querySelectorAll("[data-typed]").forEach(inp=>{
+    if(s.typing===inp.dataset.typed){ inp.hidden=false; fileEl.querySelector(`.dec[data-field="${inp.dataset.typed}"] input[value=typed]`).checked=true; }
+    inp.addEventListener("change",()=>{ const f=inp.dataset.typed, v=inp.value.trim();
+      if(v) s.dec[f]={from:"typed",v: f==="dob" ? (toIso(v)||v) : v.toUpperCase()===v||/[ঀ-৿]/.test(v)?v:v.toUpperCase()}; else delete s.dec[f];
+      s.typing=null; s.confirmed=null; rerender(); });
+  });
+  $("#confirmDraft")?.addEventListener("click",()=>{
+    s.confirmed=new Date(); rerender();
+    const fixes=journeyItems(s).filter(c=>s.dec[c.field]&&s.dec[c.field].from!=="nid");
+    addBot(`<p><b>খসড়া চূড়ান্ত হয়েছে।</b> ${fixes.length?`সংশোধন: ${fixes.map(c=>`${esc(c.field_bn)} ${esc(fmtVal(c.field,c.nid_value))} → <b>${esc(fmtVal(c.field,s.dec[c.field].v))}</b>`).join("; ")}।`:"সংশোধনের দরকার নেই।"}</p><p>এখন <b>services.nidw.gov.bd</b>-তে নিজে লগইন করে এই তথ্য দিয়ে আবেদন করুন, প্রমাণপত্র আপলোড করুন, আর ফি দিন শুধু বিকাশ/রকেটে। Sheba AI আপনার হয়ে কিছু জমা দেয় না।</p>${srcHtml(["nid_portal","nid_fees","bdnews_ka"])}`);
+  });
   $("#copyForm").addEventListener("click",async e=>{
-    const txt = p.form.title+"\n"+p.form.rows.map(([k,v])=>`${k}: ${v??"—"}`).join("\n")+"\nকাগজপত্র:\n- "+p.docs.join("\n- ");
+    const txt = p.form.title+(s.confirmed?" (যাচাই করা)":"")+"\n"+p.form.rows.map(([k,v])=>`${k}: ${v==null?"—":v.pending?v.t:v}`).join("\n")+"\nকাগজপত্র:\n- "+p.docs.join("\n- ");
     try{ await navigator.clipboard.writeText(txt); e.target.textContent="কপি হয়েছে"; }
     catch{ e.target.textContent="কপি করা যায়নি"; }
     setTimeout(()=>e.target.textContent="খসড়া কপি করুন",1800);
   });
 }
 
-/* ---------------- Live AI (Claude, via the artifact's sample capability) ---------------- */
-let sample = null, aiOn = false, API = false;
+/* ---------------- AI status pill ---------------- */
+let API = false;
 function setAiPill(){
-  const pill=$("#aiPill"); pill.classList.toggle("on",aiOn);
-  if(API){ pill.classList.add("on"); $("#aiLabel").textContent="লাইভ AI · যাচাই করা সূত্র"; pill.disabled=true; return; }
-  $("#aiLabel").textContent = aiOn ? "লাইভ AI: Claude" : sample ? "যাচাই করা তথ্যভান্ডার · AI চালু করুন" : "যাচাই করা তথ্যভান্ডার";
-  pill.disabled = !sample;
-}
-(async()=>{ try{ sample = window.claude ? await window.claude.use("sample") : null; }catch{ sample=null; }
-  if(sample){ aiOn=true; } setAiPill(); })();
-$("#aiPill").addEventListener("click",()=>{ if(sample){aiOn=!aiOn; setAiPill();} });
-
-async function liveAnswer(question, s, hits, p){
-  const ctx = hits.map((h,i)=>`[${i+1}] ${h.c.t} (সূত্র: ${SRC[h.c.src].t})`).join("\n");
-  const prompt = `You are Sheba AI, a guide for Bangladesh government services.
-Rules: answer ONLY from the numbered sources below. If they don't cover the question, say you are not sure and point to the official portal (${SVC[s.svc].portalName}). Never guess fees, dates or requirements. Never ask for passwords, OTPs or ID numbers. Reply in the user's language (Bangla script if they wrote Bangla or Banglish), simple words, at most 110 words, no headings. Don't list sources; the page shows them. End with one short next step.
-User situation: service=${SVC[s.svc].name}; location=${s.loc==="abroad"?(s.country||"abroad"):s.loc==="bd"?"Bangladesh":"unknown"}${s.field?"; field="+FIELD[s.field]:""}.
-Sources:
-${ctx}
-
-User: ${question}`;
-  const bub = addBot('<span class="typing"><i></i><i></i><i></i></span>',{ai:true});
-  try{
-    const {text} = await sample(prompt,{modelTier:"quick",cache:false,onText:({text})=>{bub.textContent=text; scroll();}});
-    bub.textContent = text; bub.insertAdjacentHTML("beforeend", srcHtml(p.src));
-    return true;
-  }catch(e){
-    if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code)){ sample=null; aiOn=false; setAiPill(); }
-    bub.parentElement.remove(); return false;
-  }
+  const pill=$("#aiPill"); pill.classList.toggle("on",API); pill.disabled=true;
+  $("#aiLabel").textContent = API ? "লাইভ AI · যাচাই করা সূত্র" : "যাচাই করা তথ্যভান্ডার (AI বন্ধ)";
 }
 
 /* ---------------- Conversation engine ---------------- */
@@ -576,7 +683,7 @@ async function handle(raw, {instant=false}={}){
       return;
     }
     const over = asked && official && asked>official ? `<p>আপনার কাছে চাওয়া হচ্ছে ${taka(asked)}, যা সরকারি ফির চেয়ে <b>${taka(asked-official)} বেশি</b>।</p>` : asked && !official ? `<p>আপনার কাছে চাওয়া হচ্ছে ${taka(asked)}।</p>` : "";
-    addBot(`<div class="warn"><b>সাবধান: দালালকে টাকা দেবেন না।</b><p style="margin:6px 0 0">${line}</p>${over}<p style="margin:6px 0 0">ফি শুধু অফিসিয়াল মাধ্যমে দিন: ${S.svc.startsWith("nid")?"বিকাশ/রকেটে NID পেমেন্ট অপশনে":"ই-চালান বা নির্ধারিত ব্যাংকে"}, এবং রসিদ রাখুন।${S.svc.startsWith("nid")?" অভিযোগ বা তথ্যের জন্য NID হটলাইন ১০৫।":""}</p></div>${srcHtml(S.svc.startsWith("nid")?["tbs_nid","unb_broker","nid_fees"]:["unb_ep_fees","wiki_pass"])}`);
+    addBot(`<div class="warn"><b>সাবধান: দালালকে টাকা দেবেন না।</b><p style="margin:6px 0 0">${line}</p>${over}<p style="margin:6px 0 0">ফি শুধু অফিসিয়াল মাধ্যমে দিন: ${S.svc.startsWith("nid")?"বিকাশ/রকেটে NID পেমেন্ট অপশনে":"ই-চালান বা নির্ধারিত ব্যাংকে"}, এবং রসিদ রাখুন।${S.svc.startsWith("nid")?" অভিযোগ বা তথ্যের জন্য NID হটলাইন ১০৫।":""}</p></div>${srcHtml(S.svc.startsWith("nid")?["tbs_nid","unb_broker","nid_fees"]:["ep_fees"])}`);
     if(p0) renderFile(p0,S,retrieve(S.turns.join(" "),S.svc,S.loc));
     return;
   }
@@ -605,8 +712,7 @@ async function handle(raw, {instant=false}={}){
   renderFile(p,S,hits);
   const side = window.matchMedia("(max-width:880px)").matches ? "নিচে" : "ডান পাশে";
 
-  if(API && !instant){ if(await apiAnswer(text,S,p)) return; }
-  else if(aiOn && sample && !instant){ if(await liveAnswer(text,S,hits,p)) return; }
+  if(API && !instant){ if(await apiAnswer(text,S,p)){ nudgeDocs(); return; } }
 
   let extra="";
   if(S.svc==="passport" && S.loc!=="abroad"){
@@ -614,7 +720,13 @@ async function handle(raw, {instant=false}={}){
       : `<p>আপনার পছন্দে সরকারি ফি <b>${p.fee.v}</b>, ভ্যাটসহ।</p>`;
   }
   if(S.svc==="passport" && S.loc==="abroad" && S.delivery==="super") extra=`<p>খেয়াল করুন: সুপার এক্সপ্রেস বিদেশ থেকে পাওয়া যায় না।</p>`;
-  addBot(`<p>${esc(p.summary)}</p><ol>${p.steps.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${extra}<p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side} সাজানো আছে।</p>${srcHtml(p.src.slice(0,3))}`);
+  addBot(`<p>${esc(p.summary)}</p><ol>${p.steps.slice(0,3).map(x=>`<li>${esc(stepText(x))}</li>`).join("")}</ol>${extra}<p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side} সাজানো আছে।</p>${srcHtml(p.src.slice(0,3))}`);
+  nudgeDocs();
+}
+function nudgeDocs(){
+  if(S.svc!=="nid_correction" || S.doc || !S.loc || S.nudged || S.field==="address") return;
+  S.nudged=true;
+  addBot(`<p><b>পরের ধাপ: ডকুমেন্ট মিলিয়ে দেখি।</b> আপনার NID আর SSC সনদের (বা জন্ম নিবন্ধনের) ছবি দিলে AI দুটো পড়বে, কোন তথ্য মিলছে না দেখাবে, আর আপনি যাচাই করলে আবেদনের খসড়া তৈরি হবে।</p><div class="chips"><button class="chip" type="button" data-doc="1">ডকুমেন্ট মিলিয়ে দেখুন</button></div>`);
 }
 
 
@@ -670,9 +782,9 @@ function openDocCheck(){
       <div class="slot"><b>২. SSC সনদ বা জন্ম নিবন্ধন</b><input type="file" accept="image/*" id="dB${n}"><img id="pB${n}" hidden alt="প্রমাণপত্রের ছবি"></div>
     </div>
     <div class="row"><button class="btn solid" type="button" id="go${n}">মিলিয়ে দেখুন</button><button class="btn" type="button" id="smp${n}">নমুনা ডকুমেন্ট দিয়ে চেষ্টা করুন</button></div>
-    <div class="warn" style="margin-top:10px"><b>এটি ডেমো সংস্করণ: আসল NID বা সনদের ছবি দেবেন না।</b> নমুনা ডকুমেন্ট দিয়ে চেষ্টা করুন। ছবি পড়তে AI সেবায় (Google Gemini) পাঠানো হয়; আমাদের সার্ভার কিছু সংরক্ষণ করে না, আর আইডি বা রোল নম্বর কখনো দেখানো হয় না।</div>`);
+    <div class="warn" style="margin-top:10px"><b>এটি ডেমো সংস্করণ: আসল NID বা সনদের ছবি দেবেন না।</b> নমুনা ডকুমেন্ট দিয়ে চেষ্টা করুন। ছবি ছোট করে শুধু পড়ার জন্য AI সেবায় (Google Gemini) পাঠানো হয়; আমাদের সার্ভার ডিস্ক, ডেটাবেস বা লগে কিছু রাখে না, আর আইডি বা রোল নম্বর কখনো দেখানো হয় না। <a href="https://github.com/AnikaTasnim106/Sheba-AI/blob/main/PRIVACY.md" target="_blank" rel="noopener">বিস্তারিত গোপনীয়তা নীতি</a>।</div>`);
   const files = {A:null,B:null};
-  const show = (k,blob)=>{ files[k]=blob; const im=$("#p"+k+n); im.src=URL.createObjectURL(blob); im.hidden=false; };
+  const show = (k,blob)=>{ files[k]=blob; const im=$("#p"+k+n); if(im.src.startsWith("blob:")) URL.revokeObjectURL(im.src); im.src=URL.createObjectURL(blob); im.hidden=false; };
   $("#dA"+n).addEventListener("change",e=>e.target.files[0]&&show("A",e.target.files[0]));
   $("#dB"+n).addEventListener("change",e=>e.target.files[0]&&show("B",e.target.files[0]));
   $("#smp"+n).addEventListener("click",async e=>{
@@ -687,36 +799,35 @@ function openDocCheck(){
       const images = await Promise.all([toJpeg(files.A),toJpeg(files.B)]);
       const r = await post("api/vision",{images},60000);
       renderDocResult(r);
-    }catch{ addBot(`<p>ছবিগুলো পড়তে পারিনি। আরও পরিষ্কার, সোজা করে তোলা ছবি দিয়ে আবার চেষ্টা করুন।</p>`); }
+    }catch{ addBot(`<p>ছবিগুলো পড়তে পারিনি (AI সার্ভার সাড়া দেয়নি বা ছবি পড়া যায়নি)। কোনো অনুমান করছি না: আরও পরিষ্কার, সোজা করে তোলা ছবি দিয়ে আবার চেষ্টা করুন।</p>`); }
     e.target.disabled=false; e.target.textContent="আবার মিলিয়ে দেখুন";
   });
 }
+function toIso(v){ const m=String(v).replace(/[০-৯]/g,c=>BN.indexOf(c)).match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4})$/); return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:null; }
 function renderDocResult(r){
-  const docs = r.documents||[];
-  const mm = r.mismatches||[];
-  const nidIdx = Math.max(0, docs.findIndex(d=>d.type==="nid"));
-  const badField = new Set(mm.map(m=>m.field));
-  const head = `<tr><th>তথ্য</th>${docs.map(d=>`<th>${esc(d.label_bn||d.type)}</th>`).join("")}</tr>`;
-  const rows = DOCFIELDS.map(([k,label])=>`<tr><td>${label}</td>${docs.map((d,i)=>{
-      const cls = badField.has(k) ? (i===nidIdx?"bad":"good") : "";
-      return `<td class="${cls}">${esc(fmtVal(k,d.fields?.[k]))}</td>`;}).join("")}</tr>`).join("");
-  const notes = docs.filter(d=>d.notes_bn).map(d=>`<p class="note">${esc(d.label_bn||d.type)}: ${esc(d.notes_bn)}</p>`).join("");
-  const mmHtml = mm.length ? mm.map(m=>`<div class="fix"><span>${esc((DOCFIELDS.find(x=>x[0]===m.field)||[0,m.field])[1])}:</span><s>${esc(fmtVal(m.field,m.nid_value))}</s><span>→</span><b>${esc(fmtVal(m.field,m.proof_value))}</b></div><p class="note">${esc(m.explanation_bn||"")}</p>`).join("")
-    : `<p>কোনো অমিল পাওয়া যায়নি।</p>`;
-  addBot(`<p><b>মিলিয়ে দেখলাম।</b></p><div class="tbl-wrap"><table class="cmp">${head}${rows}</table></div>${notes}${mmHtml}<p>${esc(r.recommendation_bn||"")}</p>`,{ai:true});
-  const m = mm.find(x=>x.field==="dob") || mm.find(x=>x.field==="name_en"||x.field==="name_bn") || mm[0];
-  if(!m) return;
-  const loc=S.loc, country=S.country;
-  Object.assign(S,fresh(),{loc,country,turns:S.turns});
-  S.svc="nid_correction";
-  S.field = m.field==="dob" ? "dob" : (m.field==="name_en"||m.field==="name_bn") ? "name" : (r.nid_field_to_correct==="dob"||r.nid_field_to_correct==="name" ? r.nid_field_to_correct : null);
-  const proofDoc = docs[m.proof_doc_index] || docs.find((d,i)=>i!==nidIdx);
-  S.correction = {from:fmtVal(m.field,m.nid_value), to:fmtVal(m.field,m.proof_value), proof:proofDoc?.label_bn||"প্রমাণপত্র"};
+  const docs=r.documents||[], lv=LEVEL[r.review.level]||LEVEL.human;
+  const head=`<tr><th>তথ্য</th>${docs.map(d=>`<th>${esc(d.label_bn||d.type)}</th>`).join("")}</tr>`;
+  const st=Object.fromEntries((r.comparisons||[]).map(c=>[c.field,c.status]));
+  const rows=DOCFIELDS.filter(([k])=>docs.some(d=>d.fields?.[k]?.value)).map(([k,label])=>`<tr><td>${label}${st[k]&&st[k]!=="match"?" "+badge(st[k]):""}</td>${docs.map(d=>{
+      const f=d.fields?.[k]||{}; const cls = st[k]==="mismatch" ? (d.type==="nid"?"bad":"good") : "";
+      return `<td class="${cls}">${esc(fmtVal(k,f.value))}${f.value?cf(f.conf):""}</td>`;}).join("")}</tr>`).join("");
+  addBot(`<p><b>মিলিয়ে দেখলাম।</b> AI প্রতিটি ঘর পড়েছে, তারপর নির্দিষ্ট নিয়মে তুলনা করা হয়েছে।</p>
+    <div class="level ${lv[1]}"><div><b>${lv[0]}</b>${r.review.reasons_bn.length?`<ul>${r.review.reasons_bn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></div>
+    ${rows?`<div class="tbl-wrap"><table class="cmp">${head}${rows}</table></div>`:""}
+    <p>${esc(r.recommendation_bn||"")}</p>`,{ai:true});
+  if(r.review.level==="blocked") return;
+  if(S.svc!=="nid_correction"){ const loc=S.loc, country=S.country; Object.assign(S,fresh(),{loc,country,turns:S.turns}); S.svc="nid_correction"; }
+  S.doc=r; S.dec=defaultDecisions(r); S.confirmed=null; S.nudged=true;
+  const m=(r.mismatches||[])[0];
+  S.field = r.nid_field_to_correct || (m ? (m.field==="dob"?"dob":m.field.startsWith("name")?"name":S.field) : S.field) || S.field;
   S.turns.push("NID সংশোধন "+(FIELD[S.field]||""));
-  const p = plan(S);
-  renderFile(p,S,retrieve(S.turns.join(" "),S.svc,S.loc));
+  renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc));
+  const pending=journeyItems(S).filter(c=>!S.dec[c.field]).length;
+  const side = window.matchMedia("(max-width:880px)").matches ? "নিচে" : "ডান পাশে";
   if(!S.loc){ S.asked.loc=true; S.lastQ="Are you in Bangladesh or abroad (which country)?";
-    addBot(`<p>সংশোধনের খসড়া কেস ফাইলে বসিয়ে দিয়েছি। নিয়ম ঠিক করতে একটা প্রশ্ন: আপনি এখন কোথায় আছেন?</p>${chipsHtml(["বাংলাদেশে আছি","বিদেশে আছি (সৌদি আরব)","বিদেশে আছি (মালয়েশিয়া)"])}`); }
+    addBot(`<p>ফলাফল কেস ফাইলে বসিয়েছি। নিয়ম ঠিক করতে একটা প্রশ্ন: আপনি এখন কোথায় আছেন?</p>${chipsHtml(["বাংলাদেশে আছি","বিদেশে আছি (সৌদি আরব)","বিদেশে আছি (মালয়েশিয়া)"])}`); return; }
+  addBot(pending ? `<p>${side} কেস ফাইলে <b>${bn(pending)}টি তথ্য</b> আপনার যাচাইয়ের অপেক্ষায়। নিজের কাগজ দেখে প্রতিটির জন্য একটি বেছে নিন, তারপর খসড়া চূড়ান্ত করুন।</p>`
+    : `<p>${side} কেস ফাইলে খসড়া তৈরি। একবার মিলিয়ে <b>“খসড়া চূড়ান্ত করুন”</b> চাপুন; আপনি নিশ্চিত না করা পর্যন্ত এটি চূড়ান্ত হবে না।</p>`);
 }
 
 /* ---------------- Wiring ---------------- */
@@ -742,18 +853,4 @@ function start(withExample){
 $("#reset").addEventListener("click",()=>start(false));
 start(true);
 
-/* Voice input (dictation capability, where the viewer supports it) */
-(async()=>{
-  let d=null; try{ d = window.claude ? await window.claude.use("dictation") : null; }catch{}
-  if(!d) return;
-  const mic=$("#mic"); mic.hidden=false; let on=false, base="";
-  d.onPartial(({text})=>{ q.value=base+text; });
-  d.onFinal(({text})=>{ base+=text+" "; q.value=base; });
-  d.onState(({state})=>{ on = state==="listening"||state==="starting"; mic.classList.toggle("rec",on); });
-  mic.addEventListener("click",()=>{
-    if(on){ d.stop().catch(()=>{}); return; }
-    base=q.value?q.value+" ":"";
-    d.start({language:"bn"}).catch(e=>{ if(e&&e.code==="unavailable") d.start().catch(()=>{}); else if(e&&e.code==="not_granted") mic.hidden=true; });
-  });
-})();
 </script>

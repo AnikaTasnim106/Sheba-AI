@@ -2,7 +2,7 @@
 // POST /api/chat  {mode:"answer", text, state, history} -> {reply, used, hits}
 // GET  /api/chat                                        -> {ok, ai}
 import { geminiJSON, hasKey, scrubIds, limited } from "../lib/gemini.js";
-import { SRC, FEES, SVC, retrieve } from "../lib/kb.js";
+import { SRC, FEES, FEES_USD, SVC, retrieve } from "../lib/kb.js";
 
 const UNDERSTAND = `You read one message a citizen wrote to Sheba AI, a guide for Bangladesh government services. The message may be Bangla, Banglish (Bangla in Latin letters) or English, often informal or misspelled.
 Use the conversation state for context (e.g. a short reply like "dhaka" answers the earlier location question).
@@ -26,7 +26,7 @@ broker = someone (dalal, middleman, office staff, agent) asks for money beyond t
 
 const ANSWER = `You are Sheba AI, a guide for Bangladesh government services.
 Rules:
-- Answer ONLY from the numbered SOURCES and the FACTS block. If they don't answer the question, say plainly that you are not sure and point to the official portal. Never guess fees, dates, offices or requirements.
+- Answer ONLY from the numbered SOURCES and the FACTS block. Prefer official government sources over news reports when they differ. If they don't answer the question, say plainly that you are not sure and point to the official portal. Never guess fees, dates, offices or requirements.
 - Never ask for passwords, OTPs or ID numbers. Never repeat an ID number.
 - Reply in the user's language: Bangla script if they wrote Bangla or Banglish, English if they wrote English. Simple words, short sentences, at most 120 words, no headings, no markdown.
 - Answer the user's actual question first, then give one short next step.
@@ -81,10 +81,12 @@ export default async function handler(req, res) {
       const svc = SVC[state.svc] ? state.svc : null;
       const history = (Array.isArray(body.history) ? body.history : []).slice(-6).join(" ");
       const hits = retrieve(`${history} ${text}`, svc, state.loc, 5);
-      const sources = hits.map((h, i) => `[${i + 1}] ${h.c.t} (${SRC[h.c.src].t})`).join("\n");
+      const sources = hits.map((h, i) => `[${i + 1}] ${h.c.t} (${SRC[h.c.src].type === "official" ? "official government source" : "news report"}: ${SRC[h.c.src].t})`).join("\n");
       let facts = `Service: ${svc ? SVC[svc].name : "unknown"}. Official portal: ${svc ? SVC[svc].portalName : "-"}. User location: ${state.loc === "abroad" ? (state.country || "abroad") : state.loc === "bd" ? "Bangladesh" : "unknown"}.`;
       if (svc === "passport" && state.loc !== "abroad" && state.pages && state.validity && state.delivery)
         facts += ` Official fee for the user's choice (${state.pages} pages, ${state.validity} years, ${state.delivery}): BDT ${FEES[state.pages][state.validity][state.delivery]} including VAT.`;
+      if (svc === "passport" && state.loc === "abroad" && state.pages && state.validity && ["regular", "express"].includes(state.delivery))
+        facts += ` Official mission fee for the user's choice (${state.pages} pages, ${state.validity} years, ${state.delivery}): USD ${FEES_USD.general[state.pages][state.validity][state.delivery]} for general applicants, USD ${FEES_USD.labour_student[state.pages][state.validity][state.delivery]} for workers and students.`;
       const { json, model } = await geminiJSON({ system: ANSWER, parts: [{ text: `FACTS: ${facts}\nSOURCES:\n${sources}\n\n${history ? `Earlier messages from the user (for context): ${history}\n` : ""}User: ${text}` }], temperature: 0.2, speed: "fast", timeoutMs: 15000, perTryMs: 9000 });
       const used = (Array.isArray(json.used) ? json.used : []).map(n => hits[n - 1]).filter(Boolean).map(h => h.c.src);
       return send(res, 200, {

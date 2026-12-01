@@ -1,0 +1,16 @@
+{
+  "name": "sheba-ai-eval",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic document generator for the Sheba AI evaluation. Only needed to regenerate the dataset; running the evaluation needs no install.",
+  "scripts": {
+    "generate": "node generate-dataset.mjs",
+    "test": "node test-compare.mjs",
+    "eval": "node run-eval.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/hind-siliguri": "^5.0.0",
+    "@fontsource/noto-serif-bengali": "^5.0.0",
+    "playwright": "^1.48.0"
+  }
+}

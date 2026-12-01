@@ -1,0 +1,2404 @@
+{
+ "generated": "2026-12-01",
+ "seed": 2026,
+ "n": 40,
+ "note": "Synthetic, fictional people. Truth = the values rendered into each image. expected = what a correct system should report per field.",
+ "cases": [
+  {
+   "id": "p01",
+   "kind": "none",
+   "tier": "clean",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ARIFUL UDDIN",
+     "name_bn": "আরিফুল উদ্দিন",
+     "father": "মোস্তফা কামাল",
+     "mother": "কোহিনূর বেগম",
+     "dob": "1994-02-07"
+    },
+    "ssc": {
+     "name_en": "ARIFUL UDDIN",
+     "father": "MOSTOFA KAMAL",
+     "mother": "KOHINUR BEGUM",
+     "dob": "1994-02-07"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p01-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.4,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p01-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.2,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p02",
+   "kind": "none",
+   "tier": "mild",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "TANZILA AKTER",
+     "name_bn": "তানজিলা আক্তার",
+     "father": "আবুল কালাম",
+     "mother": "মাহমুদা খাতুন",
+     "dob": "1983-05-09"
+    },
+    "ssc": {
+     "name_en": "TANZILA AKTER",
+     "father": "ABUL KALAM",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "1983-05-09"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p02-nid.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.5,
+     "blur_px": 0.69,
+     "contrast": 0.92,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p02-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 4.4,
+     "blur_px": 0.39,
+     "contrast": 0.95,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p03",
+   "kind": "none",
+   "tier": "clean",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "NUSRAT JAHAN",
+     "name_bn": "নুসরাত জাহান",
+     "father": "আনোয়ার হোসেন",
+     "mother": "কোহিনূর বেগম",
+     "dob": "1994-06-16"
+    },
+    "ssc": {
+     "name_en": "NUSRAT JAHAN",
+     "father": "ANOWAR HOSSAIN",
+     "mother": "KOHINUR BEGUM",
+     "dob": "1994-06-16"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p03-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.4,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p03-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p04",
+   "kind": "dob",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "day"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MEHEDI RAHMAN",
+     "name_bn": "মেহেদী রহমান",
+     "father": "মোঃ হারুনুর রশিদ",
+     "mother": "সালেহা বেগম",
+     "dob": "2003-03-28"
+    },
+    "ssc": {
+     "name_en": "MEHEDI RAHMAN",
+     "father": "MD. HARUNUR RASHID",
+     "mother": "SALEHA BEGUM",
+     "dob": "2003-03-19"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p04-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p04-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -2.8,
+     "blur_px": 0.35,
+     "contrast": 0.9,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p05",
+   "kind": "dob",
+   "tier": "hard",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "year"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "NASRIN ISLAM",
+     "name_bn": "নাসরিন ইসলাম",
+     "father": "মোঃ আব্দুর রহমান",
+     "mother": "রোকেয়া বেগম",
+     "dob": "2005-01-18"
+    },
+    "ssc": {
+     "name_en": "NASRIN ISLAM",
+     "father": "MD. ABDUR RAHMAN",
+     "mother": "ROKEYA BEGUM",
+     "dob": "2004-01-18"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p05-nid.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": -6.2,
+     "blur_px": 1.66,
+     "contrast": 0.6,
+     "brightness": 1.15,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p05-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": -5.6,
+     "blur_px": 2.16,
+     "contrast": 0.57,
+     "brightness": 1.15,
+     "glare": false,
+     "cropped": true
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p06",
+   "kind": "name_en",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "KAMRUL RAHMEN",
+     "name_bn": "কামরুল রহমান",
+     "father": "মোঃ হারুনুর রশিদ",
+     "mother": "শাহানাজ পারভীন",
+     "dob": "1993-12-12"
+    },
+    "ssc": {
+     "name_en": "KAMRUL RAHMAN",
+     "father": "MD. HARUNUR RASHID",
+     "mother": "SHAHANAZ PARVIN",
+     "dob": "1993-12-12"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p06-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p06-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1.2,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p07",
+   "kind": "father",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "father",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "mismatch",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ARIFUL ALAM",
+     "name_bn": "আরিফুল আলম",
+     "father": "সিরাজুল ইসলাম",
+     "mother": "হাসিনা বেগম",
+     "dob": "2006-07-10"
+    },
+    "ssc": {
+     "name_en": "ARIFUL ALAM",
+     "father": "DELOWAR HOSSAIN",
+     "mother": "HASINA BEGUM",
+     "dob": "2006-07-10"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p07-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.4,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p07-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.7,
+     "blur_px": 0.31,
+     "contrast": 0.92,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p08",
+   "kind": "mother",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "mother",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "mismatch",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SHAFIQUL HOSSAIN",
+     "name_bn": "শফিকুল হোসেন",
+     "father": "শহিদুল ইসলাম",
+     "mother": "হাসিনা বেগম",
+     "dob": "1990-07-18"
+    },
+    "ssc": {
+     "name_en": "SHAFIQUL HOSSAIN",
+     "father": "SHAHIDUL ISLAM",
+     "mother": "NAZMA AKTER",
+     "dob": "1990-07-18"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p08-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.9,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p08-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.6,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p09",
+   "kind": "variant",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "abbreviation_only"
+    }
+   ],
+   "expected": {
+    "name_en": "variant",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MD. TANVIR RAHMAN",
+     "name_bn": "তানভীর রহমান",
+     "father": "জয়নাল আবেদীন",
+     "mother": "ফিরোজা বেগম",
+     "dob": "1997-12-13"
+    },
+    "ssc": {
+     "name_en": "MOHAMMAD TANVIR RAHMAN",
+     "father": "JOYNAL ABEDIN",
+     "mother": "FEROZA BEGUM",
+     "dob": "1997-12-13"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p09-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p09-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 3.8,
+     "blur_px": 0.43,
+     "contrast": 0.89,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p10",
+   "kind": "multi",
+   "tier": "hard",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "year"
+    },
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SHARMIN EKTER",
+     "name_bn": "শারমিন আক্তার",
+     "father": "নুরুল আমিন",
+     "mother": "শাহানাজ পারভীন",
+     "dob": "1995-11-24"
+    },
+    "ssc": {
+     "name_en": "SHARMIN AKTER",
+     "father": "NURUL AMIN",
+     "mother": "SHAHANAZ PARVIN",
+     "dob": "1996-11-24"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p10-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.4,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p10-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": -0.9,
+     "blur_px": 1.41,
+     "contrast": 0.63,
+     "brightness": 0.7,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p11",
+   "kind": "none",
+   "tier": "mild",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "NUSRAT JAHAN",
+     "name_bn": "নুসরাত জাহান",
+     "father": "আব্দুল মালেক",
+     "mother": "নাজমা আক্তার",
+     "dob": "1987-05-29"
+    },
+    "ssc": {
+     "name_en": "NUSRAT JAHAN",
+     "father": "ABDUL MALEK",
+     "mother": "NAZMA AKTER",
+     "dob": "1987-05-29"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p11-nid.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.3,
+     "blur_px": 0.33,
+     "contrast": 0.86,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p11-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 2.5,
+     "blur_px": 0.32,
+     "contrast": 0.91,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p12",
+   "kind": "none",
+   "tier": "clean",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ROKSANA KHATUN",
+     "name_bn": "রোকসানা খাতুন",
+     "father": "মোস্তফা কামাল",
+     "mother": "মাহমুদা খাতুন",
+     "dob": "2000-09-27"
+    },
+    "ssc": {
+     "name_en": "ROKSANA KHATUN",
+     "father": "MOSTOFA KAMAL",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "2000-09-27"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p12-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.8,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p12-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.2,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p13",
+   "kind": "none",
+   "tier": "mild",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MAHMUDUL RAHMAN",
+     "name_bn": "মাহমুদুল রহমান",
+     "father": "সিরাজুল ইসলাম",
+     "mother": "মাহমুদা খাতুন",
+     "dob": "1988-08-05"
+    },
+    "ssc": {
+     "name_en": "MAHMUDUL RAHMAN",
+     "father": "SIRAJUL ISLAM",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "1988-08-05"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p13-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p13-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 2.3,
+     "blur_px": 0.66,
+     "contrast": 0.88,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p14",
+   "kind": "dob",
+   "tier": "hard",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "year"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ROKSANA FERDOUS",
+     "name_bn": "রোকসানা ফেরদৌস",
+     "father": "আব্দুল করিম",
+     "mother": "নাজমা আক্তার",
+     "dob": "1998-09-10"
+    },
+    "ssc": {
+     "name_en": "ROKSANA FERDOUS",
+     "father": "ABDUL KARIM",
+     "mother": "NAZMA AKTER",
+     "dob": "1999-09-10"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p14-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p14-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": 3.3,
+     "blur_px": 2.07,
+     "contrast": 0.57,
+     "brightness": 1.15,
+     "glare": false,
+     "cropped": true
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p15",
+   "kind": "dob",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "day"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "FATEMA FERDOUS",
+     "name_bn": "ফাতেমা ফেরদৌস",
+     "father": "আনোয়ার হোসেন",
+     "mother": "জাহানারা বেগম",
+     "dob": "1984-01-14"
+    },
+    "ssc": {
+     "name_en": "FATEMA FERDOUS",
+     "father": "ANOWAR HOSSAIN",
+     "mother": "JAHANARA BEGUM",
+     "dob": "1984-01-15"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p15-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.2,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p15-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p16",
+   "kind": "name_en",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "KAMRUL ALEM",
+     "name_bn": "কামরুল আলম",
+     "father": "শহিদুল ইসলাম",
+     "mother": "মাহমুদা খাতুন",
+     "dob": "1975-09-07"
+    },
+    "ssc": {
+     "name_en": "KAMRUL ALAM",
+     "father": "SHAHIDUL ISLAM",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "1975-09-07"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p16-nid.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.7,
+     "blur_px": 0.35,
+     "contrast": 0.94,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p16-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.3,
+     "blur_px": 0.5,
+     "contrast": 0.89,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p17",
+   "kind": "father",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "father",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "mismatch",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SAKIB UDDIN",
+     "name_bn": "সাকিব উদ্দিন",
+     "father": "নুরুল আমিন",
+     "mother": "রাশিদা খাতুন",
+     "dob": "1993-12-28"
+    },
+    "ssc": {
+     "name_en": "SAKIB UDDIN",
+     "father": "MD. HARUNUR RASHID",
+     "mother": "RASHIDA KHATUN",
+     "dob": "1993-12-28"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p17-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.2,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p17-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.3,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p18",
+   "kind": "mother",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "mother",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "mismatch",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ROKSANA ISLAM",
+     "name_bn": "রোকসানা ইসলাম",
+     "father": "আবুল কালাম",
+     "mother": "ফিরোজা বেগম",
+     "dob": "1991-09-14"
+    },
+    "ssc": {
+     "name_en": "ROKSANA ISLAM",
+     "father": "ABUL KALAM",
+     "mother": "NAZMA AKTER",
+     "dob": "1991-09-14"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p18-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.6,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p18-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.1,
+     "blur_px": 0.64,
+     "contrast": 0.86,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p19",
+   "kind": "variant",
+   "tier": "hard",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "abbreviation_only"
+    }
+   ],
+   "expected": {
+    "name_en": "variant",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MD. SAKIB UDDIN",
+     "name_bn": "সাকিব উদ্দিন",
+     "father": "আব্দুল মালেক",
+     "mother": "নাজমা আক্তার",
+     "dob": "1988-11-29"
+    },
+    "ssc": {
+     "name_en": "MOHAMMAD SAKIB UDDIN",
+     "father": "ABDUL MALEK",
+     "mother": "NAZMA AKTER",
+     "dob": "1988-11-29"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p19-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1.3,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p19-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": 3.1,
+     "blur_px": 1.45,
+     "contrast": 0.69,
+     "brightness": 0.7,
+     "glare": false,
+     "cropped": true
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p20",
+   "kind": "multi",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "day"
+    },
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "TASSLIMA KHATUN",
+     "name_bn": "তাসলিমা খাতুন",
+     "father": "দেলোয়ার হোসেন",
+     "mother": "জাহানারা বেগম",
+     "dob": "1977-08-18"
+    },
+    "ssc": {
+     "name_en": "TASLIMA KHATUN",
+     "father": "DELOWAR HOSSAIN",
+     "mother": "JAHANARA BEGUM",
+     "dob": "1977-08-09"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p20-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.4,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p20-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.8,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p21",
+   "kind": "none",
+   "tier": "clean",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SAKIB UDDIN",
+     "name_bn": "সাকিব উদ্দিন",
+     "father": "আব্দুল করিম",
+     "mother": "জাহানারা বেগম",
+     "dob": "1984-04-19"
+    },
+    "ssc": {
+     "name_en": "SAKIB UDDIN",
+     "father": "ABDUL KARIM",
+     "mother": "JAHANARA BEGUM",
+     "dob": "1984-04-19"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p21-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.8,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p21-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p22",
+   "kind": "none",
+   "tier": "mild",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ROKSANA JAHAN",
+     "name_bn": "রোকসানা জাহান",
+     "father": "আবুল কালাম",
+     "mother": "মমতাজ বেগম",
+     "dob": "2005-08-11"
+    },
+    "ssc": {
+     "name_en": "ROKSANA JAHAN",
+     "father": "ABUL KALAM",
+     "mother": "MOMTAZ BEGUM",
+     "dob": "2005-08-11"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p22-nid.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 4.3,
+     "blur_px": 0.6,
+     "contrast": 0.91,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p22-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 0.9,
+     "blur_px": 0.52,
+     "contrast": 0.91,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p23",
+   "kind": "none",
+   "tier": "hard",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SAKIB AHMED",
+     "name_bn": "সাকিব আহমেদ",
+     "father": "জয়নাল আবেদীন",
+     "mother": "আছিয়া খাতুন",
+     "dob": "2005-04-16"
+    },
+    "ssc": {
+     "name_en": "SAKIB AHMED",
+     "father": "JOYNAL ABEDIN",
+     "mother": "ASIA KHATUN",
+     "dob": "2005-04-16"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p23-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p23-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": 6,
+     "blur_px": 1.38,
+     "contrast": 0.6,
+     "brightness": 1.15,
+     "glare": true,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p24",
+   "kind": "dob",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "day"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "RAHIMA BEGUM",
+     "name_bn": "রহিমা বেগম",
+     "father": "জয়নাল আবেদীন",
+     "mother": "রোকেয়া বেগম",
+     "dob": "1984-05-06"
+    },
+    "ssc": {
+     "name_en": "RAHIMA BEGUM",
+     "father": "JOYNAL ABEDIN",
+     "mother": "ROKEYA BEGUM",
+     "dob": "1984-05-05"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p24-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p24-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p25",
+   "kind": "dob",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "day"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ROKSANA AKTER",
+     "name_bn": "রোকসানা আক্তার",
+     "father": "দেলোয়ার হোসেন",
+     "mother": "মমতাজ বেগম",
+     "dob": "1993-03-03"
+    },
+    "ssc": {
+     "name_en": "ROKSANA AKTER",
+     "father": "DELOWAR HOSSAIN",
+     "mother": "MOMTAZ BEGUM",
+     "dob": "1993-03-02"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p25-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.8,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p25-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -2.1,
+     "blur_px": 0.66,
+     "contrast": 0.88,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p26",
+   "kind": "name_en",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "RASHED MEA",
+     "name_bn": "রাশেদ মিয়া",
+     "father": "নুরুল আমিন",
+     "mother": "নাজমা আক্তার",
+     "dob": "1976-02-06"
+    },
+    "ssc": {
+     "name_en": "RASHED MIA",
+     "father": "NURUL AMIN",
+     "mother": "NAZMA AKTER",
+     "dob": "1976-02-06"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p26-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.3,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p26-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.3,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p27",
+   "kind": "father",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "father",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "mismatch",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "NASRIN JAHAN",
+     "name_bn": "নাসরিন জাহান",
+     "father": "জয়নাল আবেদীন",
+     "mother": "মমতাজ বেগম",
+     "dob": "2004-03-14"
+    },
+    "ssc": {
+     "name_en": "NASRIN JAHAN",
+     "father": "ABDUL MALEK",
+     "mother": "MOMTAZ BEGUM",
+     "dob": "2004-03-14"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p27-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.9,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p27-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1,
+     "blur_px": 0.33,
+     "contrast": 0.93,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p28",
+   "kind": "mother",
+   "tier": "hard",
+   "injected": [
+    {
+     "field": "mother",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "mismatch",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "RAHIMA JAHAN",
+     "name_bn": "রহিমা জাহান",
+     "father": "নুরুল আমিন",
+     "mother": "নাজমা আক্তার",
+     "dob": "1991-11-01"
+    },
+    "ssc": {
+     "name_en": "RAHIMA JAHAN",
+     "father": "NURUL AMIN",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "1991-11-01"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p28-nid.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": -6.9,
+     "blur_px": 1.81,
+     "contrast": 0.58,
+     "brightness": 1.15,
+     "glare": true,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p28-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": 5.3,
+     "blur_px": 2.01,
+     "contrast": 0.68,
+     "brightness": 0.7,
+     "glare": false,
+     "cropped": true
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p29",
+   "kind": "variant",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "abbreviation_only"
+    }
+   ],
+   "expected": {
+    "name_en": "variant",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MD. MAHMUDUL HOSSAIN",
+     "name_bn": "মাহমুদুল হোসেন",
+     "father": "জয়নাল আবেদীন",
+     "mother": "শাহানাজ পারভীন",
+     "dob": "2005-08-24"
+    },
+    "ssc": {
+     "name_en": "MOHAMMAD MAHMUDUL HOSSAIN",
+     "father": "JOYNAL ABEDIN",
+     "mother": "SHAHANAZ PARVIN",
+     "dob": "2005-08-24"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p29-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p29-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -1.2,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p30",
+   "kind": "multi",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "year"
+    },
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SAKEB HOSSAIN",
+     "name_bn": "সাকিব হোসেন",
+     "father": "মোস্তফা কামাল",
+     "mother": "শাহানাজ পারভীন",
+     "dob": "2003-03-07"
+    },
+    "ssc": {
+     "name_en": "SAKIB HOSSAIN",
+     "father": "MOSTOFA KAMAL",
+     "mother": "SHAHANAZ PARVIN",
+     "dob": "2004-03-07"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p30-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p30-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.6,
+     "blur_px": 0.56,
+     "contrast": 0.86,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p31",
+   "kind": "none",
+   "tier": "mild",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "SUMAIYA AKTER",
+     "name_bn": "সুমাইয়া আক্তার",
+     "father": "নুরুল আমিন",
+     "mother": "জাহানারা বেগম",
+     "dob": "1979-05-24"
+    },
+    "ssc": {
+     "name_en": "SUMAIYA AKTER",
+     "father": "NURUL AMIN",
+     "mother": "JAHANARA BEGUM",
+     "dob": "1979-05-24"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p31-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.4,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p31-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -2.1,
+     "blur_px": 0.33,
+     "contrast": 0.91,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p32",
+   "kind": "none",
+   "tier": "hard",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MORIOM KHATUN",
+     "name_bn": "মরিয়ম খাতুন",
+     "father": "মোঃ হারুনুর রশিদ",
+     "mother": "মাহমুদা খাতুন",
+     "dob": "1993-05-31"
+    },
+    "ssc": {
+     "name_en": "MORIOM KHATUN",
+     "father": "MD. HARUNUR RASHID",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "1993-05-31"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p32-nid.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": 0.4,
+     "blur_px": 1.37,
+     "contrast": 0.57,
+     "brightness": 0.7,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p32-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": -3.6,
+     "blur_px": 1.67,
+     "contrast": 0.58,
+     "brightness": 0.7,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p33",
+   "kind": "none",
+   "tier": "clean",
+   "injected": [],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ROKSANA ISLAM",
+     "name_bn": "রোকসানা ইসলাম",
+     "father": "সিরাজুল ইসলাম",
+     "mother": "মমতাজ বেগম",
+     "dob": "1981-12-26"
+    },
+    "ssc": {
+     "name_en": "ROKSANA ISLAM",
+     "father": "SIRAJUL ISLAM",
+     "mother": "MOMTAZ BEGUM",
+     "dob": "1981-12-26"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p33-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.3,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p33-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.7,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p34",
+   "kind": "dob",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "swap"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MORIOM FERDOUS",
+     "name_bn": "মরিয়ম ফেরদৌস",
+     "father": "নুরুল আমিন",
+     "mother": "সালেহা বেগম",
+     "dob": "1997-12-04"
+    },
+    "ssc": {
+     "name_en": "MORIOM FERDOUS",
+     "father": "NURUL AMIN",
+     "mother": "SALEHA BEGUM",
+     "dob": "1997-04-12"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p34-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p34-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -1.8,
+     "blur_px": 0.42,
+     "contrast": 0.87,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p35",
+   "kind": "dob",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "year"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "TANVIR RAHMAN",
+     "name_bn": "তানভীর রহমান",
+     "father": "আনোয়ার হোসেন",
+     "mother": "রোকেয়া বেগম",
+     "dob": "1980-07-28"
+    },
+    "ssc": {
+     "name_en": "TANVIR RAHMAN",
+     "father": "ANOWAR HOSSAIN",
+     "mother": "ROKEYA BEGUM",
+     "dob": "1981-07-28"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p35-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p35-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.9,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p36",
+   "kind": "name_en",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MAHMODUL ISLAM",
+     "name_bn": "মাহমুদুল ইসলাম",
+     "father": "সিরাজুল ইসলাম",
+     "mother": "সালেহা বেগম",
+     "dob": "1984-06-11"
+    },
+    "ssc": {
+     "name_en": "MAHMUDUL ISLAM",
+     "father": "SIRAJUL ISLAM",
+     "mother": "SALEHA BEGUM",
+     "dob": "1984-06-11"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p36-nid.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -0.1,
+     "blur_px": 0.33,
+     "contrast": 0.92,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p36-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": 2,
+     "blur_px": 0.74,
+     "contrast": 0.89,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p37",
+   "kind": "father",
+   "tier": "hard",
+   "injected": [
+    {
+     "field": "father",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "mismatch",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "ZAHID ISLAM",
+     "name_bn": "জাহিদ ইসলাম",
+     "father": "আনোয়ার হোসেন",
+     "mother": "আছিয়া খাতুন",
+     "dob": "1980-09-03"
+    },
+    "ssc": {
+     "name_en": "ZAHID ISLAM",
+     "father": "MD. HARUNUR RASHID",
+     "mother": "ASIA KHATUN",
+     "dob": "1980-09-03"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p37-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p37-ssc.jpg",
+     "quality_tier": "hard",
+     "jpeg_quality": 45,
+     "rotation_deg": 3.1,
+     "blur_px": 2.08,
+     "contrast": 0.61,
+     "brightness": 1.15,
+     "glare": true,
+     "cropped": true
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  },
+  {
+   "id": "p38",
+   "kind": "mother",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "mother",
+     "how": "different_name"
+    }
+   ],
+   "expected": {
+    "name_en": "match",
+    "father": "match",
+    "mother": "mismatch",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "JANNATUL KHATUN",
+     "name_bn": "জান্নাতুল খাতুন",
+     "father": "সিরাজুল ইসলাম",
+     "mother": "মমতাজ বেগম",
+     "dob": "1988-12-23"
+    },
+    "ssc": {
+     "name_en": "JANNATUL KHATUN",
+     "father": "SIRAJUL ISLAM",
+     "mother": "MAHMUDA KHATUN",
+     "dob": "1988-12-23"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p38-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 1.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p38-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": 0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p39",
+   "kind": "variant",
+   "tier": "mild",
+   "injected": [
+    {
+     "field": "name_en",
+     "how": "abbreviation_only"
+    }
+   ],
+   "expected": {
+    "name_en": "variant",
+    "father": "match",
+    "mother": "match",
+    "dob": "match"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "MD. MAHMUDUL ISLAM",
+     "name_bn": "মাহমুদুল ইসলাম",
+     "father": "আব্দুল করিম",
+     "mother": "আছিয়া খাতুন",
+     "dob": "2004-07-21"
+    },
+    "ssc": {
+     "name_en": "MOHAMMAD MAHMUDUL ISLAM",
+     "father": "ABDUL KARIM",
+     "mother": "ASIA KHATUN",
+     "dob": "2004-07-21"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p39-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.1,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p39-ssc.jpg",
+     "quality_tier": "mild",
+     "jpeg_quality": 70,
+     "rotation_deg": -3.7,
+     "blur_px": 0.67,
+     "contrast": 0.92,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "paper",
+    "ssc": "table",
+    "font": "hind"
+   }
+  },
+  {
+   "id": "p40",
+   "kind": "multi",
+   "tier": "clean",
+   "injected": [
+    {
+     "field": "dob",
+     "how": "day"
+    },
+    {
+     "field": "name_en",
+     "how": "spelling"
+    }
+   ],
+   "expected": {
+    "name_en": "mismatch",
+    "father": "match",
+    "mother": "match",
+    "dob": "mismatch"
+   },
+   "truth": {
+    "nid": {
+     "name_en": "KEMRUL MIA",
+     "name_bn": "কামরুল মিয়া",
+     "father": "দেলোয়ার হোসেন",
+     "mother": "আছিয়া খাতুন",
+     "dob": "1996-04-23"
+    },
+    "ssc": {
+     "name_en": "KAMRUL MIA",
+     "father": "DELOWAR HOSSAIN",
+     "mother": "ASIA KHATUN",
+     "dob": "1996-04-22"
+    }
+   },
+   "images": {
+    "nid": {
+     "file": "p40-nid.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.6,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    },
+    "ssc": {
+     "file": "p40-ssc.jpg",
+     "quality_tier": "clean",
+     "jpeg_quality": 88,
+     "rotation_deg": -0.9,
+     "blur_px": 0,
+     "contrast": 1,
+     "brightness": 1,
+     "glare": false,
+     "cropped": false
+    }
+   },
+   "layout": {
+    "nid": "smart",
+    "ssc": "prose",
+    "font": "serif"
+   }
+  }
+ ]
+}
