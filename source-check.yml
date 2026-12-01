@@ -1,0 +1,22 @@
+# Every Monday: re-check every knowledge-base source page. If a page changed or a key fact disappeared, the run
+# fails, GitHub emails the repo owner, and the report shows which passages to re-verify.
+name: source-check
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Monday 09:17 Bangladesh time
+  workflow_dispatch:
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install browser for JavaScript-rendered government pages
+        run: npm install --prefix eval --no-audit --no-fund && npx --prefix eval playwright install --with-deps chromium
+      - name: Check sources
+        run: node scripts/check-sources.mjs
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: source-check-report, path: kb/source-check-report.md }
