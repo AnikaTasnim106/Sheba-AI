@@ -1,0 +1,62 @@
+{
+ "nid_portal": {
+  "hash": "4ee617fefaf9ee17",
+  "length": 1217,
+  "checked": "2026-12-07",
+  "how": "browser"
+ },
+ "nid_fees": {
+  "hash": "e7d88c2d84c044d5",
+  "length": 462,
+  "checked": "2026-12-07",
+  "how": "browser"
+ },
+ "bcg_dubai": {
+  "hash": "9fe3af2ddeec90ac",
+  "length": 8157,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "bdnews_ka": {
+  "hash": "86489dbf5311b328",
+  "length": 4592,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "unb_nid": {
+  "hash": "93bad3073eccb3ba",
+  "length": 8151,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "tbs_nid": {
+  "hash": "1437f054d4fe599b",
+  "length": 13415,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "palo_45": {
+  "hash": "1c904bd67f9d96a2",
+  "length": 1155,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "unb_broker": {
+  "hash": "48518d1c55476873",
+  "length": 8523,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "tbs_gd": {
+  "hash": "fc989b9798385560",
+  "length": 5468,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ },
+ "unb_police": {
+  "hash": "64dedd2047d355dd",
+  "length": 12165,
+  "checked": "2026-12-07",
+  "how": "fetch"
+ }
+}
