@@ -1,10 +1,14 @@
 # Every Monday: re-check every knowledge-base source page. If a page changed or a key fact disappeared, the run
 # fails, GitHub emails the repo owner, and the report shows which passages to re-verify.
+# Some Bangladeshi government sites block foreign servers like GitHub's; the report lists them as "blocked",
+# and they are checked by running the same script from a computer in Bangladesh.
 name: source-check
 on:
   schedule:
     - cron: "17 3 * * 1"   # Monday 09:17 Bangladesh time
   workflow_dispatch:
+permissions:
+  contents: write   # only to commit first-time baselines (kb/source-snapshots.json)
 jobs:
   sources:
     runs-on: ubuntu-latest
@@ -15,7 +19,17 @@ jobs:
       - name: Install browser for JavaScript-rendered government pages
         run: npm install --prefix eval --no-audit --no-fund && npx --prefix eval playwright install --with-deps chromium
       - name: Check sources
-        run: node scripts/check-sources.mjs
+        run: node scripts/check-sources.mjs --init-missing
+      - name: Save first-time baselines
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain kb/source-snapshots.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add kb/source-snapshots.json
+            git commit -m "Record source baselines"
+            git push
+          fi
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

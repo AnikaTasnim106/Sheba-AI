@@ -24,7 +24,7 @@ The AI never decides on its own that a field is wrong. It reads; rules decide; t
 | Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint on 1 Dec 2026. 96.4% of fields read exactly right, 28 of 28 real mismatches found, 4 false alarms, 3 silent errors; the run exposed a failure mode (foreign letters inside Bangla names) that a new rule now catches. Raw outputs are in `eval/results/`. |
 | Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
 | Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
-| Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs` (weekly in GitHub Actions) |
+| Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs`, run every Monday by GitHub Actions. Some Bangladeshi government sites (epassport.gov.bd, nidw.gov.bd) block foreign servers; the report lists them as "blocked" and they are checked by running the same script from Bangladesh. |
 
 All checks except the live evaluation run on every push (`.github/workflows/checks.yml`) and need no API key.
 

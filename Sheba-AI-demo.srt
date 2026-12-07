@@ -1,0 +1,164 @@
+1
+00:00:00,500 --> 00:00:04,268
+Rahima's national ID says she was born on the 12th of March.
+
+2
+00:00:04,268 --> 00:00:06,403
+Her SSC certificate says the 21st.
+
+3
+00:00:06,403 --> 00:00:10,548
+That one digit blocks her passport, her bank account, and her job.
+
+4
+00:00:11,948 --> 00:00:16,790
+The rules are spread across portals, circulars and news, so people pay brokers.
+
+5
+00:00:16,790 --> 00:00:20,652
+One broker was caught taking ৳1,05,000 for a single correction.
+
+6
+00:00:22,052 --> 00:00:26,660
+Sheba AI takes her from her first question to a draft she has checked herself, in Bangla.
+
+7
+00:00:28,509 --> 00:00:29,968
+She writes the way she talks.
+
+8
+00:00:29,968 --> 00:00:31,677
+Banglish, with a spelling mistake.
+
+9
+00:00:32,378 --> 00:00:35,626
+It asks only the one question that changes the answer.
+
+10
+00:00:36,327 --> 00:00:38,905
+Every step shows the exact source behind it.
+
+11
+00:00:38,905 --> 00:00:43,534
+A green tick is an official government page, with the date we last verified it.
+
+12
+00:00:43,534 --> 00:00:45,526
+News reports are labelled as news.
+
+13
+00:00:46,227 --> 00:00:49,124
+Now the documents. These are labelled samples.
+
+14
+00:00:49,124 --> 00:00:51,075
+This demo never takes real IDs.
+
+15
+00:00:51,775 --> 00:00:56,157
+Gemini only reads the two photos, and rates how sure it is of every field.
+
+16
+00:00:56,157 --> 00:00:57,993
+It never decides what is wrong.
+
+17
+00:00:57,993 --> 00:01:02,316
+Our rules do the comparison, including Bangla names against English ones.
+
+18
+00:01:02,316 --> 00:01:05,631
+ID numbers are never shown, and photos are never stored.
+
+19
+00:01:06,332 --> 00:01:10,243
+Date of birth: 12 March on the ID, 21 March on the certificate.
+
+20
+00:01:10,243 --> 00:01:11,732
+Everything else matches.
+
+21
+00:01:11,732 --> 00:01:13,719
+Each dot is the AI's confidence.
+
+22
+00:01:13,719 --> 00:01:16,575
+If a photo is blurry, Sheba AI does not guess.
+
+23
+00:01:16,575 --> 00:01:18,747
+It hands that field to the citizen.
+
+24
+00:01:19,448 --> 00:01:21,336
+She confirms which value is right.
+
+25
+00:01:22,036 --> 00:01:23,590
+Only now is the draft final.
+
+26
+00:01:23,590 --> 00:01:29,364
+She submits it herself on the official portal, and pays only through bKash or Rocket, never to a broker.
+
+27
+00:01:31,828 --> 00:01:39,246
+We tested it on 40 synthetic NID and SSC pairs, with blurred, tilted and glared photos, through the live app.
+
+28
+00:01:39,246 --> 00:01:44,147
+It read 96.4% of fields exactly right and caught all 28 real mismatches.
+
+29
+00:01:44,147 --> 00:01:49,524
+It also raised 4 false alarms, and 3 errors reached the user without a warning.
+
+30
+00:01:50,924 --> 00:01:56,602
+The test showed why: the model sometimes wrote letters from another alphabet inside Bangla names.
+
+31
+00:01:56,602 --> 00:01:58,065
+We added a rule for that.
+
+32
+00:01:58,065 --> 00:02:02,046
+On the same readings, false alarms drop to 1 and silent errors to 1.
+
+33
+00:02:02,046 --> 00:02:04,973
+That is why the citizen always confirms the draft.
+
+34
+00:02:04,973 --> 00:02:08,252
+Every number and raw output is public in our repository.
+
+35
+00:02:09,652 --> 00:02:11,512
+Privacy is tested, not promised:
+
+36
+00:02:11,512 --> 00:02:15,175
+17 automated checks prove that photos never reach disk or logs,
+
+37
+00:02:15,175 --> 00:02:17,093
+and that ID numbers are stripped.
+
+38
+00:02:17,093 --> 00:02:19,942
+We use only synthetic documents on the free tier,
+
+39
+00:02:19,942 --> 00:02:24,070
+and a weekly job checks our sources and flags any page it cannot reach.
+
+40
+00:02:24,070 --> 00:02:29,477
+Next: a real-user pilot of this journey, then verified steps for the busiest missions abroad.
+
+41
+00:02:29,477 --> 00:02:32,036
+Sheba AI: the citizen's side of the counter.
+

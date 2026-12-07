@@ -3,6 +3,8 @@
 //   node scripts/check-sources.mjs            check all sources against the saved baseline (exit 1 if anything needs a human)
 //   node scripts/check-sources.mjs --update   save the current pages as the new baseline (do this after a person has
 //                                             re-read the changed pages and updated kb/knowledge-base.json)
+//   ... --init-missing                        record a baseline only for sources that have none yet (never overwrites);
+//                                             the weekly GitHub workflow uses this and commits the new baselines
 //   ... --only ep_fees,nid_fees               check some sources only
 //
 // Pages built with JavaScript (epassport.gov.bd, services.nidw.gov.bd) need a real browser: install it once with
@@ -20,6 +22,7 @@ const kb = JSON.parse(fs.readFileSync(path.join(root, "kb/knowledge-base.json"),
 const snapFile = path.join(root, "kb/source-snapshots.json");
 const snaps = fs.existsSync(snapFile) ? JSON.parse(fs.readFileSync(snapFile, "utf8")) : {};
 const UPDATE = process.argv.includes("--update");
+const INIT = process.argv.includes("--init-missing");
 const only = (() => { const i = process.argv.indexOf("--only"); return i > 0 ? new Set(process.argv[i + 1].split(",")) : null; })();
 const STALE_DAYS = 60;
 const today = new Date().toISOString().slice(0, 10);
@@ -77,17 +80,17 @@ for (const [id, src] of Object.entries(kb.sources)) {
   else if ([401, 403, 429].includes(status) || status >= 500) state = "blocked";
   else if (!text || text.length < 200) state = "unreachable";
   else if (anchorsMissing.length) state = "fact missing";
-  else if (!prev) state = "no baseline";
+  else if (!prev) state = INIT ? "baseline recorded" : "no baseline";
   else if (prev.hash !== hash) state = "changed";
   else state = "unchanged";
   rows.push({ id, src, state, how, status, hash, anchorsMissing, age, len: text.length });
   console.log(`${state.padEnd(14)} ${id.padEnd(12)} ${how.padEnd(7)} ${String(status).padEnd(4)} ${src.u}`);
-  if (UPDATE && hash && !anchorsMissing.length) snaps[id] = { hash, length: text.length, checked: today, how };
+  if ((UPDATE || (INIT && !prev)) && hash && reached && !anchorsMissing.length) snaps[id] = { hash, length: text.length, checked: today, how };
 }
 if (browser) await browser.close();
-if (UPDATE) { fs.writeFileSync(snapFile, JSON.stringify(snaps, null, 1) + "\n"); console.log("Baseline saved to kb/source-snapshots.json"); }
+if ((UPDATE || INIT) && Object.keys(snaps).length) { fs.writeFileSync(snapFile, JSON.stringify(snaps, null, 1) + "\n"); console.log("Baselines saved to kb/source-snapshots.json"); }
 
-const needsHuman = rows.filter(r => !["unchanged", "no baseline"].includes(r.state) || r.age > STALE_DAYS);
+const needsHuman = rows.filter(r => !["unchanged", "no baseline", "baseline recorded"].includes(r.state) || r.age > STALE_DAYS);
 const ACTION = {
   "changed": "Page text changed since the baseline. Re-read it, update the passages that cite it, set its `verified` date, then run with --update.",
   "fact missing": "A key fact (anchor) is no longer on the page. The fee, rule or wording may have changed: check before the next demo.",
