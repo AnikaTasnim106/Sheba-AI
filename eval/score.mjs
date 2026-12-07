@@ -137,7 +137,9 @@ ${["clean", "mild", "hard"].map(tierRow).join("\n")}
 const METHOD = fs.readFileSync(path.join(here, "EVALUATION-method.md"), "utf8");
 export function writeEvaluation(manifest, s, runFile) {
   const body = s ? report(manifest, s, runFile) : `## Results\n\n**Not run yet.** No numbers are reported until the evaluation has been run with \`node eval/run-eval.mjs\`. This section is written by the script, never by hand.\n`;
-  fs.writeFileSync(path.join(ROOT, "EVALUATION.md"), METHOD.replace("{{N}}", manifest.n).replace("{{RESULTS}}", body));
+  const findings = path.join(here, "results/FINDINGS.md");
+  const extra = s && fs.existsSync(findings) ? "\n" + fs.readFileSync(findings, "utf8") : "";
+  fs.writeFileSync(path.join(ROOT, "EVALUATION.md"), METHOD.replace("{{N}}", manifest.n).replace("{{RESULTS}}", body + extra));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

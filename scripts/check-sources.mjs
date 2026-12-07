@@ -67,12 +67,15 @@ for (const [id, src] of Object.entries(kb.sources)) {
   if (only && !only.has(id)) continue;
   const { text, how, status, needsBrowser } = await fetchText(src);
   const hash = text ? crypto.createHash("sha256").update(stable(text)).digest("hex").slice(0, 16) : null;
-  const anchorsMissing = text.length >= 200 ? (src.anchors || []).filter(a => !text.includes(a)) : [];
+  const reached = text.length >= 200 && (status === 0 || (status >= 200 && status < 400));
+  const anchorsMissing = reached ? (src.anchors || []).filter(a => !text.includes(a)) : [];
   const prev = snaps[id];
   const age = Math.round((Date.parse(today) - Date.parse(src.verified)) / 864e5);
   let state;
   if (needsBrowser) state = "needs browser";
-  else if (!text || text.length < 200) state = status === 404 || status === 410 ? "gone" : "unreachable";
+  else if (status === 404 || status === 410) state = "gone";
+  else if ([401, 403, 429].includes(status) || status >= 500) state = "blocked";
+  else if (!text || text.length < 200) state = "unreachable";
   else if (anchorsMissing.length) state = "fact missing";
   else if (!prev) state = "no baseline";
   else if (prev.hash !== hash) state = "changed";
@@ -89,6 +92,7 @@ const ACTION = {
   "changed": "Page text changed since the baseline. Re-read it, update the passages that cite it, set its `verified` date, then run with --update.",
   "fact missing": "A key fact (anchor) is no longer on the page. The fee, rule or wording may have changed: check before the next demo.",
   "unreachable": "Page did not load. Retry later; if it stays down, find a replacement source.",
+  "blocked": "The site refused this checker (HTTP 403/429/5xx). Some Bangladeshi government sites block foreign cloud servers such as GitHub's runners. Run `node scripts/check-sources.mjs` from a computer in Bangladesh to check these pages.",
   "gone": "Page returns 404/410. Replace this source.",
   "needs browser": "JavaScript page: install Playwright (see top of this script) to check it.",
   "no baseline": "First check: run with --update to record the baseline.",

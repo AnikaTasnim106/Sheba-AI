@@ -61,4 +61,107 @@ On Windows PowerShell: `$env:GEMINI_API_KEY="your-key"; node eval/run-eval.mjs`.
 
 ## Results
 
-**Not run yet.** No numbers are reported until the evaluation has been run with `node eval/run-eval.mjs`. This section is written by the script, never by hand.
+Run file: `eval/results/run-2026-12-01-live.jsonl` · scored 2026-12-01 · model(s): gemini-3.5-flash-lite (39), gemini-3.6-flash (1)
+Pairs scored: **40 of 40**
+
+### 1. Extraction accuracy (did the AI read each field correctly?)
+
+| Measure | Result |
+| --- | --- |
+| Fields read exactly right | **347/360 (96.4%)** |
+| Fields left empty (unreadable, no guess) | 0/360 (0.0%) |
+| Wrong value given with "high" confidence | 12 |
+| Document type not recognised | 0 of 80 images |
+| Accuracy when AI said high / medium / low confidence | 96.7% (n=359) / 0.0% (n=1) / n/a (n=0) |
+
+| Field | Correct |
+| --- | --- |
+| nid.name_en | 40/40 (100.0%) |
+| nid.name_bn | 40/40 (100.0%) |
+| nid.father | 34/40 (85.0%) |
+| nid.mother | 34/40 (85.0%) |
+| nid.dob | 40/40 (100.0%) |
+| ssc.name_en | 40/40 (100.0%) |
+| ssc.father | 39/40 (97.5%) |
+| ssc.mother | 40/40 (100.0%) |
+| ssc.dob | 40/40 (100.0%) |
+
+### 2. Mismatch detection (field level, 160 field comparisons)
+
+| | Truly mismatched | Truly matching |
+| --- | --- | --- |
+| Flagged as mismatch | 28 (true positive) | 4 (false positive) |
+| Not flagged | 0 (false negative) | 124 (true negative) |
+| Sent to human review instead | 0 | 4 |
+
+| Measure | Result |
+| --- | --- |
+| Precision (flagged mismatches that were real) | **87.5%** |
+| Recall (real mismatches flagged; deferred count as missed) | **100.0%** |
+| F1 | 0.933 |
+| Accuracy on fields the system decided itself | 97.4% |
+| Share of fields decided automatically (not deferred) | 97.5% |
+| Abbreviation-only names (MD. / MOHAMMAD) correctly not flagged | 4/4 |
+
+| Field | TP | FP | FN | TN | Deferred |
+| --- | --- | --- | --- | --- | --- |
+| name_en | 8 | 0 | 0 | 32 | 0 |
+| father | 4 | 3 | 0 | 32 | 1 |
+| mother | 4 | 1 | 0 | 32 | 3 |
+| dob | 12 | 0 | 0 | 28 | 0 |
+
+### 3. Uncertainty handling (pair level)
+
+| Measure | Result |
+| --- | --- |
+| Pairs where every field result was right | **33/40 (82.5%)** |
+| Pairs with an error that WAS sent to human review | 4 |
+| **Silent errors** (wrong result shown without a review warning) | **3** (p09, p24, p32) |
+
+| Photo quality tier | Field extraction accuracy | Pairs sent to human review |
+| --- | --- | --- |
+| clean | 213/224 (95.1%) | 1/16 (6.3%) |
+| mild | 89/89 (100.0%) | 1/16 (6.3%) |
+| hard | 45/47 (95.7%) | 2/8 (25.0%) |
+
+### 4. Privacy and speed
+
+| Measure | Result |
+| --- | --- |
+| Responses containing a 10+ digit number (possible ID leak) | 0 |
+| Latency per pair, median / 95th percentile | 2.4 s / 4.9 s |
+
+## How this run was done
+
+- **Date and endpoint.** 1 December 2026, 15:52–16:01 BST, against the production endpoint `https://sheba-ai-three.vercel.app/api/vision`, which runs the same `checkDocuments()` code. The requests were sent one by one from a browser, with the free-tier Gemini key held only in Vercel's environment.
+- **What the server answered.** For each pair the server's reading (document type, quality, every field value and confidence) and its decisions (comparison status per field, review level) were saved. They are in `run-2026-12-01-live-raw.txt`, one line per pair, verified character by character against the browser copy with a hash per line.
+- **Consistency check.** `run-2026-12-01-live.jsonl` rebuilds each pair from those readings with the repo's rules. The rebuilt decisions match the live server's decisions for 40 of 40 pairs.
+- **Model.** 39 of 40 pairs were read by `gemini-3.5-flash-lite` and 1 by `gemini-3.6-flash`. The server tries `gemini-3.6-flash` first and falls back when it does not answer in time, so on the free tier the lighter model did nearly all the reading. Some requests needed a retry after rate limiting; none failed in the end.
+
+## What the evaluation found
+
+| Pair | What went wrong | Effect in the app |
+| --- | --- | --- |
+| p09, p24 | The model wrote **Ethiopic letters** inside the Bangla father's name on the NID ("জয়ናল" for "জয়নাল") and marked it high confidence | False "father's name mismatch", **shown without a warning** |
+| p23 | Same Ethiopic letters, plus a misread mother's name | Flagged for human review (correct behaviour) |
+| p32 | Mother's name on the NID misread as a different, valid-looking Bangla name ("সাহসুদা" for "মাহমুদা"), high confidence | False "mother's name mismatch", **shown without a warning** |
+| p23, p37, p39 | "আছিয়া" misread as "আহিয়া" (one letter) | The cross-script near-miss rule sent these to human review instead of a verdict (correct behaviour) |
+| p29 | Father's name misread with medium confidence | Sent to human review (correct behaviour) |
+
+Every real mismatch (28 of 28) was found. All errors were in **Bangla-script names on the NID**. English text, dates and document types were read correctly in all 40 pairs.
+
+## Fix made after this run (rules v2)
+
+A name or date can only contain Bangla letters, Latin letters, digits and simple punctuation. `lib/doccheck.js` now forces the confidence of any field containing other characters to "low". A low-confidence read can neither confirm nor flag a mismatch, so the field goes to human review. This is a general rule, not tuned to these names, and it has a unit test.
+
+**Re-scoring the same 40 readings with rules v2.** This is not a new run: the AI's readings are identical, only the rules changed. Full output: `rescore-2026-12-01-rules-v2.jsonl` and `-summary.json`.
+
+| Measure | Live run (rules v1, above) | Same readings, rules v2 |
+| --- | --- | --- |
+| False positives | 4 | 1 |
+| Precision | 87.5% | 96.6% (28/29) |
+| Recall | 100% | 100% |
+| Silent errors | 3 (p09, p24, p32) | 1 (p32) |
+| Pairs sent to human review | 4 of 40 | 6 of 40 |
+
+The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The next full run, on the deployed rules v2, will replace this table with fresh numbers.

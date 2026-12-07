@@ -12,7 +12,7 @@ Live demo: https://sheba-ai-three.vercel.app
 | 1. Question | The citizen writes in Bangla, Banglish or English ("NID te jonmo tarikh vul"). The message is turned into structured slots: service, wrong field, location. | Keyword rules first, Gemini Flash-Lite when the rules are unsure |
 | 2. Checklist | Steps, documents, official fee route, time and a draft, each step linked to the exact source it comes from (✓ = official government page), with verification dates. | BM25 retrieval over the knowledge base + grounded answer (Gemini Flash-Lite) |
 | 3. Upload | Photos of the NID and the SSC certificate (or birth registration). | Citizen |
-| 4. Mismatch and uncertainty | Gemini reads every field and rates its own confidence and the photo quality. Rules compare NID and SSC field by field. Low confidence, poor photos, unreadable or conflicting fields go to **human review** instead of a guess. | Gemini Flash (reading only) + deterministic rules (`lib/names.js`, `lib/doccheck.js`) |
+| 4. Mismatch and uncertainty | Gemini reads every field and rates its own confidence and the photo quality. A read containing impossible characters is treated as low confidence. Rules compare NID and SSC field by field. Low confidence, poor photos, unreadable or conflicting fields go to **human review** instead of a guess. | Gemini Flash or Flash-Lite (reading only) + deterministic rules (`lib/names.js`, `lib/doccheck.js`) |
 | 5. Reviewed draft | The citizen confirms or corrects every flagged field. The draft stays locked until they do. They then submit it themselves on services.nidw.gov.bd. | Citizen |
 
 The AI never decides on its own that a field is wrong. It reads; rules decide; the citizen confirms.
@@ -21,8 +21,8 @@ The AI never decides on its own that a field is wrong. It reads; rules decide; t
 
 | Claim | Where it is proven |
 | --- | --- |
-| Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the production code. The results section is written only by the script. |
-| Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (31 tests) |
+| Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint on 1 Dec 2026. 96.4% of fields read exactly right, 28 of 28 real mismatches found, 4 false alarms, 3 silent errors; the run exposed a failure mode (foreign letters inside Bangla names) that a new rule now catches. Raw outputs are in `eval/results/`. |
+| Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
 | Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
 | Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs` (weekly in GitHub Actions) |
 

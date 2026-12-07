@@ -1,7 +1,7 @@
 // Unit tests for the deterministic comparison rules (no API key needed). Run: node eval/test-compare.mjs
 import assert from "node:assert/strict";
 import { compareNames, compareDates, normDate } from "../lib/names.js";
-import { decide } from "../lib/doccheck.js";
+import { decide, cleanDocs } from "../lib/doccheck.js";
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -49,4 +49,9 @@ t("two proofs that disagree = conflict", () => {
   assert.equal(decide([doc("nid", NID), doc("ssc_certificate", SSC), brc]).comparisons.find(c => c.field === "dob").status, "conflict");
 });
 t("no NID = blocked", () => assert.equal(decide([doc("ssc_certificate", SSC)]).review.level, "blocked"));
+t("characters from another script force low confidence (seen in the live evaluation)", () => {
+  const d = cleanDocs([{ type: "nid", fields: { father: { value: "জয়\u1293\u120d আবেদীন", conf: "high" } } }])[0];
+  assert.equal(d.fields.father.conf, "low");
+  assert.equal(cleanDocs([{ type: "nid", fields: { father: { value: "জয়নাল আবেদীন", conf: "high" } } }])[0].fields.father.conf, "high");
+});
 console.log(`all ${n} comparison tests passed`);
