@@ -1,0 +1,157 @@
+{
+ "n": 40,
+ "failed": [],
+ "models": {
+  "gemini-3.5-flash-lite": 39,
+  "gemini-3.6-flash": 1
+ },
+ "latency": {
+  "p50": 2357,
+  "p95": 4914
+ },
+ "idLeaks": 0,
+ "ex": {
+  "total": 360,
+  "correct": 347,
+  "nulls": 0,
+  "confidentWrong": 12,
+  "byField": {
+   "nid.name_en": [
+    40,
+    40
+   ],
+   "nid.name_bn": [
+    40,
+    40
+   ],
+   "nid.father": [
+    34,
+    40
+   ],
+   "nid.mother": [
+    34,
+    40
+   ],
+   "nid.dob": [
+    40,
+    40
+   ],
+   "ssc.name_en": [
+    40,
+    40
+   ],
+   "ssc.father": [
+    39,
+    40
+   ],
+   "ssc.mother": [
+    40,
+    40
+   ],
+   "ssc.dob": [
+    40,
+    40
+   ]
+  },
+  "byTier": {
+   "clean": [
+    213,
+    224
+   ],
+   "mild": [
+    89,
+    89
+   ],
+   "hard": [
+    45,
+    47
+   ]
+  },
+  "byConf": {
+   "high": [
+    347,
+    359
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "low": [
+    0,
+    0
+   ]
+  },
+  "typeErrors": 0
+ },
+ "mm": {
+  "tp": 28,
+  "fp": 4,
+  "fn": 0,
+  "tn": 124,
+  "deferredPos": 0,
+  "deferredNeg": 4,
+  "variantOk": 4,
+  "variantTotal": 4,
+  "byField": {
+   "name_en": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 32,
+    "deferred": 0
+   },
+   "father": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 0,
+    "tn": 32,
+    "deferred": 1
+   },
+   "mother": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "tn": 32,
+    "deferred": 3
+   },
+   "dob": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 28,
+    "deferred": 0
+   }
+  }
+ },
+ "pair": {
+  "fullyCorrect": 33,
+  "silentErrors": [
+   "p09",
+   "p24",
+   "p32"
+  ],
+  "reviewByTier": {
+   "clean": [
+    1,
+    16
+   ],
+   "mild": [
+    1,
+    16
+   ],
+   "hard": [
+    2,
+    8
+   ]
+  },
+  "wrongButFlagged": 4
+ },
+ "derived": {
+  "precision": 0.875,
+  "recall": 1,
+  "f1": 0.9333333333333333,
+  "decided": 156,
+  "coverage": 0.975,
+  "decidedAccuracy": 0.9743589743589743
+ }
+}

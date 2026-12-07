@@ -1,0 +1,75 @@
+# Sheba AI
+
+A Bangla-first AI assistant that takes a citizen through a Bangladesh NID correction from the first question to a reviewed application draft. Answers cite official government sources. The assistant says when it is not sure.
+
+Team **Inverse** · International AI Builders Congress 2026 · CivicSphere AI → Citizen First
+Live demo: https://sheba-ai-three.vercel.app
+
+## The NID correction journey
+
+| Step | What happens | Who does it |
+| --- | --- | --- |
+| 1. Question | The citizen writes in Bangla, Banglish or English ("NID te jonmo tarikh vul"). The message is turned into structured slots: service, wrong field, location. | Keyword rules first, Gemini Flash-Lite when the rules are unsure |
+| 2. Checklist | Steps, documents, official fee route, time and a draft, each step linked to the exact source it comes from (✓ = official government page), with verification dates. | BM25 retrieval over the knowledge base + grounded answer (Gemini Flash-Lite) |
+| 3. Upload | Photos of the NID and the SSC certificate (or birth registration). | Citizen |
+| 4. Mismatch and uncertainty | Gemini reads every field and rates its own confidence and the photo quality. A read containing impossible characters is treated as low confidence. Rules compare NID and SSC field by field. Low confidence, poor photos, unreadable or conflicting fields go to **human review** instead of a guess. | Gemini Flash or Flash-Lite (reading only) + deterministic rules (`lib/names.js`, `lib/doccheck.js`) |
+| 5. Reviewed draft | The citizen confirms or corrects every flagged field. The draft stays locked until they do. They then submit it themselves on services.nidw.gov.bd. | Citizen |
+
+The AI never decides on its own that a field is wrong. It reads; rules decide; the citizen confirms.
+
+## Evidence
+
+| Claim | Where it is proven |
+| --- | --- |
+| Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint on 1 Dec 2026. 96.4% of fields read exactly right, 28 of 28 real mismatches found, 4 false alarms, 3 silent errors; the run exposed a failure mode (foreign letters inside Bangla names) that a new rule now catches. Raw outputs are in `eval/results/`. |
+| Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
+| Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
+| Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs` (weekly in GitHub Actions) |
+
+All checks except the live evaluation run on every push (`.github/workflows/checks.yml`) and need no API key.
+
+## Knowledge base
+
+29 passages from 15 sources; 6 are official government pages (e-passport portal fees and instructions, NID Wing portal and fee calculator, NID Wing duplicate card page, the Dubai consulate), and 15 of the 29 passages cite one of them. News reports are kept only where no official page states the fact (for example the 45-day settlement directive), and are labelled as news in the app.
+
+`kb/knowledge-base.json` is the single source of truth. After editing it:
+
+```
+node scripts/sync-kb.mjs                 # validates it and copies it into lib/kb.js and public/index.html
+node scripts/check-sources.mjs --update  # records the new baseline for change detection
+```
+
+## Deploy (free)
+
+1. Get a Gemini API key at https://aistudio.google.com/apikey. **Never put the key in the code or in GitHub.**
+2. Import this repo in Vercel (https://vercel.com/new), Framework Preset *Other*, no build settings.
+3. Add the environment variable `GEMINI_API_KEY`. Optional: `GEMINI_MODEL` (document reading) and `GEMINI_FAST_MODEL` (chat).
+4. Deploy. The pill at the top should say "লাইভ AI · যাচাই করা সূত্র".
+
+The server tries several Gemini models in order and remembers the first that answers, so it keeps working if one model is not available on your plan.
+
+**Run locally:** `GEMINI_API_KEY=your-key node dev/server.mjs`, then open http://localhost:3000 (Node 20+, no install needed).
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `public/index.html` | The app: chat, case file, NID journey, document review, offline fallback |
+| `public/samples/` | Two labelled **sample** documents (fictional person) to try the document check |
+| `api/chat.js` | `understand` (slot extraction) and `answer` (retrieval + grounded answer) |
+| `api/vision.js` | Document check endpoint |
+| `lib/doccheck.js` | Read (Gemini) → compare (rules) → decide (confidence and review rules); used by the app and the evaluation |
+| `lib/names.js` | Deterministic name and date comparison, including Bangla vs English script |
+| `lib/kb.js` | Knowledge base (generated block), fee tables, BM25 retrieval |
+| `lib/gemini.js` | Gemini REST client: model fallback, JSON parsing, ID scrubbing, rate limit |
+| `kb/` | Knowledge base source of truth, source baselines and check report |
+| `prompts/` | The production prompts |
+| `eval/` | Synthetic dataset, generator, evaluation runner and scorer, rule tests |
+| `scripts/` | `sync-kb`, `check-sources`, `privacy-check` |
+
+## Limits
+
+- The demo runs on the Gemini free tier, so **only synthetic sample documents** may be uploaded. A paid, billing-linked project is a launch requirement (see PRIVACY.md).
+- The evaluation uses rendered synthetic documents, not phone photos of real cards. Its numbers are an upper bound.
+- Services covered: NID correction (full journey), lost NID, e-passport (new or renewal, in Bangladesh or abroad), lost passport. NRB guidance is general; mission-specific steps are not yet verified.
+- Rules and fees change. The app always tells users to confirm on the official portal.
