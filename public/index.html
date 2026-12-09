@@ -64,6 +64,11 @@ button{font:inherit;color:inherit}
 .msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:0}
 @media (max-width:880px){.msgs{max-height:62vh}}
 .example{font-size:.82rem;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;align-self:center;text-align:center}
+.welcome-guide{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+.welcome-guide b{font:600 .95rem var(--f-display)}
+.welcome-guide ol{margin:6px 0 0;padding-left:1.25em;color:var(--muted);font-size:.9rem}
+.welcome-guide li{margin:3px 0}
+.welcome-label{margin:14px 0 6px;color:var(--muted);font:600 .78rem var(--f-display);letter-spacing:.03em}
 .m{max-width:88%;min-width:0}
 .m.u{align-self:flex-end;background:var(--user);color:var(--user-ink);border-radius:14px 14px 4px 14px;padding:9px 14px}
 .m.b{align-self:flex-start}
@@ -839,7 +844,7 @@ msgs.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) ret
 $("#docBtn").addEventListener("click",()=>openDocCheck());
 
 function welcome(){
-  addBot(`<p>আসসালামু আলাইকুম। আমি Sheba AI। সরকারি কাজ কীভাবে করবেন, কী কাগজ লাগবে আর সরকারি ফি কত, ধাপে ধাপে বলে দিই। প্রতিটি তথ্যের সূত্র দেখাই।</p><p>বাংলা, Banglish বা English, যেভাবে সুবিধা লিখুন।</p>${chipsHtml(["NID তে জন্ম তারিখ ভুল, কিভাবে ঠিক করব?","সৌদি থেকে পাসপোর্ট রিনিউ করতে চাই","আমার NID কার্ড হারিয়ে গেছে","দালাল পাসপোর্টের জন্য ১৫ হাজার টাকা চাইছে"])}<div class="chips"><button class="chip" type="button" data-doc="1">NID আর SSC সনদ মিলিয়ে দেখুন</button></div>`);
+  addBot(`<p>আসসালামু আলাইকুম! আমি Sheba AI। NID ও পাসপোর্টের সরকারি কাজের ধাপ, কাগজপত্র এবং ফি বুঝতে সাহায্য করি। তথ্যের সঙ্গে সূত্রও দেখাই।</p><p>বাংলা, Banglish বা English-এ আপনার সমস্যাটা লিখুন, অথবা নিচের একটি বিষয় বেছে নিন।</p><div class="welcome-guide"><b>যেভাবে ব্যবহার করবেন</b><ol><li>আপনার কাজটি বলুন—যেমন NID সংশোধন বা পাসপোর্ট নবায়ন।</li><li>প্রয়োজন হলে কোথায় আছেন বা কোন তথ্যটি ভুল, তা জানান।</li><li>চেকলিস্ট ও সূত্র দেখে পরের ধাপ নিন। আবেদন জমা দেবেন নিজেই সরকারি পোর্টালে।</li></ol></div><div class="welcome-label">কী নিয়ে সাহায্য চান?</div>${chipsHtml(["NID সংশোধন করতে চাই","আমার NID হারিয়ে গেছে","পাসপোর্ট নতুন করতে বা নবায়ন করতে চাই","বিদেশে পাসপোর্ট হারিয়েছে"])}<div class="welcome-label">NID সংশোধনের ডকুমেন্টও মিলিয়ে দেখতে পারেন</div><div class="chips"><button class="chip" type="button" data-doc="1">NID ও SSC/জন্ম সনদ মিলিয়ে দেখুন</button></div><p class="note">ডেমোতে ডকুমেন্ট যাচাইয়ের জন্য শুধু নমুনা ফাইল ব্যবহার করুন।</p>`);
 }
 function start(withExample){
   S = fresh(); msgs.innerHTML=""; renderFile(null);
@@ -851,6 +856,6 @@ function start(withExample){
   }
 }
 $("#reset").addEventListener("click",()=>start(false));
-start(true);
+start(false);
 
 </script>
