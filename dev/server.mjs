@@ -3,13 +3,13 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png", ".json": "application/json" };
 const handlers = {
-  "/api/chat": (await import(path.join(root, "api/chat.js"))).default,
-  "/api/vision": (await import(path.join(root, "api/vision.js"))).default,
+  "/api/chat": (await import(pathToFileURL(path.join(root, "api/chat.js")))).default,
+  "/api/vision": (await import(pathToFileURL(path.join(root, "api/vision.js")))).default,
 };
 
 http.createServer(async (req, res) => {
