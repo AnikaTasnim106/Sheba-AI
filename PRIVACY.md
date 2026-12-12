@@ -77,6 +77,10 @@ There are no accounts, no database, no cookies set by Sheba AI, and no analytics
 
 Current result: 17/17 checks pass.
 
+## The MCP server
+
+`mcp/server.mjs` gives other AI assistants the same knowledge base and comparison rules. It runs on the machine of whoever installs it and talks only to the assistant that started it (stdio). Its three tools are read-only and take text, never photos. They call no AI model, open no network connection, write no files and log nothing. If an ID number is slipped into the input, it is removed from the output. `cd mcp && node test.mjs` checks all of this on every push. What the host assistant itself does with the conversation is governed by that assistant's own terms.
+
 ## Data used to build and test Sheba AI
 
 - **Knowledge base:** public pages only (official government portals and published news), listed with URLs and verification dates in `kb/knowledge-base.json`.

@@ -347,7 +347,8 @@ function readMoney(t){
 }
 
 let S; // conversation state
-function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false}; }
+const FIRSTQ = "Is this the first time the passport was lost, stolen or damaged?";
+function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,lostFirst:null,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false}; }
 
 function understand(raw){
   const t = asciiDigits(raw.toLowerCase());
@@ -363,7 +364,10 @@ function understand(raw){
   if(/\b64\b/.test(t)) f.pages=64; else if(/\b48\b/.test(t)) f.pages=48;
   if(/\b10\s*(bochor|bosor|বছর|year|yr|y\b)/.test(t)) f.validity=10; else if(/\b5\s*(bochor|bosor|বছর|year|yr|y\b)/.test(t)) f.validity=5;
   if(RX.sup.test(t)) f.delivery="super"; else if(RX.exp.test(t)) f.delivery="express"; else if(RX.reg.test(t)) f.delivery="regular";
-  if(RX.renew.test(t)) f.kind="renew"; else if(/(notun|নতুন|\bnew\b|first time|প্রথম)/.test(t)) f.kind="new";
+  // lost passport: is this the first time? (decides the fee)
+  if(/(kokhono|কখনো|never).{0,25}(hara|হারা|lost)|(hara|হারা).{0,15}(ni|nai|নি|নাই)\b.{0,10}(age|আগে)|first time|1st time|1st bar|prot*hom ?bar|prothom ?bar|প্রথম ?বার|এই প্রথম|ei prothom/.test(t)) f.lostFirst=true;
+  else if(/second time|2nd time|2nd bar|ditiyo|দ্বিতীয়|২য়|dui ?bar|দুই ?বার|more than once|abar(o)? hara|আবার(ও)? হার|age(o|w)|ager ?bar(o)?|আগেও|আগের বার(ও)?|before too|again lost|lost again/.test(t)) f.lostFirst=false;
+  if(RX.renew.test(t)) f.kind="renew"; else if(!RX.lost.test(t) && /(notun|নতুন|\bnew\b|first time|প্রথম)/.test(t)) f.kind="new";
   if(RX.broker.test(t)) f.broker = readMoney(t) ?? true;
   if(RX.secret.test(t)) f.secret = true;
   return f;
@@ -445,9 +449,10 @@ function plan(s){
       steps: abroad ? ["নিকটস্থ বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে হারানোর বিষয়টি জানান।","মিশন Lost Circular জারি করবে ও পুনঃইস্যুর আবেদন প্রক্রিয়া করবে।","প্রথমবার হারালে শুধু রেগুলার পুনঃইস্যু ফি দিতে হয়।"]
         : [["দ্রুত নিকটস্থ থানায় জিডি করুন।","ep_instr"],["epassport.gov.bd-তে নতুন আবেদন করুন; পুরোনো পাসপোর্টের ফটোকপি ও জিডির কপি সংযুক্ত করুন, মূল জিডি দেখাতে হবে।","ep_instr"],["প্রথমবার হারালে শুধু রেগুলার পুনঃইস্যুর ফি।","dt_lost"]],
       docs: abroad ? ["পাসপোর্টের ফটোকপি বা নম্বর জানা থাকলে সাথে রাখুন (মিশনকে দেখাতে)"] : ["জিডির কপি (মূল জিডি দেখাতে হবে)","পুরোনো পাসপোর্টের ফটোকপি (থাকলে)"],
-      fee:{v:"রেগুলার পুনঃইস্যু ফি",k:"প্রথমবার হারালে, চুরি বা নষ্ট হলে"},
+      fee: s.lostFirst===false ? {v:"অফিসিয়াল পোর্টালে দেখুন",k:"আগেও হারিয়ে থাকলে কী ফি লাগে, তা যাচাই করা সূত্রে নেই, তাই অনুমান করছি না।",link:"ep_fees"}
+        : {v:"রেগুলার পুনঃইস্যু ফি",k:"প্রথমবার হারালে, চুরি বা নষ্ট হলে"},
       time:"পুলিশ বা মিশনের যাচাইয়ের পর", src: abroad ? ["dt_lost","ep_instr"] : ["ep_instr","dt_lost"],
-      form:{title:"হারানো পাসপোর্ট · খসড়া",rows:[["সেবা","পুনঃইস্যু (হারানো)"],["আপনি আছেন",s.loc?where:null],["প্রথমবার হারিয়েছেন?",null]]}
+      form:{title:"হারানো পাসপোর্ট · খসড়া",rows:[["সেবা","পুনঃইস্যু (হারানো)"],["আপনি আছেন",s.loc?where:null],["প্রথমবার হারিয়েছেন?",s.lostFirst==null?null:s.lostFirst?"হ্যাঁ":"না, আগেও হারিয়েছে"],["ফি",s.lostFirst==null?null:s.lostFirst?"রেগুলার পুনঃইস্যু ফি":"অফিসিয়াল পোর্টালে দেখুন"]]}
     };
   }
 }
@@ -666,8 +671,13 @@ async function handle(raw, {instant=false}={}){
 
   // new service resets service-specific slots, keeps location
   if(f.svc && f.svc!==S.svc){ const loc=S.loc, country=S.country; Object.assign(S,fresh(),{loc,country,turns:S.turns}); S.svc=f.svc; }
+  if(/^Are you in Bangladesh/.test(S.lastQ||"") && !f.loc && /^\s*(bangladesh|বাংলাদেশ|\bbd\b|desh|দেশ)/i.test(text)) f.loc="bd";
+  if(S.lastQ===FIRSTQ && f.lostFirst==null){
+    if(/^\s*(ha+|hae|hya|hm+|yes|ji|জি|হ্যাঁ|হাঁ|হা|হুম)(\s|[,.!]|$)/i.test(text)) f.lostFirst=true;
+    else if(/^\s*(na|nah|no|না)(\s|[,.!]|$)/i.test(text)) f.lostFirst=false;
+  }
   S.lastQ=null;
-  for(const k of ["loc","country","field","pages","validity","delivery","kind"]) if(f[k]!=null) S[k]=f[k];
+  for(const k of ["loc","country","field","pages","validity","delivery","kind","lostFirst"]) if(f[k]!=null) S[k]=f[k];
 
   if(f.broker){
     const p0 = S.svc ? plan(S) : null;
@@ -702,6 +712,12 @@ async function handle(raw, {instant=false}={}){
   if(!S.loc && !S.asked.loc){
     S.asked.loc=true; S.lastQ="Are you in Bangladesh or abroad (which country)?";
     addBot(`<p>${esc(SVC[S.svc].name)}: বুঝেছি। একটা প্রশ্ন, কারণ নিয়ম আলাদা: আপনি এখন কোথায় আছেন?</p>${chipsHtml(["বাংলাদেশে আছি","বিদেশে আছি (সৌদি আরব)","বিদেশে আছি (মালয়েশিয়া)","বিদেশে আছি (যুক্তরাজ্য)"])}`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc));
+    return;
+  }
+  if(S.svc==="passport_lost" && S.lostFirst==null && !S.asked.first){
+    S.asked.first=true; S.lastQ=FIRSTQ;
+    addBot(`<p>একটা প্রশ্ন, কারণ ফি এর ওপর নির্ভর করে: পাসপোর্ট কি এই প্রথমবার হারালো?</p>${chipsHtml(["হ্যাঁ, প্রথমবার","না, আগেও হারিয়েছে"])}`);
     renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc));
     return;
   }

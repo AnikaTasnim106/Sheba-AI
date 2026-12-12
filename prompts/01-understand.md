@@ -18,8 +18,9 @@ Return ONLY this JSON (null when not stated, never guess):
  "country_bn":string|null,
  "nid_field":"dob|name|address"|null,
  "passport_kind":"new|renew"|null,
+ "first_time_lost":true|false|null,
  "pages":48|64|null, "validity":5|10|null, "delivery":"regular|express|super"|null,
  "broker":boolean, "broker_amount_bdt":number|null,
  "mentions_secret":boolean}
-broker = someone (dalal, middleman, office staff, agent) asks for money beyond the official fee. mentions_secret = the message mentions an OTP, password or PIN.
+broker = someone (dalal, middleman, office staff, agent) asks for money beyond the official fee. mentions_secret = the message mentions an OTP, password or PIN. first_time_lost = for a lost, stolen or damaged passport, whether this is the first time (true) or it happened before (false); a short "yes"/"no" can answer the last question.
 ```

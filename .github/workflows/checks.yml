@@ -1,5 +1,5 @@
 # Runs on every push: knowledge base is valid and in sync, comparison rules pass, scoring self-check passes,
-# and the privacy guarantees hold. No secrets needed.
+# the privacy guarantees hold, and the MCP server's tools work through the protocol. No secrets needed.
 name: checks
 on: [push, pull_request, workflow_dispatch]
 jobs:
@@ -17,3 +17,6 @@ jobs:
         run: node eval/run-eval.mjs --oracle
       - name: Privacy checks
         run: node scripts/privacy-check.mjs
+      - name: MCP server end-to-end test
+        working-directory: mcp
+        run: npm ci && node test.mjs

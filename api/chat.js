@@ -19,10 +19,11 @@ Return ONLY this JSON (null when not stated, never guess):
  "country_bn":string|null,
  "nid_field":"dob|name|address"|null,
  "passport_kind":"new|renew"|null,
+ "first_time_lost":true|false|null,
  "pages":48|64|null, "validity":5|10|null, "delivery":"regular|express|super"|null,
  "broker":boolean, "broker_amount_bdt":number|null,
  "mentions_secret":boolean}
-broker = someone (dalal, middleman, office staff, agent) asks for money beyond the official fee. mentions_secret = the message mentions an OTP, password or PIN.`;
+broker = someone (dalal, middleman, office staff, agent) asks for money beyond the official fee. mentions_secret = the message mentions an OTP, password or PIN. first_time_lost = for a lost, stolen or damaged passport, whether this is the first time (true) or it happened before (false); a short "yes"/"no" can answer the last question.`;
 
 const ANSWER = `You are Sheba AI, a guide for Bangladesh government services.
 Rules:
@@ -42,7 +43,7 @@ async function readBody(req) {
 
 function stateLine(s = {}) {
   return JSON.stringify({ service: s.svc || null, location: s.loc || null, country: s.country || null, nid_field: s.field || null,
-    pages: s.pages || null, validity: s.validity || null, delivery: s.delivery || null, kind: s.kind || null });
+    pages: s.pages || null, validity: s.validity || null, delivery: s.delivery || null, kind: s.kind || null, first_time_lost: typeof s.lostFirst === "boolean" ? s.lostFirst : null });
 }
 
 export default async function handler(req, res) {
@@ -72,6 +73,7 @@ export default async function handler(req, res) {
       if ([5, 10].includes(j.validity)) f.validity = j.validity;
       if (["regular", "express", "super"].includes(j.delivery)) f.delivery = j.delivery;
       if (["new", "renew"].includes(j.passport_kind)) f.kind = j.passport_kind;
+      if (typeof j.first_time_lost === "boolean") f.lostFirst = j.first_time_lost;
       if (j.broker) f.broker = Number.isFinite(j.broker_amount_bdt) && j.broker_amount_bdt >= 50 ? Math.round(j.broker_amount_bdt) : true;
       if (j.mentions_secret) f.secret = true;
       return send(res, 200, { f, model });

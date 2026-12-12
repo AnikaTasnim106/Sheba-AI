@@ -26,6 +26,8 @@ The AI never decides on its own that a field is wrong. It reads; rules decide; t
 | Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
 | Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs`, run every Monday by GitHub Actions. Some Bangladeshi government sites (epassport.gov.bd, nidw.gov.bd) block foreign servers; the report lists them as "blocked" and they are checked by running the same script from Bangladesh. |
 
+| Other assistants can reuse the verified sources and rules | `mcp/`: an MCP server with 3 read-only tools, tested end to end over the protocol by `cd mcp && node test.mjs` (22 checks) |
+
 All checks except the live evaluation run on every push (`.github/workflows/checks.yml`) and need no API key.
 
 ## Knowledge base
@@ -38,6 +40,18 @@ All checks except the live evaluation run on every push (`.github/workflows/chec
 node scripts/sync-kb.mjs                 # validates it and copies it into lib/kb.js and public/index.html
 node scripts/check-sources.mjs --update  # records the new baseline for change detection
 ```
+
+## Use it from another AI assistant (MCP)
+
+The same knowledge base and comparison rules are available as an MCP server, so an assistant at a digital service centre, a consulate help desk or a developer's own tool can answer from Sheba AI's verified sources instead of guessing.
+
+| Tool | Input | Returns |
+| --- | --- | --- |
+| `search_sources` | a question in Bangla, Banglish or English; optional service and location | matching passages, each with source link, official or news, verification date |
+| `get_service_guide` | `nid_correction`, `nid_lost`, `passport` or `passport_lost`; `bd` or `abroad` | every verified fact for that service, the official portal, and the official fee table for passports |
+| `compare_documents` | NID details and SSC certificate or birth certificate details, as text | each field as match, variant, mismatch, uncertain, missing or conflict, a review level, and what to correct |
+
+All three are read-only and need no API key. Setup is in [mcp/README.md](mcp/README.md).
 
 ## Deploy (free)
 
@@ -66,6 +80,7 @@ The server tries several Gemini models in order and remembers the first that ans
 | `prompts/` | The production prompts |
 | `eval/` | Synthetic dataset, generator, evaluation runner and scorer, rule tests |
 | `scripts/` | `sync-kb`, `check-sources`, `privacy-check` |
+| `mcp/` | MCP server (stdio) exposing the knowledge base and comparison rules as 3 read-only tools, with its end-to-end test |
 
 ## Limits
 
