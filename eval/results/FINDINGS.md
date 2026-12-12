@@ -13,7 +13,7 @@
 | Missed mismatches | 0 | 0 | **0** |
 | False alarms | 4 | 1 | **2** |
 | Precision | 87.5% | 96.6% | **93.3% (28/30)** |
-| Silent errors | 3 (p09, p24, p32) | 1 (p32) | **2 (p23, p32)** |
+| Wrong but shown as certain | 3 (p09, p24, p32) | 1 (p32) | **2 (p23, p32)** |
 
 On clean images the separate reads change nothing measurable: one field and one false alarm either way is within
 the noise of 40 pairs (one pair is 2.5 points). Both remaining silent errors are **false alarms** from a Bangla name on
@@ -53,7 +53,7 @@ A name or date can only contain Bangla letters, Latin letters, digits and simple
 | False positives | 4 | 1 |
 | Precision | 87.5% | 96.6% (28/29) |
 | Recall | 100% | 100% |
-| Silent errors | 3 (p09, p24, p32) | 1 (p32) |
+| Wrong but shown as certain | 3 (p09, p24, p32) | 1 (p32) |
 | Pairs sent to human review | 4 of 40 | 6 of 40 |
 
 The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The 12 December run above is that fresh run, on rules v2 and with each photo read separately.

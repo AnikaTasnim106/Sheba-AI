@@ -15,13 +15,15 @@ not yet tested with customers**, and are marked as such.
 | **Recruiting agencies** | 2,646 licensed agencies; 1,132,519 workers went abroad for jobs in 2025, each needing a passport whose details must match their NID and certificates | A document readiness pre-check per worker before the passport application, through the web app or the MCP / API tools | Tk 50 per worker checked |
 | **Bangladesh missions abroad and migrant-worker help desks** | Most 2025 migrants went to a few countries, about two thirds to Saudi Arabia | A licensed, branded help desk assistant on the same verified sources, through the MCP server | Annual licence, to be priced per mission |
 
-## Bottom-up, first year (illustrative)
+## First year, bottom-up (illustrative)
 
 | Line | Assumption | Revenue |
 | --- | --- | --- |
 | Digital centres | 5% of 8,000 centres = 400 centres × Tk 300 × 12 months | Tk 14.4 lakh |
-| Recruiting agencies | Partner agencies check 5% of the 1,132,519 workers who went abroad in 2025 = 56,626 checks × Tk 50 (assumes one paid check per worker) | Tk 28.3 lakh |
-| **Total** | | **Tk 42.7 lakh** |
+| Recruiting agencies | 132 partner agencies (5% of 2,646) × 428 workers each, the 2025 average per agency (1,132,519 ÷ 2,646) = 56,496 checks × Tk 50 | Tk 28.2 lakh |
+| **Total** | | **Tk 42.6 lakh** |
+
+This uses the average agency size; real agencies differ a lot in size, so the first partners should be chosen by the number of workers they send.
 
 This is a small first year on purpose: it only needs a few hundred paying centres and a few agencies. Growth comes
 from (1) more services per centre once each new service has verified sources and an evaluation, (2) licensing the

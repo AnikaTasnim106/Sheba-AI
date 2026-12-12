@@ -17,7 +17,7 @@ The public demo runs on the **Gemini API free tier**. Google's terms let it use 
 | ID, roll and registration numbers on documents | The AI is told never to output them. On our server, any 10+ digit number anywhere in its reply is removed, any run of 5+ digits is removed from its free-text note, and a name containing digits is treated as unreadable | Not returned (tested with a planted 13-digit ID and a 6-digit roll number) | No |
 | IP address | Our function's memory, for rate limiting only (timestamps of the last 60 s); Vercel's platform request logs | Ours: 60 s, in memory. Vercel runtime logs: 1 h on Hobby, 1 day on Pro | No |
 | Form draft | Browser memory; copied to the clipboard only when the user presses "copy" | Until the tab is closed | No |
-| Voice input (🎤, optional) | The browser's own speech recognition turns speech into text. In Chrome the audio goes to Google for this, under Google's terms; Sheba AI never receives or records audio, only the resulting text, which is masked like typed text | Sheba AI: never | No |
+| Voice input (🎤, optional) | The browser's own speech recognition turns speech into text. In Chrome the audio goes to Google for this, under Google's terms, before Sheba AI can mask anything, so the first press of 🎤 only shows a notice (audio goes to Google; do not say ID numbers) and listening starts on the second press. Sheba AI never receives or records audio, only the resulting text, which is masked like typed text | Sheba AI: never | No |
 | Shared or printed case file | Only when the user presses "WhatsApp-এ পাঠান" or "প্রিন্ট / PDF". The text holds the checklist, fee, portal link and draft; values read from documents are left out until the citizen has confirmed them. No ID numbers are in it | Wherever the user sends or saves it | No |
 
 There are no accounts, no database, no cookies set by Sheba AI, and no analytics.
@@ -38,7 +38,7 @@ There are no accounts, no database, no cookies set by Sheba AI, and no analytics
    - Each photo is sent inline in its own `generateContent` request (so one document's reading cannot be influenced by the other), with the API key in a request header (never in the URL or in the code). Nothing else about the user is sent: no IP address and no chat history.
    - Sheba AI does **not** use the File API, context caching, Grounding with Google Search, the Interactions API or the Live API, which are the Gemini features that store data for longer (see the provider terms below).
    - The model is instructed to only read the documents and never to output ID numbers.
-5. **Back on our server:** every value in the AI's reply passes through `scrubIds`, which removes any 10+ digit number, before the reply leaves the server. Mismatch and review decisions are then made by deterministic code, not by the AI.
+5. **Back on our server:** every value in the AI's reply passes through `scrubIds`, which removes any 10+ digit number (also when split by spaces or hyphens). Every free-text string (document label, photo issues, note) also loses any run of 5+ digits, so roll and registration numbers cannot come back, and a name containing digits is dropped as unreadable. Mismatch and review decisions are then made by deterministic code, not by the AI.
 6. **In the browser:** the citizen reviews every flagged field and confirms the draft. Sheba AI never submits anything to a government portal; the citizen does that themselves on the official site.
 
 ## Provider terms (checked 1 December 2026)

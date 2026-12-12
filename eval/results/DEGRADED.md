@@ -2,14 +2,15 @@
 
 The same 40 synthetic pairs, each given one kind of photo damage on both images (8 pairs per kind), to see how the
 check behaves on the kind of pictures people actually take. Same people, same truth, same expected answers as the
-clean set. Images: `eval/dataset-degraded/` (the exact files sent). "Silent error" means a wrong result shown without
-a review warning, the outcome that matters most; a field sent to the citizen to check counts as "sent to review", not as a miss.
+clean set. Images: `eval/dataset-degraded/` (the exact files sent). "Wrong but shown as certain" (called silent errors earlier) means a
+wrong result without a review warning: either a missed mismatch, the dangerous kind, or a false alarm, which the citizen still sees
+and must confirm. A field sent to the citizen to check counts as "sent to review", not as a miss.
 
 ### Run 1 · 12 December 2026, both photos read in one request (before the fix)
 
 Sent one by one from a browser to the production endpoint, rules v2. Answers: `eval/results/degraded-2026-12-12-live.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-lite (18).
 
-| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
+| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Wrong but shown as certain |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Out of focus | 8 | 68/72 (94.4%) | 3/4 | 0 | 1 | 0 | 0/8 | **1** (d36) |
 | Glare spot | 8 | 71/72 (98.6%) | 4/4 | 0 | 0 | 1 | 0/8 | **1** (d32) |
@@ -22,7 +23,7 @@ Sent one by one from a browser to the production endpoint, rules v2. Answers: `e
 
 Same images, sent the same way, after the fix below was deployed. Answers: `eval/results/degraded-2026-12-12-separate-reads.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.5-flash-lite (36), gemini-3.5-flash-lite+gemini-3.6-flash (3), gemini-3.6-flash (1).
 
-| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
+| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Wrong but shown as certain |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Out of focus | 8 | 66/72 (91.7%) | 4/4 | 0 | 0 | 4 | 1/8 | **2** (d11, d31) |
 | Glare spot | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 1 | 1/8 | **1** (d32) |

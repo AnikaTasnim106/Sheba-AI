@@ -25,7 +25,7 @@ reading can see the other document.
 | Real mismatches found | 26/28 | **28/28** |
 | Missed mismatches | 2 (d14, d36) | **0** |
 | False alarms | 1 | 6 |
-| Silent errors | 3 (d14, d32, d36) | 4 (d11, d20, d31, d32) |
+| Wrong but shown as certain | 3 (d14, d32, d36) | 4 (d11, d20, d31, d32) |
 | Fields read right | 347/360 | 339/360 |
 | Model | 3.6-flash 22 pairs, 3.5-flash-lite 18 | 3.5-flash-lite for at least one photo in 39 of 40 pairs |
 
@@ -40,6 +40,18 @@ A false alarm and a miss are not equally bad in this app. A flagged field is sho
 side by side, and the draft stays locked until they confirm it, so a wrong flag is something they see and correct
 from their own papers. A missed mismatch shows "match" and nothing asks them to look.
 
-**What would reduce the false alarms (not done yet):** a paid-tier model that does not fall back to the lighter one,
-and treating a medium-confidence reading as not enough to declare a mismatch on its own. Both need a fresh run to
-measure; neither is claimed here.
+**Rules v3 (12 December 2026, after both runs).** A difference now counts as a mismatch only when both readings are
+high confidence; otherwise the field is "uncertain" and goes to the citizen to check. Re-scoring the run 2 readings
+(not a new run: the AI's readings are identical) gives:
+
+| Measure | Run 2 as served (rules v2) | Same readings, rules v3 |
+| --- | --- | --- |
+| Real mismatches flagged | 28/28 | 26/28, the other 2 sent to review |
+| Missed mismatches | 0 | 0 |
+| False alarms | 6 | 2 (d11, d32, both read with high confidence) |
+| Pairs sent to human review | 6/40 | 9/40 |
+
+On the clean set the rule changes nothing (every clean mismatch was read with high confidence). The trade is fewer
+false alarms for a few more fields the citizen is asked to check. The next live run, and the planned phone photos of
+printed sample cards, will measure rules v3 directly. A paid-tier model that does not fall back to the lighter one is
+the other step, at launch.

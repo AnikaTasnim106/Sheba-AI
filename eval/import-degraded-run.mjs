@@ -53,7 +53,7 @@ export function writeDegradedReport() {
   if (!files.length) return;
   const manifest = JSON.parse(fs.readFileSync(path.join(here, "dataset-degraded/manifest.json"), "utf8"));
   const meta = JSON.parse(fs.existsSync(path.join(dir, "runs.json")) ? fs.readFileSync(path.join(dir, "runs.json"), "utf8") : "{}");
-  const head = "| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |";
+  const head = "| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Wrong but shown as certain |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |";
   const parts = files.map(f => {
     const { table, all } = kindRows(manifest, readRows(path.join(dir, f)));
     const m = meta[f] || {};
@@ -63,8 +63,9 @@ export function writeDegradedReport() {
 
 The same 40 synthetic pairs, each given one kind of photo damage on both images (8 pairs per kind), to see how the
 check behaves on the kind of pictures people actually take. Same people, same truth, same expected answers as the
-clean set. Images: \`eval/dataset-degraded/\` (the exact files sent). "Silent error" means a wrong result shown without
-a review warning, the outcome that matters most; a field sent to the citizen to check counts as "sent to review", not as a miss.
+clean set. Images: \`eval/dataset-degraded/\` (the exact files sent). "Wrong but shown as certain" (called silent errors earlier) means a
+wrong result without a review warning: either a missed mismatch, the dangerous kind, or a false alarm, which the citizen still sees
+and must confirm. A field sent to the citizen to check counts as "sent to review", not as a miss.
 
 ${parts.join("\n")}`);
 }

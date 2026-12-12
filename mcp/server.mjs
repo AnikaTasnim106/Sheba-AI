@@ -66,7 +66,7 @@ server.registerTool("compare_documents", {
   title: "Compare NID with proof document",
   description: "Compare the details printed on a citizen's NID with their SSC certificate or birth certificate, using " +
     "Sheba AI's deterministic rules (Bangla and English names, MD/MOHAMMAD style abbreviations, date formats). Takes text, " +
-    "not photos, and never an ID number. Values count as confirmed unless you pass a lower confidence. Returns each field " +
+    "not photos, and never an ID number. Values count as confirmed unless you pass a lower confidence; a difference counts as a mismatch only when both values are high confidence. Returns each field " +
     "as match, variant, mismatch, uncertain, missing or conflict, a review level, and what to correct.",
   inputSchema: {
     nid: z.object(fields).describe("Details as printed on the NID"),

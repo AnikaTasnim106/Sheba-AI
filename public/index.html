@@ -914,7 +914,8 @@ if(SpeechRec){
   let rec=null, told=false;
   mic.addEventListener("click",()=>{
     if(rec){ rec.stop(); return; }
-    if(!told){ told=true; addBot(`<p>🎤 বাংলায় বলুন, আমি লিখে নেব। কথা লেখায় রূপান্তরের জন্য আপনার ব্রাউজার (Chrome) অডিও Google-এ পাঠায়; Sheba AI কোনো রেকর্ডিং রাখে না। NID বা পাসপোর্ট নম্বর মুখে বলবেন না।</p>`); }
+    // First press: notice only. Audio goes to Google before anything can be masked, so listening starts on the second press.
+    if(!told){ told=true; addBot(`<p>🎤 কথা লেখায় রূপান্তরের জন্য আপনার ব্রাউজার (Chrome) অডিও Google-এ পাঠায়; Sheba AI কোনো রেকর্ডিং রাখে না। <b>NID, পাসপোর্ট বা রোল নম্বর মুখে বলবেন না।</b> রাজি থাকলে মাইক আবার চাপুন, তারপর বাংলায় বলুন।</p>`); return; }
     rec=new SpeechRec(); rec.lang="bn-BD"; rec.interimResults=true; rec.maxAlternatives=1;
     const before=q.value.trim(); let finalText="";
     rec.onresult=ev=>{ let t=""; finalText="";

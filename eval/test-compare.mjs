@@ -38,9 +38,9 @@ t("low confidence turns a mismatch into uncertain + human review", () => {
   const r = decide([doc("nid", NID), doc("ssc_certificate", SSC, "low")]);
   assert.equal(r.mismatches.length, 0); assert.equal(r.review.level, "human");
 });
-t("medium confidence mismatch asks the user to double-check", () => {
+t("medium confidence difference is not called a mismatch: uncertain + human review (rules v3)", () => {
   const r = decide([doc("nid", NID), doc("ssc_certificate", SSC, "medium")]);
-  assert.equal(r.review.level, "check"); assert.ok(r.comparisons.find(c => c.field === "dob").needs_check);
+  assert.equal(r.mismatches.length, 0); assert.equal(r.comparisons.find(c => c.field === "dob").status, "uncertain"); assert.equal(r.review.level, "human");
 });
 t("poor photo forces human review", () => assert.equal(decide([doc("nid", NID), doc("ssc_certificate", SSC, "high", "poor")]).review.level, "human"));
 t("unreadable DOB forces human review", () => assert.equal(decide([doc("nid", NID), doc("ssc_certificate", { ...SSC, dob: null })]).review.level, "human"));

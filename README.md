@@ -1,6 +1,6 @@
 # Sheba AI
 
-A Bangla-first AI assistant that takes a citizen through a Bangladesh NID correction from the first question to a reviewed application draft. Answers cite official government sources. The assistant says when it is not sure.
+A Bangla-first AI assistant that takes a citizen through a Bangladesh NID correction from the first question to a reviewed application draft. Answers cite verified sources: official government pages where they exist, clearly labelled news reports otherwise. The assistant says when it is not sure.
 
 Team **Inverse** · International AI Builders Congress 2026 · CivicSphere AI → Citizen First
 Live demo: https://sheba-ai-three.vercel.app
@@ -26,7 +26,7 @@ The case file can be printed or saved as PDF to take to the office, or sent on W
 | Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint. Latest run (12 Dec 2026, each photo read separately): 96.1% of fields read exactly right, 28 of 28 real mismatches found, none missed, 2 false alarms. The same 40 pairs as damaged photos: 28 of 28 found, none missed, 6 false alarms. Earlier runs exposed two failure modes (foreign letters inside Bangla names; copying a value from the other document). Both were addressed and re-measured: missed mismatches went to 0, while false alarms on damaged photos rose (see EVALUATION.md). Raw outputs are in `eval/results/`. |
 | Behaviour on damaged photos (blur, glare, tilt, dim room, heavy compression) | [EVALUATION.md](EVALUATION.md), damaged-photo run: the same 40 pairs, results per kind of damage, what went wrong and the fix (each photo now read in its own request) |
 | Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
-| Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
+| Sheba AI never stores or logs photos, and never returns ID or roll numbers (Google's own handling is described in PRIVACY.md) | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
 | Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs`, run every Monday by GitHub Actions. Some Bangladeshi government sites (epassport.gov.bd, nidw.gov.bd) block foreign servers; the report lists them as "blocked" and they are checked by running the same script from Bangladesh. |
 | Other assistants can reuse the verified sources and rules | `mcp/`: an MCP server with 3 read-only tools, tested end to end over the protocol by `cd mcp && node test.mjs` (22 checks) |
 

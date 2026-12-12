@@ -120,7 +120,7 @@ ${Object.entries(mm.byField).map(([k, v]) => `| ${k} | ${v.tp} | ${v.fp} | ${v.f
 | --- | --- |
 | Pairs where every field result was right | **${s.pair.fullyCorrect}/${s.n} (${pct(s.pair.fullyCorrect, s.n)})** |
 | Pairs with an error that WAS sent to human review | ${s.pair.wrongButFlagged} |
-| **Silent errors** (wrong result shown without a review warning) | **${s.pair.silentErrors.length}**${s.pair.silentErrors.length ? ` (${s.pair.silentErrors.join(", ")})` : ""} |
+| **Wrong but shown as certain** (no review warning; "silent errors" in earlier runs) | **${s.pair.silentErrors.length}**${s.pair.silentErrors.length ? ` (${s.pair.silentErrors.join(", ")})` : ""} |
 | of which a real mismatch was **missed** (the app said "match") | **${s.pair.silentMissed.length}**${s.pair.silentMissed.length ? ` (${s.pair.silentMissed.join(", ")})` : ""} |
 | of which a **false alarm** was shown as certain (the citizen sees it and must confirm) | ${s.pair.silentFalseAlarm.length}${s.pair.silentFalseAlarm.length ? ` (${s.pair.silentFalseAlarm.join(", ")})` : ""} |
 
@@ -139,21 +139,27 @@ ${["clean", "mild", "hard"].map(tierRow).join("\n")}
 
 const METHOD = fs.readFileSync(path.join(here, "EVALUATION-method.md"), "utf8");
 function glance(s, label) {
-  const mm = s.mm, real = mm.tp + mm.fn + mm.deferredPos;
-  return `| ${label} | ${pct(s.ex.correct, s.ex.total)} | ${mm.tp}/${real} | **${mm.fn}** | ${mm.fp} | ${mm.deferredPos + mm.deferredNeg} |`;
+  const mm = s.mm, real = mm.tp + mm.fn + mm.deferredPos, review = Object.values(s.pair.reviewByTier).reduce((a, v) => a + v[0], 0);
+  return `| ${label} | ${pct(s.ex.correct, s.ex.total)} | ${mm.tp}/${real}${mm.deferredPos ? ` (+${mm.deferredPos} sent to review)` : ""} | **${mm.fn}** | ${mm.fp} | ${review}/${s.n} |`;
 }
 function atAGlance(s, runFile) {
   const dir = path.join(here, "results");
   const deg = fs.readdirSync(dir).filter(f => /^degraded-.*-summary\.json$/.test(f)).sort();
   const d = deg.length ? JSON.parse(fs.readFileSync(path.join(dir, deg.at(-1)), "utf8")) : null;
+  const re = f => fs.existsSync(path.join(dir, f)) ? JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) : null;
+  const rc = re("rescore-2026-12-12-clean-rules-v3-summary.json"), rd = re("rescore-2026-12-12-degraded-rules-v3-summary.json");
   return `## At a glance
 
-Latest code, live production endpoint. Full tables, every earlier run and what went wrong are below.
+Runs on the live production endpoint, plus the same readings re-scored with the current rules. Full tables, every earlier run and what went wrong are below.
 
-| Set (40 pairs each) | Fields read right | Real mismatches found | Missed | False alarms | Fields sent to review |
+| Set (40 pairs each) | Fields read right | Real mismatches flagged | Missed | False alarms | Pairs sent to human review |
 | --- | --- | --- | --- | --- | --- |
-${glance(s, `Clean images (\`${path.basename(runFile)}\`)`)}
-${d ? glance(d, `Damaged photos (\`${deg.at(-1).replace("-summary.json", ".jsonl")}\`)`) : ""}
+${glance(s, `Clean images, live run (\`${path.basename(runFile)}\`)`)}
+${rc ? glance(rc, "Clean images, same readings, rules v3 (current code)") + "\n" : ""}${d ? glance(d, `Damaged photos, live run (\`${deg.at(-1).replace("-summary.json", ".jsonl")}\`)`) : ""}
+${rd ? glance(rd, "Damaged photos, same readings, rules v3 (current code)") : ""}
+
+Rules v3 (a difference counts as a mismatch only when both readings are high confidence) was added after these runs,
+so its rows are a re-score of the same AI readings, not a new run.
 
 A **missed** mismatch is the dangerous error: the app says the documents match and nothing asks the citizen to look.
 A **false alarm** is shown to the citizen with both values side by side, and the draft stays locked until they confirm it.`;
