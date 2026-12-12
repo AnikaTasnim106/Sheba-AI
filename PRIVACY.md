@@ -12,9 +12,9 @@ The public demo runs on the **Gemini API free tier**. Google's terms let it use 
 | --- | --- | --- | --- |
 | Chat messages | Browser memory; sent to our function and to Gemini for one reply | Until the tab is closed or reset | No |
 | ID-like numbers typed in chat (10–17 digits) | Replaced with ••••• in the browser **before** sending | Never leave the device | No |
-| Document photos | Browser memory → our Vercel function's memory → Gemini | Our side: the length of one request (about 10–25 s) | No |
+| Document photos | Browser memory → our Vercel function's memory → Gemini | Our side: the length of one request (a few seconds; median 1–6 s, 95% under about 16 s in the evaluation runs) | No |
 | Fields read from the photos (names, date of birth) | Sent back to the browser, shown in the case file | Until the tab is closed | No |
-| ID, roll and registration numbers on documents | The AI is told never to output them; any 10+ digit number in its reply is removed on our server | Never shown or returned | No |
+| ID, roll and registration numbers on documents | The AI is told never to output them. On our server, any 10+ digit number anywhere in its reply is removed, any run of 5+ digits is removed from its free-text note, and a name containing digits is treated as unreadable | Not returned (tested with a planted 13-digit ID and a 6-digit roll number) | No |
 | IP address | Our function's memory, for rate limiting only (timestamps of the last 60 s); Vercel's platform request logs | Ours: 60 s, in memory. Vercel runtime logs: 1 h on Hobby, 1 day on Pro | No |
 | Form draft | Browser memory; copied to the clipboard only when the user presses "copy" | Until the tab is closed | No |
 | Voice input (🎤, optional) | The browser's own speech recognition turns speech into text. In Chrome the audio goes to Google for this, under Google's terms; Sheba AI never receives or records audio, only the resulting text, which is masked like typed text | Sheba AI: never | No |
@@ -29,7 +29,7 @@ There are no accounts, no database, no cookies set by Sheba AI, and no analytics
    - The user picks a photo. It is drawn onto a canvas, scaled down to at most 1400 px and re-encoded as JPEG. Re-encoding drops the photo's EXIF metadata, including any GPS location and camera details.
    - Photos stay in page memory. Old previews are released (`URL.revokeObjectURL`) when replaced. Nothing is written to localStorage, sessionStorage, IndexedDB or cookies.
    - Chat text is checked for ID-like numbers, which are masked before anything is sent.
-2. **To our server** over HTTPS (`POST /api/vision`, at most 3 photos, 4 MB).
+2. **To our server** over HTTPS (`POST /api/vision`, 4 MB at most). The app sends 2 photos (NID and one proof document); the endpoint accepts up to 3, so a second proof document (for example a birth certificate next to the SSC) can be checked against the first.
 3. **In our Vercel serverless function** (`api/vision.js`, `lib/doccheck.js`)
    - The photos exist only as variables in memory. The code has no file writes, no database or storage client and no logging statements. References are dropped when the request finishes.
    - The response carries `Cache-Control: no-store`, so neither the browser nor Vercel's CDN caches it.

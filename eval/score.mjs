@@ -23,7 +23,7 @@ export function score(manifest, rows) {
   const failed = rows.filter(r => !r.ok);
   const ex = { total: 0, correct: 0, nulls: 0, confidentWrong: 0, byField: {}, byTier: {}, byConf: { high: [0, 0], medium: [0, 0], low: [0, 0] }, typeErrors: 0 };
   const mm = { tp: 0, fp: 0, fn: 0, tn: 0, deferredPos: 0, deferredNeg: 0, variantOk: 0, variantTotal: 0, byField: {} };
-  const pair = { fullyCorrect: 0, silentErrors: [], reviewByTier: {}, wrongButFlagged: 0 };
+  const pair = { fullyCorrect: 0, silentErrors: [], silentMissed: [], silentFalseAlarm: [], reviewByTier: {}, wrongButFlagged: 0 };
   let idLeaks = 0; const ms = []; const models = {};
   for (const r of ok) {
     const c = byId[r.id]; const res = r.result;
@@ -45,7 +45,7 @@ export function score(manifest, rows) {
       }
     }
     // 2. mismatch detection
-    let allRight = true;
+    let allRight = true, missed = false, falseAlarm = false;
     for (const f of CMP) {
       const exp = c.expected[f]; const got = (res.comparisons || []).find(x => x.field === f)?.status || "missing";
       const truthPos = exp === "mismatch", predPos = got === "mismatch";
@@ -56,11 +56,12 @@ export function score(manifest, rows) {
       const key = truthPos ? (predPos ? "tp" : "fn") : (predPos ? "fp" : "tn");
       mm[key]++; mm.byField[f][key]++;
       if (key === "fp" || key === "fn") allRight = false;
+      if (key === "fn") missed = true; if (key === "fp") falseAlarm = true;
     }
     if (allRight) pair.fullyCorrect++;
     const flagged = res.review?.required;
     pair.reviewByTier[c.tier] = pair.reviewByTier[c.tier] || [0, 0]; pair.reviewByTier[c.tier][1]++; if (flagged) pair.reviewByTier[c.tier][0]++;
-    if (!allRight && !flagged) pair.silentErrors.push(c.id);
+    if (!allRight && !flagged) { pair.silentErrors.push(c.id); if (missed) pair.silentMissed.push(c.id); else if (falseAlarm) pair.silentFalseAlarm.push(c.id); }
     if (!allRight && flagged) pair.wrongButFlagged++;
   }
   const decided = mm.tp + mm.fp + mm.fn + mm.tn;
@@ -120,8 +121,10 @@ ${Object.entries(mm.byField).map(([k, v]) => `| ${k} | ${v.tp} | ${v.fp} | ${v.f
 | Pairs where every field result was right | **${s.pair.fullyCorrect}/${s.n} (${pct(s.pair.fullyCorrect, s.n)})** |
 | Pairs with an error that WAS sent to human review | ${s.pair.wrongButFlagged} |
 | **Silent errors** (wrong result shown without a review warning) | **${s.pair.silentErrors.length}**${s.pair.silentErrors.length ? ` (${s.pair.silentErrors.join(", ")})` : ""} |
+| of which a real mismatch was **missed** (the app said "match") | **${s.pair.silentMissed.length}**${s.pair.silentMissed.length ? ` (${s.pair.silentMissed.join(", ")})` : ""} |
+| of which a **false alarm** was shown as certain (the citizen sees it and must confirm) | ${s.pair.silentFalseAlarm.length}${s.pair.silentFalseAlarm.length ? ` (${s.pair.silentFalseAlarm.join(", ")})` : ""} |
 
-| Photo quality tier | Field extraction accuracy | Pairs sent to human review |
+| Photo quality tier | Field extraction accuracy (photos of this tier; a pair's two photos can differ) | Pairs sent to human review (pairs of this tier) |
 | --- | --- | --- |
 ${["clean", "mild", "hard"].map(tierRow).join("\n")}
 
@@ -135,13 +138,33 @@ ${["clean", "mild", "hard"].map(tierRow).join("\n")}
 }
 
 const METHOD = fs.readFileSync(path.join(here, "EVALUATION-method.md"), "utf8");
+function glance(s, label) {
+  const mm = s.mm, real = mm.tp + mm.fn + mm.deferredPos;
+  return `| ${label} | ${pct(s.ex.correct, s.ex.total)} | ${mm.tp}/${real} | **${mm.fn}** | ${mm.fp} | ${mm.deferredPos + mm.deferredNeg} |`;
+}
+function atAGlance(s, runFile) {
+  const dir = path.join(here, "results");
+  const deg = fs.readdirSync(dir).filter(f => /^degraded-.*-summary\.json$/.test(f)).sort();
+  const d = deg.length ? JSON.parse(fs.readFileSync(path.join(dir, deg.at(-1)), "utf8")) : null;
+  return `## At a glance
+
+Latest code, live production endpoint. Full tables, every earlier run and what went wrong are below.
+
+| Set (40 pairs each) | Fields read right | Real mismatches found | Missed | False alarms | Fields sent to review |
+| --- | --- | --- | --- | --- | --- |
+${glance(s, `Clean images (\`${path.basename(runFile)}\`)`)}
+${d ? glance(d, `Damaged photos (\`${deg.at(-1).replace("-summary.json", ".jsonl")}\`)`) : ""}
+
+A **missed** mismatch is the dangerous error: the app says the documents match and nothing asks the citizen to look.
+A **false alarm** is shown to the citizen with both values side by side, and the draft stays locked until they confirm it.`;
+}
 export function writeEvaluation(manifest, s, runFile) {
   const body = s ? report(manifest, s, runFile) : `## Results\n\n**Not run yet.** No numbers are reported until the evaluation has been run with \`node eval/run-eval.mjs\`. This section is written by the script, never by hand.\n`;
   const findings = path.join(here, "results/FINDINGS.md");
   const degraded = path.join(here, "results/DEGRADED.md");
   const extra = (s && fs.existsSync(findings) ? "\n" + fs.readFileSync(findings, "utf8") : "") + (s && fs.existsSync(degraded) ? "\n" + fs.readFileSync(degraded, "utf8") : "")
     + (s && fs.existsSync(degraded.replace(".md", "-FINDINGS.md")) ? "\n" + fs.readFileSync(degraded.replace(".md", "-FINDINGS.md"), "utf8") : "");
-  fs.writeFileSync(path.join(ROOT, "EVALUATION.md"), METHOD.replace("{{N}}", manifest.n).replace("{{RESULTS}}", body + extra));
+  fs.writeFileSync(path.join(ROOT, "EVALUATION.md"), METHOD.replace("{{N}}", manifest.n).replace("{{GLANCE}}", s ? atAGlance(s, runFile) : "").replace("{{RESULTS}}", body + extra));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

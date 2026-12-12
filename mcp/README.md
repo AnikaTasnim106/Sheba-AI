@@ -23,7 +23,7 @@ Requires Node 20+.
 
 ```
 cd mcp
-npm install
+npm ci
 node test.mjs      # 22 checks: starts the server over stdio and calls every tool through the protocol
 ```
 

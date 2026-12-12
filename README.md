@@ -12,10 +12,10 @@ Live demo: https://sheba-ai-three.vercel.app
 | 1. Question | The citizen writes in Bangla, Banglish or English ("NID te jonmo tarikh vul"), or presses 🎤 and says it in Bangla. The message is turned into structured slots: service, wrong field, location. | Keyword rules first, Gemini Flash-Lite when the rules are unsure |
 | 2. Checklist | Steps, documents, official fee route, time and a draft, each step linked to the exact source it comes from (✓ = official government page), with verification dates. | BM25 retrieval over the knowledge base + grounded answer (Gemini Flash-Lite) |
 | 3. Upload | Photos of the NID and the SSC certificate (or birth registration), after ticking a short consent notice. | Citizen |
-| 4. Mismatch and uncertainty | Gemini reads every field of each photo in a separate request, and rates its own confidence and the photo quality. A read containing impossible characters is treated as low confidence. Rules compare NID and SSC field by field. Low confidence, poor photos, unreadable or conflicting fields go to **human review** instead of a guess. | Gemini Flash or Flash-Lite (reading only) + deterministic rules (`lib/names.js`, `lib/doccheck.js`) |
+| 4. Mismatch and uncertainty | Gemini reads every field of each photo in a separate request, and rates its own confidence and the photo quality. A read containing impossible characters is treated as low confidence. Rules compare NID and SSC field by field. Low-confidence or unreadable fields, photos the model rates poor, and conflicting documents go to **human review** instead of a guess. The model often rates damaged photos "good" and its misreads "high", so this gate alone is not enough (see EVALUATION.md); the citizen confirmation in step 5 is the second gate. | Gemini Flash or Flash-Lite (reading only) + deterministic rules (`lib/names.js`, `lib/doccheck.js`) |
 | 5. Reviewed draft | The citizen confirms or corrects every flagged field. The draft stays locked until they do. They then submit it themselves on services.nidw.gov.bd. | Citizen |
 
-The AI never decides on its own that a field is wrong. It reads; rules decide; the citizen confirms.
+The AI never decides on its own that a field is wrong: it reads, rules compare, and the citizen confirms. A misreading can still make the rules flag a field that is right, which is why every flagged field is shown to the citizen with both values before the draft is final.
 
 The case file can be printed or saved as PDF to take to the office, or sent on WhatsApp, for example by a worker abroad to family at home. Values read from documents are only included after the citizen has confirmed them.
 
@@ -23,7 +23,7 @@ The case file can be printed or saved as PDF to take to the office, or sent on W
 
 | Claim | Where it is proven |
 | --- | --- |
-| Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint. Latest run (12 Dec 2026, each photo read separately): 96.1% of fields read exactly right, 28 of 28 real mismatches found, none missed, 2 false alarms. The same 40 pairs as damaged photos: 28 of 28 found, none missed, 6 false alarms. Earlier runs exposed two failure modes (foreign letters inside Bangla names; copying a value from the other document), each fixed and re-measured. Raw outputs are in `eval/results/`. |
+| Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint. Latest run (12 Dec 2026, each photo read separately): 96.1% of fields read exactly right, 28 of 28 real mismatches found, none missed, 2 false alarms. The same 40 pairs as damaged photos: 28 of 28 found, none missed, 6 false alarms. Earlier runs exposed two failure modes (foreign letters inside Bangla names; copying a value from the other document). Both were addressed and re-measured: missed mismatches went to 0, while false alarms on damaged photos rose (see EVALUATION.md). Raw outputs are in `eval/results/`. |
 | Behaviour on damaged photos (blur, glare, tilt, dim room, heavy compression) | [EVALUATION.md](EVALUATION.md), damaged-photo run: the same 40 pairs, results per kind of damage, what went wrong and the fix (each photo now read in its own request) |
 | Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
 | Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
@@ -45,7 +45,7 @@ node scripts/check-sources.mjs --update  # records the new baseline for change d
 
 ## Use it from another AI assistant (MCP)
 
-The same knowledge base and comparison rules are available as an MCP server, so an assistant at a digital service centre, a consulate help desk or a developer's own tool can answer from Sheba AI's verified sources instead of guessing.
+The same knowledge base and comparison rules are available as an MCP server, so an assistant at a digital service centre, a consulate help desk or a developer's own tool can answer from Sheba AI's verified sources instead of guessing. It runs locally next to that assistant (stdio) and takes text, not photos: it answers questions and compares the details a citizen types; photo checks stay in the web app.
 
 | Tool | Input | Returns |
 | --- | --- | --- |
@@ -93,4 +93,6 @@ The server tries several Gemini models in order and remembers the first that ans
 - Sheba AI is for Bangladeshi citizens, at home or abroad. It assumes the NID or passport asked about is Bangladeshi and does not ask for nationality.
 - Lost passport: the assistant asks whether it is the first time, because the fee depends on it. For a repeat loss no verified source states the fee, so it says so and points to the official portal instead of guessing.
 - Voice input works only in browsers with built-in speech recognition (Chrome, Edge). Its accuracy has not been measured; the recognised text is shown as the citizen's message, so a mis-heard word can be corrected in the next message.
+- Willingness to pay is untested: the prices in BUSINESS_MODEL.md are assumptions until customer interviews are done.
+- The MCP server is local (stdio) and text-only; a hosted version would need authentication and rate limits first.
 - Rules and fees change. The app always tells users to confirm on the official portal.
