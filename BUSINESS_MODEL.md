@@ -1,0 +1,52 @@
+# Sheba AI · Business model
+
+**Citizens never pay.** They are the people brokers overcharge today, so charging them would rebuild the problem.
+The money comes from organisations that already help citizens with these papers and lose time and customers when
+applications are rejected.
+
+Every market number below has a source at the end of this page. Prices and adoption rates are **our assumptions,
+not yet tested with customers**, and are marked as such.
+
+## Who pays, and why
+
+| Customer | What we know (sourced) | What they get | Price (assumption) |
+| --- | --- | --- | --- |
+| **Digital centres** (Union, Pourashava and City Digital Centres) | More than 8,000 centres and 16,000+ entrepreneurs; NID registration and correction is one of their services; entrepreneurs earn from service charges | "Sheba Desk": the same checklist, document check and printable case file for the citizen in front of them, in Bangla, with voice input. Fewer rejected applications means repeat customers and less time per case | Tk 300 per centre per month |
+| **Recruiting agencies** | 2,646 licensed agencies; 1,132,519 workers went abroad for jobs in 2025, each needing a passport whose details must match their NID and certificates | A document readiness pre-check per worker before the passport application, through the web app or the MCP / API tools | Tk 50 per worker checked |
+| **Bangladesh missions abroad and migrant-worker help desks** | Most 2025 migrants went to a few countries, about two thirds to Saudi Arabia | A licensed, branded help desk assistant on the same verified sources, through the MCP server | Annual licence, to be priced per mission |
+
+## Bottom-up, first year (illustrative)
+
+| Line | Assumption | Revenue |
+| --- | --- | --- |
+| Digital centres | 5% of 8,000 centres = 400 centres × Tk 300 × 12 months | Tk 14.4 lakh |
+| Recruiting agencies | 5% of the 1,132,519 workers who went abroad in 2025 = 56,626 checks × Tk 50 | Tk 28.3 lakh |
+| **Total** | | **Tk 42.7 lakh** |
+
+This is a small first year on purpose: it only needs a few hundred paying centres and a few agencies. Growth comes
+from (1) more services per centre once each new service has verified sources and an evaluation, (2) licensing the
+rules engine and source checker, which are not tied to Bangladesh, to public-service help desks in other countries.
+
+## What it costs to run
+
+The public demo runs on free tiers (Vercel Hobby, Gemini API free tier), which is only acceptable for synthetic
+documents. A paying customer means real documents, so a paid, billing-linked Gemini project is required first (see
+PRIVACY.md). The cost per document check on the paid tier will be measured on the first real pilot, not guessed here.
+
+## What is not proven yet
+
+- **Willingness to pay is untested.** Next step: interviews with 3 digital centre entrepreneurs and 2 recruiting
+  agencies, with their answers added here.
+- **Accuracy on real phone photos is unmeasured.** The evaluation uses synthetic documents, including damaged photos
+  (EVALUATION.md). A pilot needs consent-based real photos first.
+- **The government could build the same thing.** Our answer is to work with it: the MCP tools let a government or
+  partner system reuse Sheba AI's verified sources and rules instead of competing with them.
+
+## Sources
+
+- Digital centres and entrepreneurs: BSS, 17 May 2026, "more than 16,000 entrepreneurs are working in over 8,000 digital centres": https://www.bssnews.net/others/387758 · UNDP Bangladesh, "more than 9,500 Digital Centres": https://www.undp.org/bangladesh/news/empowering-digital-centre-entrepreneurs-better-citizen-services
+- NID services at Union Digital Centres: national portal page of a union parishad (Jhenaidah): https://sbkup.jhenaidah.gov.bd/en/site/page/R8Kn-%E0%A6%95%E0%A6%BF-%E0%A6%95%E0%A6%BF-%E0%A6%B8%E0%A7%87%E0%A6%AC%E0%A6%BE-%E0%A6%AA%E0%A6%BE%E0%A6%AC%E0%A7%87%E0%A6%A8
+- Entrepreneurs charge for services: a2i: https://a2i.gov.bd/?p=8290 · TBS, centres charging Tk 100–150 per service: https://www.tbsnews.net/node/960076
+- Workers abroad in 2025 (1,132,519): Minister's statement in parliament, The Financial Express: https://thefinancialexpress.com.bd/national/over-113m-bangladeshis-employed-abroad-in-2025
+- Destinations (Saudi Arabia about two thirds): The Bangladesh Monitor, BMET data: https://www.bangladeshmonitor.com.bd/news-pdf/around-113-million-bangladeshis-fly-abroad-for-jobs-in-2025
+- Licensed recruiting agencies (2,646): Bonik Barta, BMET data: https://en.bonikbarta.com/bangladesh/dwE5U87Vuw4FUkVl/

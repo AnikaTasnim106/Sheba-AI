@@ -40,16 +40,17 @@ for (const fn of ["writeFile", "writeFileSync", "appendFile", "appendFileSync", 
   const orig = fs[fn]; fs[fn] = (...a) => { writes.push([fn, String(a[0])]); return orig.apply(fs, a); };
 }
 const origFetch = globalThis.fetch;
-let sentToAI = null;
+const sentToAI = []; // every request to the AI provider (each photo is read in its own request)
 globalThis.fetch = async (url, opts) => {
-  sentToAI = { url: String(url), body: JSON.parse(opts.body) };
+  sentToAI.push({ url: String(url), body: JSON.parse(opts.body) });
   const docs = { documents: [
     { index: 0, type: "nid", label_bn: "জাতীয় পরিচয়পত্র", quality: "good", issues: [], has_id_number: true,
       fields: { name_en: { value: "SAMPLE PERSON", conf: "high" }, name_bn: { value: null, conf: "low" }, father: { value: "ABDUL KARIM", conf: "high" }, mother: { value: "SALEHA BEGUM", conf: "high" }, dob: { value: "1998-03-12", conf: "high" } },
       notes_bn: `আইডি ${PLANTED}` },
     { index: 1, type: "ssc_certificate", label_bn: "এসএসসি সনদ", quality: "good", issues: [], has_id_number: true,
       fields: { name_en: { value: "SAMPLE PERSON", conf: "high" }, father: { value: "ABDUL KARIM", conf: "high" }, mother: { value: "SALEHA BEGUM", conf: "high" }, dob: { value: "1998-03-21", conf: "high" } }, notes_bn: null }] };
-  return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(docs) }] } }] }), { status: 200 });
+  const one = { documents: [docs.documents[(sentToAI.length - 1) % docs.documents.length]] };
+  return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(one) }] } }] }), { status: 200 });
 };
 const consoleOrig = {};
 for (const k of ["log", "info", "warn", "error", "debug"]) { consoleOrig[k] = console[k]; console[k] = (...a) => logs.push(a.join(" ")); }
@@ -67,9 +68,9 @@ ok(logs.length === 0, `nothing printed to the logs while handling a photo${logs.
 ok(!res.out.includes(PLANTED), "an ID number planted in the AI reply is removed from the response");
 ok(!res.out.includes(photo.slice(0, 40)), "the photo is not echoed back in the response");
 ok(res.headers["cache-control"] === "no-store", "response is marked no-store (no browser or CDN caching)");
-ok(sentToAI && /generativelanguage\.googleapis\.com/.test(sentToAI.url), "photos go only to the Gemini API endpoint");
-ok(sentToAI && !JSON.stringify(sentToAI.body).includes("203.0.113.9"), "the user's IP address is not sent to the AI provider");
-ok(sentToAI && sentToAI.body.contents[0].parts.filter(p => p.inlineData).length === 2, "exactly the uploaded photos are sent, nothing else about the user");
+ok(sentToAI.length > 0 && sentToAI.every(r => /generativelanguage\.googleapis\.com/.test(r.url)), "photos go only to the Gemini API endpoint");
+ok(sentToAI.length > 0 && sentToAI.every(r => !JSON.stringify(r.body).includes("203.0.113.9")), "the user's IP address is not sent to the AI provider");
+ok(sentToAI.length === 2 && sentToAI.every(r => r.body.contents[0].parts.filter(p => p.inlineData).length === 1), "exactly the uploaded photos are sent, each once in its own request, nothing else about the user");
 
 console.log(failed ? `\n${failed} privacy check(s) FAILED` : "\nAll privacy checks passed.");
 process.exit(failed ? 1 : 0);

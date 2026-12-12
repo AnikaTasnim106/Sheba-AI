@@ -45,6 +45,7 @@ The evaluation calls `checkDocuments()` in `lib/doccheck.js`, the same function 
 
 - The images are **rendered, not photographed**. Real phone photos of worn, laminated cards are harder. These results are an upper bound for real-world accuracy, and are evidence of how the pipeline behaves, not a certification.
 - 40 pairs is small: one pair is 2.5 percentage points.
+- The same team wrote the reading prompt and built this test set, so the set may share blind spots with the prompt. The damaged-photo run at the end of this page is one check against that; phone photos of real cards, with consent, are the check that matters before launch.
 - Only NID vs SSC certificate is tested; birth registration certificates are supported by the app but not in this set.
 - Gemini's self-reported confidence is not calibrated by us; the "accuracy by confidence" row shows how far it can be trusted.
 - The run uses the Gemini API free tier with synthetic data only. No real person's document is used anywhere in this evaluation.

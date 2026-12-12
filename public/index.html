@@ -664,7 +664,9 @@ function renderFile(p, s, hits){
   $("#printCase").addEventListener("click",()=>window.print());
   $("#shareCase").addEventListener("click",()=>{
     const txt = caseText(p,s,!(gated&&!s.confirmed));
-    window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener");
+    // Phones open the WhatsApp app; laptops go straight to WhatsApp Web.
+    const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    window.open((phone?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(txt),"_blank","noopener");
   });
   $("#copyForm").addEventListener("click",async e=>{
     const txt = p.form.title+(s.confirmed?" (যাচাই করা)":"")+"\n"+p.form.rows.map(([k,v])=>`${k}: ${v==null?"—":v.pending?v.t:v}`).join("\n")+"\nকাগজপত্র:\n- "+p.docs.join("\n- ");
@@ -831,6 +833,10 @@ async function toJpeg(blob){
   const data = await new Promise(ok=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(",")[1]); r.readAsDataURL(b); });
   return {mime:"image/jpeg",data};
 }
+// A real answer of the live /api/vision endpoint for the two built-in sample documents (1 December 2026,
+// gemini-3.5-flash-lite). Shown only when the AI server cannot be reached and only for the samples, always
+// labelled as an earlier saved result, so a booth demo still works without internet. Never used for other photos.
+const SAMPLE_RESULT = {"documents":[{"index":0,"type":"nid","label_bn":"জাতীয় পরিচয়পত্র","quality":"good","issues":[],"has_id_number":true,"fields":{"name_en":{"value":"RAHIMA KHATUN","conf":"high","score":0.95},"name_bn":{"value":"রহিমা খাতুন","conf":"high","score":0.95},"father":{"value":"আব্দুল করিম","conf":"high","score":0.95},"mother":{"value":"সালেহা বেগম","conf":"high","score":0.95},"dob":{"value":"1998-03-12","conf":"high","score":0.95}},"notes_bn":null},{"index":1,"type":"ssc_certificate","label_bn":"এসএসসি সনদ","quality":"good","issues":[],"has_id_number":true,"fields":{"name_en":{"value":"RAHIMA KHATUN","conf":"high","score":0.95},"name_bn":{"value":null,"conf":"high","score":0.95},"father":{"value":"ABDUL KARIM","conf":"high","score":0.95},"mother":{"value":"SALEHA BEGUM","conf":"high","score":0.95},"dob":{"value":"1998-03-21","conf":"high","score":0.95}},"notes_bn":null}],"comparisons":[{"field":"name_en","status":"match","nid_value":"RAHIMA KHATUN","proof_value":"RAHIMA KHATUN","proof_doc_index":1,"proof_label":"এসএসসি সনদ","conf":"high","detail":null,"needs_check":false,"field_bn":"নাম (ইংরেজি)"},{"field":"father","status":"match","nid_value":"আব্দুল করিম","proof_value":"ABDUL KARIM","proof_doc_index":1,"proof_label":"এসএসসি সনদ","conf":"high","detail":null,"needs_check":false,"field_bn":"পিতার নাম"},{"field":"mother","status":"match","nid_value":"সালেহা বেগম","proof_value":"SALEHA BEGUM","proof_doc_index":1,"proof_label":"এসএসসি সনদ","conf":"high","detail":null,"needs_check":false,"field_bn":"মাতার নাম"},{"field":"dob","status":"mismatch","nid_value":"1998-03-12","proof_value":"1998-03-21","proof_doc_index":1,"proof_label":"এসএসসি সনদ","conf":"high","detail":"দিন বা মাস আলাদা","needs_check":false,"field_bn":"জন্ম তারিখ"}],"mismatches":[{"field":"dob","status":"mismatch","nid_value":"1998-03-12","proof_value":"1998-03-21","proof_doc_index":1,"proof_label":"এসএসসি সনদ","conf":"high","detail":"দিন বা মাস আলাদা","needs_check":false,"field_bn":"জন্ম তারিখ"}],"review":{"required":false,"level":"ok","reasons_bn":[]},"confidence":0.95,"nid_field_to_correct":"dob","recommendation_bn":"প্রমাণপত্র অনুযায়ী NID-তে জন্ম তারিখ সংশোধনের আবেদন করা যায়। জমা দেওয়ার আগে খসড়ার প্রতিটি ঘর নিজে যাচাই করুন।","model":"gemini-3.5-flash-lite","ms":2740};
 let docN = 0;
 function openDocCheck(){
   const n = ++docN;
@@ -854,13 +860,14 @@ function openDocCheck(){
     if(!files.A||!files.B){ e.target.textContent="দুটো ছবিই দিন"; setTimeout(()=>e.target.textContent="মিলিয়ে দেখুন",1600); return; }
     // Own photos need explicit consent first; the built-in sample documents do not.
     if(!(sample.A&&sample.B) && !$("#okc"+n).checked){ const c=$("#ok"+n); c.classList.add("need"); c.scrollIntoView({behavior:"smooth",block:"center"}); e.target.textContent="আগে সম্মতিতে টিক দিন"; setTimeout(()=>e.target.textContent="মিলিয়ে দেখুন",1800); return; }
-    if(!API){ addBot(`<p>ডকুমেন্ট পড়তে AI সার্ভার লাগে, যা এই সংস্করণে চালু নেই। অনলাইন সংস্করণে (Vercel) এটা কাজ করে।</p>`); return; }
+    const savedSample = () => { addBot(`<p class="warn"><b>AI সার্ভারে পৌঁছানো যায়নি।</b> তাই এই নমুনা ডকুমেন্টের আগে (১ ডিসেম্বর ২০২৬) লাইভ সার্ভারে চালানো আসল ফল দেখাচ্ছি। এটা এখনকার লাইভ পাঠ নয়।</p>`); renderDocResult(SAMPLE_RESULT); };
+    if(!API){ if(sample.A&&sample.B) return savedSample(); addBot(`<p>ডকুমেন্ট পড়তে AI সার্ভার লাগে, যা এই সংস্করণে চালু নেই। অনলাইন সংস্করণে (Vercel) এটা কাজ করে।</p>`); return; }
     e.target.disabled=true; e.target.textContent="পড়ছি… প্রায় ২০ সেকেন্ড";
     try{
       const images = await Promise.all([toJpeg(files.A),toJpeg(files.B)]);
       const r = await post("api/vision",{images},60000);
       renderDocResult(r);
-    }catch{ addBot(`<p>ছবিগুলো পড়তে পারিনি (AI সার্ভার সাড়া দেয়নি বা ছবি পড়া যায়নি)। কোনো অনুমান করছি না: আরও পরিষ্কার, সোজা করে তোলা ছবি দিয়ে আবার চেষ্টা করুন।</p>`); }
+    }catch{ if(sample.A&&sample.B){ savedSample(); e.target.disabled=false; e.target.textContent="আবার মিলিয়ে দেখুন"; return; } addBot(`<p>ছবিগুলো পড়তে পারিনি (AI সার্ভার সাড়া দেয়নি বা ছবি পড়া যায়নি)। কোনো অনুমান করছি না: আরও পরিষ্কার, সোজা করে তোলা ছবি দিয়ে আবার চেষ্টা করুন।</p>`); }
     e.target.disabled=false; e.target.textContent="আবার মিলিয়ে দেখুন";
   });
 }

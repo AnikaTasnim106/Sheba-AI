@@ -35,7 +35,7 @@ There are no accounts, no database, no cookies set by Sheba AI, and no analytics
    - The response carries `Cache-Control: no-store`, so neither the browser nor Vercel's CDN caches it.
    - The only per-user data kept between requests is the IP address with request timestamps, in memory, for 60 seconds, to rate-limit the public demo.
 4. **To Google Gemini** (`lib/gemini.js`)
-   - The photos are sent inline in one `generateContent` request, with the API key in a request header (never in the URL or in the code). Nothing else about the user is sent: no IP address and no chat history.
+   - Each photo is sent inline in its own `generateContent` request (so one document's reading cannot be influenced by the other), with the API key in a request header (never in the URL or in the code). Nothing else about the user is sent: no IP address and no chat history.
    - Sheba AI does **not** use the File API, context caching, Grounding with Google Search, the Interactions API or the Live API, which are the Gemini features that store data for longer (see the provider terms below).
    - The model is instructed to only read the documents and never to output ID numbers.
 5. **Back on our server:** every value in the AI's reply passes through `scrubIds`, which removes any 10+ digit number, before the reply leaves the server. Mismatch and review decisions are then made by deterministic code, not by the AI.

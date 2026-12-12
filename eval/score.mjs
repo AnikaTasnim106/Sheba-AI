@@ -138,7 +138,9 @@ const METHOD = fs.readFileSync(path.join(here, "EVALUATION-method.md"), "utf8");
 export function writeEvaluation(manifest, s, runFile) {
   const body = s ? report(manifest, s, runFile) : `## Results\n\n**Not run yet.** No numbers are reported until the evaluation has been run with \`node eval/run-eval.mjs\`. This section is written by the script, never by hand.\n`;
   const findings = path.join(here, "results/FINDINGS.md");
-  const extra = s && fs.existsSync(findings) ? "\n" + fs.readFileSync(findings, "utf8") : "";
+  const degraded = path.join(here, "results/DEGRADED.md");
+  const extra = (s && fs.existsSync(findings) ? "\n" + fs.readFileSync(findings, "utf8") : "") + (s && fs.existsSync(degraded) ? "\n" + fs.readFileSync(degraded, "utf8") : "")
+    + (s && fs.existsSync(degraded.replace(".md", "-FINDINGS.md")) ? "\n" + fs.readFileSync(degraded.replace(".md", "-FINDINGS.md"), "utf8") : "");
   fs.writeFileSync(path.join(ROOT, "EVALUATION.md"), METHOD.replace("{{N}}", manifest.n).replace("{{RESULTS}}", body + extra));
 }
 

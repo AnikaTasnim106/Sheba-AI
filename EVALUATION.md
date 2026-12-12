@@ -45,6 +45,7 @@ The evaluation calls `checkDocuments()` in `lib/doccheck.js`, the same function 
 
 - The images are **rendered, not photographed**. Real phone photos of worn, laminated cards are harder. These results are an upper bound for real-world accuracy, and are evidence of how the pipeline behaves, not a certification.
 - 40 pairs is small: one pair is 2.5 percentage points.
+- The same team wrote the reading prompt and built this test set, so the set may share blind spots with the prompt. The damaged-photo run at the end of this page is one check against that; phone photos of real cards, with consent, are the check that matters before launch.
 - Only NID vs SSC certificate is tested; birth registration certificates are supported by the app but not in this set.
 - Gemini's self-reported confidence is not calibrated by us; the "accuracy by confidence" row shows how far it can be trusted.
 - The run uses the Gemini API free tier with synthetic data only. No real person's document is used anywhere in this evaluation.
@@ -61,7 +62,7 @@ On Windows PowerShell: `$env:GEMINI_API_KEY="your-key"; node eval/run-eval.mjs`.
 
 ## Results
 
-Run file: `eval/results/run-2026-12-01-live.jsonl` · scored 2026-12-01 · model(s): gemini-3.5-flash-lite (39), gemini-3.6-flash (1)
+Run file: `eval/results/run-2026-12-01-live.jsonl` · scored 2026-12-12 · model(s): gemini-3.5-flash-lite (39), gemini-3.6-flash (1)
 Pairs scored: **40 of 40**
 
 ### 1. Extraction accuracy (did the AI read each field correctly?)
@@ -165,3 +166,44 @@ A name or date can only contain Bangla letters, Latin letters, digits and simple
 | Pairs sent to human review | 4 of 40 | 6 of 40 |
 
 The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The next full run, on the deployed rules v2, will replace this table with fresh numbers.
+
+## Damaged photos (live run, 2026-12-12)
+
+The same 40 synthetic pairs, each given one kind of photo damage on both images (8 pairs per kind), to see how the
+check behaves on the kind of pictures people actually take. Same people, same truth, same expected answers as the
+clean run above. Images: `eval/dataset-degraded/` (the exact files sent). Answers: `eval/results/degraded-2026-12-12-live.jsonl`.
+Sent one by one from a browser to the production endpoint `https://sheba-ai-three.vercel.app/api/vision` (rules v2), 13:19–13:30 UTC.
+Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-lite (18).
+
+| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Out of focus | 8 | 68/72 (94.4%) | 3/4 | 0 | 1 | 0 | 0/8 | **1** (d36) |
+| Glare spot | 8 | 71/72 (98.6%) | 4/4 | 0 | 0 | 1 | 0/8 | **1** (d32) |
+| Tilted, card smaller in frame | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 0 | 1/8 | **0** |
+| Dim room with sensor noise | 8 | 68/72 (94.4%) | 3/4 | 0 | 1 | 0 | 2/8 | **1** (d14) |
+| Small, heavily compressed copy | 8 | 70/72 (97.2%) | 12/12 | 0 | 0 | 0 | 0/8 | **0** |
+| **All damaged** | 40 | 347/360 (96.4%) | 26/28 | 0 | 2 | 1 | 3/40 | **3** (d14, d32, d36) |
+
+"Silent error" means a wrong result shown without a review warning, the outcome that matters most. A field the
+system was unsure about and sent to the citizen to check counts as "sent to review", not as a miss.
+
+### What the damaged-photo run found
+
+Most damage was handled: 96.4% of fields were read right, the same share as on clean images, and every real mismatch
+on tilted or compressed photos was found. Three pairs gave a wrong result without a review warning:
+
+| Pair | Damage | What went wrong | Effect |
+| --- | --- | --- | --- |
+| d14 | Dim | The SSC birth year 1999 was read as **1998, the year printed on the NID**, with high confidence | A real date-of-birth mismatch was **missed** |
+| d36 | Blur | The SSC name "MAHMUDUL" was read as **"MAHMODUL", the spelling on the NID**, with high confidence | A real name mismatch was **missed** |
+| d32 | Glare | The same NID mother's-name misread as p32 in the clean run ("সাহসুদা" for "মাহমুদা") | A false mismatch, as before |
+
+**The two misses have the same cause.** Both documents were read in one request, and when one value was hard to read
+the model wrote the value from the other document. Of the 13 field readings that were wrong in this run, exactly these two were
+copies of the other document, and they are the two missed mismatches. This is the most harmful kind of error for this
+app, because it hides the very mismatch the citizen needs to fix. The model also rated 55 of the 80 damaged photos "good" and gave 12 of the 13 wrong readings
+"high" confidence, so confidence alone would not have caught them.
+
+**Fix (12 December 2026):** `lib/doccheck.js` now reads each photo in its own request, in parallel, so neither reading
+can see the other document. The numbers above are from the code before this fix. The next run, on the deployed fix,
+will be added here with both the clean and the damaged sets.
