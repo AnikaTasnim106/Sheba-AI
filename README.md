@@ -25,7 +25,6 @@ The AI never decides on its own that a field is wrong. It reads; rules decide; t
 | Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
 | Photos are never stored or logged; ID numbers never returned | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
 | Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs`, run every Monday by GitHub Actions. Some Bangladeshi government sites (epassport.gov.bd, nidw.gov.bd) block foreign servers; the report lists them as "blocked" and they are checked by running the same script from Bangladesh. |
-
 | Other assistants can reuse the verified sources and rules | `mcp/`: an MCP server with 3 read-only tools, tested end to end over the protocol by `cd mcp && node test.mjs` (22 checks) |
 
 All checks except the live evaluation run on every push (`.github/workflows/checks.yml`) and need no API key.
@@ -51,7 +50,7 @@ The same knowledge base and comparison rules are available as an MCP server, so 
 | `get_service_guide` | `nid_correction`, `nid_lost`, `passport` or `passport_lost`; `bd` or `abroad` | every verified fact for that service, the official portal, and the official fee table for passports |
 | `compare_documents` | NID details and SSC certificate or birth certificate details, as text | each field as match, variant, mismatch, uncertain, missing or conflict, a review level, and what to correct |
 
-All three are read-only and need no API key. Setup is in [mcp/README.md](mcp/README.md).
+All three are read-only and need no API key. Run `cd mcp && npm ci` once before starting it. Setup is in [mcp/README.md](mcp/README.md).
 
 ## Deploy (free)
 
@@ -87,4 +86,6 @@ The server tries several Gemini models in order and remembers the first that ans
 - The demo runs on the Gemini free tier, so **only synthetic sample documents** may be uploaded. A paid, billing-linked project is a launch requirement (see PRIVACY.md).
 - The evaluation uses rendered synthetic documents, not phone photos of real cards. Its numbers are an upper bound.
 - Services covered: NID correction (full journey), lost NID, e-passport (new or renewal, in Bangladesh or abroad), lost passport. NRB guidance is general; mission-specific steps are not yet verified.
+- Sheba AI is for Bangladeshi citizens, at home or abroad. It assumes the NID or passport asked about is Bangladeshi and does not ask for nationality.
+- Lost passport: the assistant asks whether it is the first time, because the fee depends on it. For a repeat loss no verified source states the fee, so it says so and points to the official portal instead of guessing.
 - Rules and fees change. The app always tells users to confirm on the official portal.
