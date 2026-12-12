@@ -1,6 +1,6 @@
 # Sheba AI · Privacy and data handling
 
-This page describes exactly what happens to a citizen's data in Sheba AI, where it goes, how long it exists, and how each promise is **tested** rather than only stated. Last reviewed: 1 December 2026.
+This page describes exactly what happens to a citizen's data in Sheba AI, where it goes, how long it exists, and how each promise is **tested** rather than only stated. Last reviewed: 12 December 2026.
 
 ## Current status, in one paragraph
 
@@ -17,12 +17,15 @@ The public demo runs on the **Gemini API free tier**. Google's terms let it use 
 | ID, roll and registration numbers on documents | The AI is told never to output them; any 10+ digit number in its reply is removed on our server | Never shown or returned | No |
 | IP address | Our function's memory, for rate limiting only (timestamps of the last 60 s); Vercel's platform request logs | Ours: 60 s, in memory. Vercel runtime logs: 1 h on Hobby, 1 day on Pro | No |
 | Form draft | Browser memory; copied to the clipboard only when the user presses "copy" | Until the tab is closed | No |
+| Voice input (🎤, optional) | The browser's own speech recognition turns speech into text. In Chrome the audio goes to Google for this, under Google's terms; Sheba AI never receives or records audio, only the resulting text, which is masked like typed text | Sheba AI: never | No |
+| Shared or printed case file | Only when the user presses "WhatsApp-এ পাঠান" or "প্রিন্ট / PDF". The text holds the checklist, fee, portal link and draft; values read from documents are left out until the citizen has confirmed them. No ID numbers are in it | Wherever the user sends or saves it | No |
 
 There are no accounts, no database, no cookies set by Sheba AI, and no analytics.
 
 ## The pipeline, step by step
 
 1. **In the browser** (`public/index.html`)
+   - Before the user's own photos are sent, they must tick a consent notice (photos are not stored, they go to Google Gemini only to be read, and the demo is for sample documents only). The built-in sample documents need no consent.
    - The user picks a photo. It is drawn onto a canvas, scaled down to at most 1400 px and re-encoded as JPEG. Re-encoding drops the photo's EXIF metadata, including any GPS location and camera details.
    - Photos stay in page memory. Old previews are released (`URL.revokeObjectURL`) when replaced. Nothing is written to localStorage, sessionStorage, IndexedDB or cookies.
    - Chat text is checked for ID-like numbers, which are masked before anything is sent.
@@ -90,7 +93,7 @@ Current result: 17/17 checks pass.
 
 1. Move the Gemini API key to a billing-linked Cloud project (paid tier), or to Vertex AI if zero data retention is required.
 2. Turn off Logs and Datasets for that project in AI Studio, and never enable the Contributor Tier.
-3. Show a short Bangla privacy notice and get explicit consent before the first upload.
+3. Bangla consent notice before the first upload of the user's own photos: in place in the demo since 12 December 2026. At launch, review its wording for real documents and the paid-tier terms.
 4. Self-host the fonts.
 5. Re-run `scripts/privacy-check.mjs` and the evaluation on the production configuration.
 6. Review this page against the provider terms in force at launch.

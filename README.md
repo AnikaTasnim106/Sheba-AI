@@ -9,13 +9,15 @@ Live demo: https://sheba-ai-three.vercel.app
 
 | Step | What happens | Who does it |
 | --- | --- | --- |
-| 1. Question | The citizen writes in Bangla, Banglish or English ("NID te jonmo tarikh vul"). The message is turned into structured slots: service, wrong field, location. | Keyword rules first, Gemini Flash-Lite when the rules are unsure |
+| 1. Question | The citizen writes in Bangla, Banglish or English ("NID te jonmo tarikh vul"), or presses 🎤 and says it in Bangla. The message is turned into structured slots: service, wrong field, location. | Keyword rules first, Gemini Flash-Lite when the rules are unsure |
 | 2. Checklist | Steps, documents, official fee route, time and a draft, each step linked to the exact source it comes from (✓ = official government page), with verification dates. | BM25 retrieval over the knowledge base + grounded answer (Gemini Flash-Lite) |
-| 3. Upload | Photos of the NID and the SSC certificate (or birth registration). | Citizen |
+| 3. Upload | Photos of the NID and the SSC certificate (or birth registration), after ticking a short consent notice. | Citizen |
 | 4. Mismatch and uncertainty | Gemini reads every field and rates its own confidence and the photo quality. A read containing impossible characters is treated as low confidence. Rules compare NID and SSC field by field. Low confidence, poor photos, unreadable or conflicting fields go to **human review** instead of a guess. | Gemini Flash or Flash-Lite (reading only) + deterministic rules (`lib/names.js`, `lib/doccheck.js`) |
 | 5. Reviewed draft | The citizen confirms or corrects every flagged field. The draft stays locked until they do. They then submit it themselves on services.nidw.gov.bd. | Citizen |
 
 The AI never decides on its own that a field is wrong. It reads; rules decide; the citizen confirms.
+
+The case file can be printed or saved as PDF to take to the office, or sent on WhatsApp, for example by a worker abroad to family at home. Values read from documents are only included after the citizen has confirmed them.
 
 ## Evidence
 
@@ -88,4 +90,5 @@ The server tries several Gemini models in order and remembers the first that ans
 - Services covered: NID correction (full journey), lost NID, e-passport (new or renewal, in Bangladesh or abroad), lost passport. NRB guidance is general; mission-specific steps are not yet verified.
 - Sheba AI is for Bangladeshi citizens, at home or abroad. It assumes the NID or passport asked about is Bangladeshi and does not ask for nationality.
 - Lost passport: the assistant asks whether it is the first time, because the fee depends on it. For a repeat loss no verified source states the fee, so it says so and points to the official portal instead of guessing.
+- Voice input works only in browsers with built-in speech recognition (Chrome, Edge). Its accuracy has not been measured; the recognised text is shown as the citizen's message, so a mis-heard word can be corrected in the next message.
 - Rules and fees change. The app always tells users to confirm on the official portal.

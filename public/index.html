@@ -95,7 +95,22 @@ button{font:inherit;color:inherit}
 .compose textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:var(--paper);color:var(--ink);max-height:120px}
 .ic{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;display:grid;place-items:center}
 .ic.send{background:var(--seal);border-color:var(--seal);color:#fff}
-.ic.rec{border-color:var(--stamp);color:var(--stamp)}
+.ic.rec{border-color:var(--stamp);color:var(--stamp);animation:recPulse 1.2s ease-in-out infinite}
+@keyframes recPulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--stamp) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ic.rec{animation:none}}
+.consent{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.88rem}
+.consent input{margin-top:3px;flex:none}
+.consent.need{outline:2px solid var(--stamp);outline-offset:4px;border-radius:6px}
+@media print{
+  header,.chat,.foot,.row,.btn,details,.share-card,[data-act]{display:none!important}
+  .desk{display:block}
+  .file{position:static}
+  .card{break-inside:avoid;border:1px solid #999}
+  body{background:#fff;color:#000}
+  a{color:#000}
+  .print-only{display:block!important}
+}
+.print-only{display:none}
 .ic svg{width:20px;height:20px}
 .privacy{font-size:.78rem;color:var(--muted);padding:0 14px 12px}
 
@@ -551,6 +566,17 @@ function reviewCard(s){
     ${r.model?`<div class="note">মডেল: ${esc(r.model)} · ${bn(Math.round((r.ms||0)/1000))} সেকেন্ড · ছবি সংরক্ষণ করা হয়নি</div>`:""}</div>`;
 }
 let LAST_HITS = [];
+// Plain-text case file for sharing. Draft values read from documents are left out until the citizen confirms them.
+function caseText(p,s,withDraft){
+  const where = s.loc==="abroad" ? (s.country||"বিদেশে") : s.loc==="bd" ? "বাংলাদেশে" : "";
+  const L = [`Sheba AI · ${SVC[s.svc].name}${where?` (${where})`:""}`, "",
+    `সরকারি ফি: ${p.fee.v}${p.fee.k?` (${p.fee.k})`:""}`, `সময়: ${p.time}`, "",
+    "ধাপ:", ...p.steps.map((x,i)=>`${bn(i+1)}. ${stepText(x)}`), "",
+    "কাগজপত্র:", ...p.docs.map(d=>`- ${d}`)];
+  if(withDraft) L.push("", p.form.title+(s.confirmed?" (যাচাই করা)":""), ...p.form.rows.filter(r=>r[1]!=null).map(([k,v])=>`${k}: ${v.pending?v.t:v}`));
+  L.push("", `আবেদন: ${SVC[s.svc].portal}`, `তথ্য যাচাই: ${VERIFIED}। নিয়ম ও ফি বদলাতে পারে, আবেদনের আগে অফিসিয়াল পোর্টালে মিলিয়ে নিন। NID বা পাসপোর্ট নম্বর কাউকে পাঠাবেন না।`);
+  return L.join("\n");
+}
 function renderFile(p, s, hits){
   if(hits) LAST_HITS = hits; else hits = LAST_HITS;
   if(!p){
@@ -595,6 +621,12 @@ function renderFile(p, s, hits){
     <div class="note">NID বা পাসপোর্ট নম্বর এখানে নয়, শুধু অফিসিয়াল পোর্টালে নিজে লিখবেন।</div>
     <div class="row">${gated&&!s.confirmed?`<button class="btn solid" type="button" id="confirmDraft" ${canConfirm?"":"disabled"}>খসড়া চূড়ান্ত করুন</button>`:`<a class="btn solid" href="${SVC[s.svc].portal}" target="_blank" rel="noopener">${esc(SVC[s.svc].portalName)} খুলুন</a>`}<button class="btn" type="button" id="copyForm" ${gated&&!s.confirmed?"disabled":""}>খসড়া কপি করুন</button></div>
   </div>
+  <div class="card share-card">
+    <div class="eyebrow">সাথে রাখুন বা পাঠান</div>
+    <p class="note" style="margin-top:0">চেকলিস্ট, ফি আর খসড়া অফিসে নিয়ে যেতে প্রিন্ট বা PDF করুন, অথবা দেশে পরিবারকে WhatsApp-এ পাঠান।${gated&&!s.confirmed?" খসড়া চূড়ান্ত না হওয়া পর্যন্ত ডকুমেন্ট থেকে পড়া তথ্য এতে থাকবে না।":""}</p>
+    <div class="row"><button class="btn" type="button" id="printCase">প্রিন্ট / PDF</button><button class="btn" type="button" id="shareCase">WhatsApp-এ পাঠান</button></div>
+  </div>
+  <div class="card print-only"><div class="note">Sheba AI থেকে তৈরি · তথ্য যাচাই: ${VERIFIED} · নিয়ম ও ফি বদলাতে পারে, আবেদনের আগে অফিসিয়াল পোর্টালে মিলিয়ে নিন: ${esc(SVC[s.svc].portal)}</div></div>
   <div class="card">
     <div class="eyebrow">সূত্র · ✓ = অফিসিয়াল সরকারি পোর্টাল</div>
     ${srcHtml(p.src)}
@@ -628,6 +660,11 @@ function renderFile(p, s, hits){
     s.confirmed=new Date(); rerender();
     const fixes=journeyItems(s).filter(c=>s.dec[c.field]&&s.dec[c.field].from!=="nid");
     addBot(`<p><b>খসড়া চূড়ান্ত হয়েছে।</b> ${fixes.length?`সংশোধন: ${fixes.map(c=>`${esc(c.field_bn)} ${esc(fmtVal(c.field,c.nid_value))} → <b>${esc(fmtVal(c.field,s.dec[c.field].v))}</b>`).join("; ")}।`:"সংশোধনের দরকার নেই।"}</p><p>এখন <b>services.nidw.gov.bd</b>-তে নিজে লগইন করে এই তথ্য দিয়ে আবেদন করুন, প্রমাণপত্র আপলোড করুন, আর ফি দিন শুধু বিকাশ/রকেটে। Sheba AI আপনার হয়ে কিছু জমা দেয় না।</p>${srcHtml(["nid_portal","nid_fees","bdnews_ka"])}`);
+  });
+  $("#printCase").addEventListener("click",()=>window.print());
+  $("#shareCase").addEventListener("click",()=>{
+    const txt = caseText(p,s,!(gated&&!s.confirmed));
+    window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener");
   });
   $("#copyForm").addEventListener("click",async e=>{
     const txt = p.form.title+(s.confirmed?" (যাচাই করা)":"")+"\n"+p.form.rows.map(([k,v])=>`${k}: ${v==null?"—":v.pending?v.t:v}`).join("\n")+"\nকাগজপত্র:\n- "+p.docs.join("\n- ");
@@ -802,18 +839,21 @@ function openDocCheck(){
       <div class="slot"><b>১. জাতীয় পরিচয়পত্র (NID)</b><input type="file" accept="image/*" id="dA${n}"><img id="pA${n}" hidden alt="NID-এর ছবি"></div>
       <div class="slot"><b>২. SSC সনদ বা জন্ম নিবন্ধন</b><input type="file" accept="image/*" id="dB${n}"><img id="pB${n}" hidden alt="প্রমাণপত্রের ছবি"></div>
     </div>
-    <div class="row"><button class="btn solid" type="button" id="go${n}">মিলিয়ে দেখুন</button><button class="btn" type="button" id="smp${n}">নমুনা ডকুমেন্ট দিয়ে চেষ্টা করুন</button></div>
+    <label class="consent" id="ok${n}"><input type="checkbox" id="okc${n}"><span>আমি বুঝেছি: ছবি সংরক্ষণ হয় না, শুধু পড়ার জন্য Google Gemini-তে যায়, আর এই ডেমোতে আমি আসল নয়, শুধু নমুনা ডকুমেন্ট দেব।</span></label>
+    <div class="row" style="margin-top:10px"><button class="btn solid" type="button" id="go${n}">মিলিয়ে দেখুন</button><button class="btn" type="button" id="smp${n}">নমুনা ডকুমেন্ট দিয়ে চেষ্টা করুন</button></div>
     <div class="warn" style="margin-top:10px"><b>এটি ডেমো সংস্করণ: আসল NID বা সনদের ছবি দেবেন না।</b> নমুনা ডকুমেন্ট দিয়ে চেষ্টা করুন। ছবি ছোট করে শুধু পড়ার জন্য AI সেবায় (Google Gemini) পাঠানো হয়; আমাদের সার্ভার ডিস্ক, ডেটাবেস বা লগে কিছু রাখে না, আর আইডি বা রোল নম্বর কখনো দেখানো হয় না। <a href="https://github.com/AnikaTasnim106/Sheba-AI/blob/main/PRIVACY.md" target="_blank" rel="noopener">বিস্তারিত গোপনীয়তা নীতি</a>।</div>`);
-  const files = {A:null,B:null};
-  const show = (k,blob)=>{ files[k]=blob; const im=$("#p"+k+n); if(im.src.startsWith("blob:")) URL.revokeObjectURL(im.src); im.src=URL.createObjectURL(blob); im.hidden=false; };
+  const files = {A:null,B:null}, sample = {A:false,B:false};
+  const show = (k,blob,isSample)=>{ files[k]=blob; sample[k]=!!isSample; const im=$("#p"+k+n); if(im.src.startsWith("blob:")) URL.revokeObjectURL(im.src); im.src=URL.createObjectURL(blob); im.hidden=false; };
   $("#dA"+n).addEventListener("change",e=>e.target.files[0]&&show("A",e.target.files[0]));
   $("#dB"+n).addEventListener("change",e=>e.target.files[0]&&show("B",e.target.files[0]));
   $("#smp"+n).addEventListener("click",async e=>{
-    try{ const [a,b] = await Promise.all(["samples/sample-nid.jpg","samples/sample-ssc.jpg"].map(u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.blob(); }))); show("A",a); show("B",b); }
+    try{ const [a,b] = await Promise.all(["samples/sample-nid.jpg","samples/sample-ssc.jpg"].map(u=>fetch(u).then(r=>{ if(!r.ok) throw 0; return r.blob(); }))); show("A",a,true); show("B",b,true); }
     catch{ e.target.textContent="নমুনা পাওয়া যায়নি"; }
   });
   $("#go"+n).addEventListener("click",async e=>{
     if(!files.A||!files.B){ e.target.textContent="দুটো ছবিই দিন"; setTimeout(()=>e.target.textContent="মিলিয়ে দেখুন",1600); return; }
+    // Own photos need explicit consent first; the built-in sample documents do not.
+    if(!(sample.A&&sample.B) && !$("#okc"+n).checked){ const c=$("#ok"+n); c.classList.add("need"); c.scrollIntoView({behavior:"smooth",block:"center"}); e.target.textContent="আগে সম্মতিতে টিক দিন"; setTimeout(()=>e.target.textContent="মিলিয়ে দেখুন",1800); return; }
     if(!API){ addBot(`<p>ডকুমেন্ট পড়তে AI সার্ভার লাগে, যা এই সংস্করণে চালু নেই। অনলাইন সংস্করণে (Vercel) এটা কাজ করে।</p>`); return; }
     e.target.disabled=true; e.target.textContent="পড়ছি… প্রায় ২০ সেকেন্ড";
     try{
@@ -859,6 +899,29 @@ q.addEventListener("input",()=>{ q.style.height="auto"; q.style.height=Math.min(
 msgs.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; if(c.dataset.doc) openDocCheck(); else handle(c.dataset.say); });
 $("#docBtn").addEventListener("click",()=>openDocCheck());
 
+/* Voice input (Bangla). Uses the browser's own speech recognition; in Chrome the audio goes to Google to be
+   turned into text. Nothing is recorded or kept by Sheba AI, and the text goes through the same ID masking. */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SpeechRec){
+  const mic=$("#mic"); mic.hidden=false; mic.title="বাংলায় বলুন";
+  let rec=null, told=false;
+  mic.addEventListener("click",()=>{
+    if(rec){ rec.stop(); return; }
+    if(!told){ told=true; addBot(`<p>🎤 বাংলায় বলুন, আমি লিখে নেব। কথা লেখায় রূপান্তরের জন্য আপনার ব্রাউজার (Chrome) অডিও Google-এ পাঠায়; Sheba AI কোনো রেকর্ডিং রাখে না। NID বা পাসপোর্ট নম্বর মুখে বলবেন না।</p>`); }
+    rec=new SpeechRec(); rec.lang="bn-BD"; rec.interimResults=true; rec.maxAlternatives=1;
+    const before=q.value.trim(); let finalText="";
+    rec.onresult=ev=>{ let t=""; finalText="";
+      for(const r of ev.results){ t+=r[0].transcript; if(r.isFinal) finalText+=r[0].transcript; }
+      q.value=(before?before+" ":"")+t; q.dispatchEvent(new Event("input")); };
+    rec.onerror=ev=>{ if(ev.error==="not-allowed"||ev.error==="service-not-allowed") addBot(`<p>মাইক্রোফোন ব্যবহারের অনুমতি পাইনি। ব্রাউজারের ঠিকানার পাশে মাইক আইকন থেকে অনুমতি দিন, অথবা লিখে প্রশ্ন করুন।</p>`);
+      else if(ev.error==="no-speech") addBot(`<p>কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।</p>`); };
+    rec.onend=()=>{ mic.classList.remove("rec"); mic.setAttribute("aria-label","বলে লিখুন"); rec=null;
+      if(finalText.trim()) form.requestSubmit(); };
+    mic.classList.add("rec"); mic.setAttribute("aria-label","শোনা বন্ধ করুন");
+    try{ rec.start(); }catch{ mic.classList.remove("rec"); rec=null; }
+  });
+}
+
 function welcome(){
   addBot(`<p>আসসালামু আলাইকুম! আমি Sheba AI। NID ও পাসপোর্টের সরকারি কাজের ধাপ, কাগজপত্র এবং ফি বুঝতে সাহায্য করি। তথ্যের সঙ্গে সূত্রও দেখাই।</p><p>বাংলা, Banglish বা English-এ আপনার সমস্যাটা লিখুন, অথবা নিচের একটি বিষয় বেছে নিন।</p><div class="welcome-guide"><b>যেভাবে ব্যবহার করবেন</b><ol><li>আপনার কাজটি বলুন—যেমন NID সংশোধন বা পাসপোর্ট নবায়ন।</li><li>প্রয়োজন হলে কোথায় আছেন বা কোন তথ্যটি ভুল, তা জানান।</li><li>চেকলিস্ট ও সূত্র দেখে পরের ধাপ নিন। আবেদন জমা দেবেন নিজেই সরকারি পোর্টালে।</li></ol></div><div class="welcome-label">কী নিয়ে সাহায্য চান?</div>${chipsHtml(["NID সংশোধন করতে চাই","আমার NID হারিয়ে গেছে","পাসপোর্ট নতুন করতে বা নবায়ন করতে চাই","বিদেশে পাসপোর্ট হারিয়েছে"])}<div class="welcome-label">NID সংশোধনের ডকুমেন্টও মিলিয়ে দেখতে পারেন</div><div class="chips"><button class="chip" type="button" data-doc="1">NID ও SSC/জন্ম সনদ মিলিয়ে দেখুন</button></div><p class="note">ডেমোতে ডকুমেন্ট যাচাইয়ের জন্য শুধু নমুনা ফাইল ব্যবহার করুন।</p>`);
 }
@@ -872,6 +935,7 @@ function start(withExample){
   }
 }
 $("#reset").addEventListener("click",()=>start(false));
-start(false);
+start(true);
+msgs.scrollTop=0; // first visit: show the welcome guide first, the example conversation below it
 
 </script>
