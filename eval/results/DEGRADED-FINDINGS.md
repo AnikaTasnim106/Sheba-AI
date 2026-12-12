@@ -30,7 +30,7 @@ reading can see the other document.
 | Model | 3.6-flash 22 pairs, 3.5-flash-lite 18 | 3.5-flash-lite for at least one photo in 39 of 40 pairs |
 
 The fix did what it was for: **no real mismatch was missed in run 2, nor in the clean run on the same code, so 0 of
-56 real mismatches were missed across the 80 pairs.** Every remaining silent error is now a **false alarm**: a
+56 real mismatches were missed across the 80 pairs.** Every remaining wrong-but-certain result is now a **false alarm**: a
 Bangla name on the NID misread as another valid-looking name (for example "সাজেদা" for "নাজমা" on a blurred card).
 False alarms went up, but the two runs are not a clean comparison of the fix alone: in run 2 the free tier fell back
 to the lighter `gemini-3.5-flash-lite` for almost every pair, and its Bangla reading is weaker. We report both runs

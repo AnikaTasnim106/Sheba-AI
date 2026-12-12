@@ -172,7 +172,7 @@ Pairs scored: **40 of 40**
 | Wrong but shown as certain | 3 (p09, p24, p32) | 1 (p32) | **2 (p23, p32)** |
 
 On clean images the separate reads change nothing measurable: one field and one false alarm either way is within
-the noise of 40 pairs (one pair is 2.5 points). Both remaining silent errors are **false alarms** from a Bangla name on
+the noise of 40 pairs (one pair is 2.5 points). Both remaining wrong-but-certain results are **false alarms** from a Bangla name on
 the NID misread as another valid-looking name with high confidence (p32 "সাহসুলা" for "মাহমুদা", the same pair as
 before; p23 "আহিযা" for "আছিয়া"). No real mismatch was missed. In the app a false alarm is not hidden: the field is
 shown to the citizen with both values side by side, and the draft is not final until they confirm it.
@@ -212,7 +212,7 @@ A name or date can only contain Bangla letters, Latin letters, digits and simple
 | Wrong but shown as certain | 3 (p09, p24, p32) | 1 (p32) |
 | Pairs sent to human review | 4 of 40 | 6 of 40 |
 
-The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The 12 December run above is that fresh run, on rules v2 and with each photo read separately.
+The remaining wrong-but-certain result (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The 12 December run above is that fresh run, on rules v2 and with each photo read separately.
 
 ## Damaged photos
 
@@ -280,7 +280,7 @@ reading can see the other document.
 | Model | 3.6-flash 22 pairs, 3.5-flash-lite 18 | 3.5-flash-lite for at least one photo in 39 of 40 pairs |
 
 The fix did what it was for: **no real mismatch was missed in run 2, nor in the clean run on the same code, so 0 of
-56 real mismatches were missed across the 80 pairs.** Every remaining silent error is now a **false alarm**: a
+56 real mismatches were missed across the 80 pairs.** Every remaining wrong-but-certain result is now a **false alarm**: a
 Bangla name on the NID misread as another valid-looking name (for example "সাজেদা" for "নাজমা" on a blurred card).
 False alarms went up, but the two runs are not a clean comparison of the fix alone: in run 2 the free tier fell back
 to the lighter `gemini-3.5-flash-lite` for almost every pair, and its Bangla reading is weaker. We report both runs

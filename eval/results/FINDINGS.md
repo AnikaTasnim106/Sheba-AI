@@ -16,7 +16,7 @@
 | Wrong but shown as certain | 3 (p09, p24, p32) | 1 (p32) | **2 (p23, p32)** |
 
 On clean images the separate reads change nothing measurable: one field and one false alarm either way is within
-the noise of 40 pairs (one pair is 2.5 points). Both remaining silent errors are **false alarms** from a Bangla name on
+the noise of 40 pairs (one pair is 2.5 points). Both remaining wrong-but-certain results are **false alarms** from a Bangla name on
 the NID misread as another valid-looking name with high confidence (p32 "সাহসুলা" for "মাহমুদা", the same pair as
 before; p23 "আহিযা" for "আছিয়া"). No real mismatch was missed. In the app a false alarm is not hidden: the field is
 shown to the citizen with both values side by side, and the draft is not final until they confirm it.
@@ -56,4 +56,4 @@ A name or date can only contain Bangla letters, Latin letters, digits and simple
 | Wrong but shown as certain | 3 (p09, p24, p32) | 1 (p32) |
 | Pairs sent to human review | 4 of 40 | 6 of 40 |
 
-The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The 12 December run above is that fresh run, on rules v2 and with each photo read separately.
+The remaining wrong-but-certain result (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The 12 December run above is that fresh run, on rules v2 and with each photo read separately.
