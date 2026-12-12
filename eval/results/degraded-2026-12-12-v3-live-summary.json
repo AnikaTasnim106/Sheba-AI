@@ -1,0 +1,163 @@
+{
+ "n": 40,
+ "failed": [],
+ "models": {
+  "gemini-3.5-flash-lite": 39,
+  "gemini-3.6-flash+gemini-3.5-flash-lite": 1
+ },
+ "latency": {
+  "p50": 1619,
+  "p95": 6786
+ },
+ "idLeaks": 0,
+ "ex": {
+  "total": 360,
+  "correct": 342,
+  "nulls": 0,
+  "confidentWrong": 14,
+  "byField": {
+   "nid.name_en": [
+    40,
+    40
+   ],
+   "nid.name_bn": [
+    39,
+    40
+   ],
+   "nid.father": [
+    34,
+    40
+   ],
+   "nid.mother": [
+    31,
+    40
+   ],
+   "nid.dob": [
+    40,
+    40
+   ],
+   "ssc.name_en": [
+    39,
+    40
+   ],
+   "ssc.father": [
+    39,
+    40
+   ],
+   "ssc.mother": [
+    40,
+    40
+   ],
+   "ssc.dob": [
+    40,
+    40
+   ]
+  },
+  "byTier": {
+   "clean": [
+    210,
+    224
+   ],
+   "mild": [
+    88,
+    89
+   ],
+   "hard": [
+    44,
+    47
+   ]
+  },
+  "byConf": {
+   "high": [
+    321,
+    335
+   ],
+   "medium": [
+    21,
+    24
+   ],
+   "low": [
+    0,
+    1
+   ]
+  },
+  "typeErrors": 0
+ },
+ "mm": {
+  "tp": 25,
+  "fp": 3,
+  "fn": 0,
+  "tn": 121,
+  "deferredPos": 3,
+  "deferredNeg": 8,
+  "variantOk": 4,
+  "variantTotal": 4,
+  "byField": {
+   "name_en": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 0,
+    "tn": 31,
+    "deferred": 2
+   },
+   "father": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 32,
+    "deferred": 4
+   },
+   "mother": {
+    "tp": 4,
+    "fp": 2,
+    "fn": 0,
+    "tn": 30,
+    "deferred": 4
+   },
+   "dob": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "tn": 28,
+    "deferred": 1
+   }
+  }
+ },
+ "pair": {
+  "fullyCorrect": 28,
+  "silentErrors": [
+   "d11",
+   "d14",
+   "d32"
+  ],
+  "silentMissed": [],
+  "silentFalseAlarm": [
+   "d11",
+   "d14",
+   "d32"
+  ],
+  "reviewByTier": {
+   "clean": [
+    4,
+    16
+   ],
+   "mild": [
+    2,
+    16
+   ],
+   "hard": [
+    3,
+    8
+   ]
+  },
+  "wrongButFlagged": 9
+ },
+ "derived": {
+  "precision": 0.8928571428571429,
+  "recall": 0.8928571428571429,
+  "f1": 0.8928571428571429,
+  "decided": 149,
+  "coverage": 0.93125,
+  "decidedAccuracy": 0.9798657718120806
+ }
+}

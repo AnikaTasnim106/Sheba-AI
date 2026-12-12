@@ -1,0 +1,159 @@
+{
+ "n": 40,
+ "failed": [],
+ "models": {
+  "gemini-3.5-flash-lite+gemini-3.6-flash": 2,
+  "gemini-3.5-flash-lite": 38
+ },
+ "latency": {
+  "p50": 1499,
+  "p95": 3133
+ },
+ "idLeaks": 0,
+ "ex": {
+  "total": 360,
+  "correct": 348,
+  "nulls": 0,
+  "confidentWrong": 11,
+  "byField": {
+   "nid.name_en": [
+    40,
+    40
+   ],
+   "nid.name_bn": [
+    39,
+    40
+   ],
+   "nid.father": [
+    35,
+    40
+   ],
+   "nid.mother": [
+    35,
+    40
+   ],
+   "nid.dob": [
+    40,
+    40
+   ],
+   "ssc.name_en": [
+    40,
+    40
+   ],
+   "ssc.father": [
+    39,
+    40
+   ],
+   "ssc.mother": [
+    40,
+    40
+   ],
+   "ssc.dob": [
+    40,
+    40
+   ]
+  },
+  "byTier": {
+   "clean": [
+    214,
+    224
+   ],
+   "mild": [
+    89,
+    89
+   ],
+   "hard": [
+    45,
+    47
+   ]
+  },
+  "byConf": {
+   "high": [
+    348,
+    359
+   ],
+   "medium": [
+    0,
+    0
+   ],
+   "low": [
+    0,
+    1
+   ]
+  },
+  "typeErrors": 0
+ },
+ "mm": {
+  "tp": 28,
+  "fp": 1,
+  "fn": 0,
+  "tn": 126,
+  "deferredPos": 0,
+  "deferredNeg": 5,
+  "variantOk": 4,
+  "variantTotal": 4,
+  "byField": {
+   "name_en": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 32,
+    "deferred": 0
+   },
+   "father": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 33,
+    "deferred": 3
+   },
+   "mother": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "tn": 33,
+    "deferred": 2
+   },
+   "dob": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 28,
+    "deferred": 0
+   }
+  }
+ },
+ "pair": {
+  "fullyCorrect": 35,
+  "silentErrors": [
+   "p32"
+  ],
+  "silentMissed": [],
+  "silentFalseAlarm": [
+   "p32"
+  ],
+  "reviewByTier": {
+   "clean": [
+    1,
+    16
+   ],
+   "mild": [
+    1,
+    16
+   ],
+   "hard": [
+    2,
+    8
+   ]
+  },
+  "wrongButFlagged": 4
+ },
+ "derived": {
+  "precision": 0.9655172413793104,
+  "recall": 1,
+  "f1": 0.9824561403508771,
+  "decided": 155,
+  "coverage": 0.96875,
+  "decidedAccuracy": 0.9935483870967742
+ }
+}

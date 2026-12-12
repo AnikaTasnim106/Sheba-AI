@@ -52,6 +52,11 @@ high confidence; otherwise the field is "uncertain" and goes to the citizen to c
 | Pairs sent to human review | 6/40 | 9/40 |
 
 On the clean set the rule changes nothing (every clean mismatch was read with high confidence). The trade is fewer
-false alarms for a few more fields the citizen is asked to check. The next live run, and the planned phone photos of
-printed sample cards, will measure rules v3 directly. A paid-tier model that does not fall back to the lighter one is
-the other step, at launch.
+false alarms for a few more fields the citizen is asked to check.
+
+**Run 3 (12 December 2026, rules v3 live).** The same 80 images sent again after rules v3 was deployed (commit
+`89e2c20`), table above. Damaged set: 25 of 28 real mismatches flagged and the other 3 sent to the citizen to check,
+**0 missed**, 3 false alarms (d11, d14, d32), 9 of 40 pairs sent to human review. The re-score had predicted 2 false
+alarms; the live run gave 3 because the AI's readings vary between runs. Clean set: 28 of 28 flagged, 0 missed, 1 false
+alarm (p32). A paid-tier model that does not fall back to the lighter one, and phone photos of printed cards, are the
+next steps.

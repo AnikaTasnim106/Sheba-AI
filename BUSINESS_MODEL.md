@@ -32,8 +32,27 @@ rules engine and source checker, which are not tied to Bangladesh, to public-ser
 ## What it costs to run
 
 The public demo runs on free tiers (Vercel Hobby, Gemini API free tier), which is only acceptable for synthetic
-documents. A paying customer means real documents, so a paid, billing-linked Gemini project is required first (see
-PRIVACY.md). The cost per document check on the paid tier will be measured on the first real pilot, not guessed here.
+documents. A paying customer means real documents, so a paid, billing-linked Gemini project and a paid hosting plan
+are required first (see PRIVACY.md).
+
+**AI cost per document check, measured.** The 12 December evaluation runs recorded the tokens of 80 live checks (two
+photos each): 3,232 input tokens per check, and on average 329 output tokens with `gemini-3.5-flash-lite`, the model that
+read almost every photo. Priced at the paid tier ($ per 1M tokens) and Tk 124.75 per US dollar:
+
+| Model reading both photos | Price per 1M tokens (input / output) | Cost per check |
+| --- | --- | --- |
+| gemini-3.5-flash-lite (what the runs used) | $0.30 / $2.50 | about $0.0018 = **Tk 0.22** |
+| gemini-3.6-flash, through 31 Dec 2026 | $0.75 / $3.75 | about $0.0079 = **Tk 0.98** |
+| gemini-3.6-flash, from 1 Jan 2027 | $1.50 / $7.50 | about $0.016 = **Tk 1.97** |
+
+The gemini-3.6-flash rows rest on only 3 photos it read (it writes more output, including its thinking tokens), so
+they are an estimate. `node eval/cost.mjs <results .jsonl>` recomputes all of this from the saved runs.
+
+**Margin.** Even with the more expensive model, the AI costs about Tk 2 of the Tk 50 an agency pays per check (about
+96% left before fixed costs). A digital centre at Tk 300 per month stays above its AI cost up to about 150 checks a
+month on the more expensive model, or about 1,350 on the lighter one; past that, per-check bundles fit better. Fixed costs at launch: hosting on Vercel Pro at $20 per seat per
+month (about Tk 2,500), which the first year's revenue above covers many times over. Chat answers use the same models
+and are not counted here.
 
 ## How we will know if the model is wrong
 
@@ -48,8 +67,7 @@ We have not tested prices with customers, so the first months after launch are s
 
 ## What is not proven yet
 
-- **Willingness to pay is untested.** Next step: interviews with 3 digital centre entrepreneurs and 2 recruiting
-  agencies, with their answers added here.
+- **Willingness to pay is untested.** The free trial and the switch points above are how it will be tested.
 - **Accuracy on real phone photos is unmeasured.** The evaluation uses synthetic documents, including damaged photos
   (EVALUATION.md). A pilot needs consent-based real photos first.
 - **The government could build the same thing.** Our answer is to work with it: the MCP tools let a government or
@@ -62,4 +80,5 @@ We have not tested prices with customers, so the first months after launch are s
 - Entrepreneurs charge for services: a2i: https://a2i.gov.bd/?p=8290 · TBS, centres charging Tk 100–150 per service: https://www.tbsnews.net/node/960076
 - Workers abroad in 2025 (1,132,519): Minister's statement in parliament, The Financial Express: https://thefinancialexpress.com.bd/national/over-113m-bangladeshis-employed-abroad-in-2025
 - Destinations (Saudi Arabia about two thirds): The Bangladesh Monitor, BMET data: https://www.bangladeshmonitor.com.bd/news-pdf/around-113-million-bangladeshis-fly-abroad-for-jobs-in-2025
+- Gemini API prices: https://aistudio.google.com/docs/pricing (checked 12 December 2026) · Vercel Pro, $20 per user per month: https://vercel.com/pricing · Exchange rate, Tk 124.75 per US dollar: Bangladesh Bank, 23 November 2026: https://www.bb.org.bd/econdata/exchange_rate/exchange_rate_23_11_2026.pdf
 - Licensed recruiting agencies (2,646): Bonik Barta, BMET data: https://en.bonikbarta.com/bangladesh/dwE5U87Vuw4FUkVl/

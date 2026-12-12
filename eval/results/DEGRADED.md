@@ -31,3 +31,16 @@ Same images, sent the same way, after the fix below was deployed. Answers: `eval
 | Dim room with sensor noise | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 0 | 2/8 | **0** |
 | Small, heavily compressed copy | 8 | 66/72 (91.7%) | 12/12 | 0 | 0 | 1 | 1/8 | **1** (d20) |
 | **All damaged** | 40 | 339/360 (94.2%) | 28/28 | 0 | 0 | 6 | 6/40 | **4** (d11, d20, d31, d32) |
+
+### degraded-2026-12-12-v3-live.jsonl
+
+Answers: `eval/results/degraded-2026-12-12-v3-live.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.5-flash-lite (39), gemini-3.6-flash+gemini-3.5-flash-lite (1).
+
+| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Wrong but shown as certain |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Out of focus | 8 | 67/72 (93.1%) | 2/4 | 2 | 0 | 1 | 3/8 | **1** (d11) |
+| Glare spot | 8 | 69/72 (95.8%) | 4/4 | 0 | 0 | 1 | 1/8 | **1** (d32) |
+| Tilted, card smaller in frame | 8 | 69/72 (95.8%) | 4/4 | 0 | 0 | 0 | 1/8 | **0** |
+| Dim room with sensor noise | 8 | 68/72 (94.4%) | 4/4 | 0 | 0 | 1 | 3/8 | **1** (d14) |
+| Small, heavily compressed copy | 8 | 69/72 (95.8%) | 11/12 | 1 | 0 | 0 | 1/8 | **0** |
+| **All damaged** | 40 | 342/360 (95.0%) | 25/28 | 3 | 0 | 3 | 9/40 | **3** (d11, d14, d32) |
