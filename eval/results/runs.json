@@ -1,0 +1,4 @@
+{
+ "degraded-2026-12-12-live.jsonl": { "title": "Run 1 · 12 December 2026, both photos read in one request (before the fix)", "how": "Sent one by one from a browser to the production endpoint, rules v2. " },
+ "degraded-2026-12-12-separate-reads.jsonl": { "title": "Run 2 · 12 December 2026, each photo read in its own request (after the fix)", "how": "Same images, sent the same way, after the fix below was deployed. " }
+}

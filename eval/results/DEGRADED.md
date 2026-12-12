@@ -1,10 +1,13 @@
-## Damaged photos (live run, 2026-12-12)
+## Damaged photos
 
 The same 40 synthetic pairs, each given one kind of photo damage on both images (8 pairs per kind), to see how the
 check behaves on the kind of pictures people actually take. Same people, same truth, same expected answers as the
-clean run above. Images: `eval/dataset-degraded/` (the exact files sent). Answers: `eval/results/degraded-2026-12-12-live.jsonl`.
-Sent one by one from a browser to the production endpoint `https://sheba-ai-three.vercel.app/api/vision` (rules v2), 13:19–13:30 UTC.
-Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-lite (18).
+clean set. Images: `eval/dataset-degraded/` (the exact files sent). "Silent error" means a wrong result shown without
+a review warning, the outcome that matters most; a field sent to the citizen to check counts as "sent to review", not as a miss.
+
+### Run 1 · 12 December 2026, both photos read in one request (before the fix)
+
+Sent one by one from a browser to the production endpoint, rules v2. Answers: `eval/results/degraded-2026-12-12-live.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-lite (18).
 
 | Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,5 +18,15 @@ Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-
 | Small, heavily compressed copy | 8 | 70/72 (97.2%) | 12/12 | 0 | 0 | 0 | 0/8 | **0** |
 | **All damaged** | 40 | 347/360 (96.4%) | 26/28 | 0 | 2 | 1 | 3/40 | **3** (d14, d32, d36) |
 
-"Silent error" means a wrong result shown without a review warning, the outcome that matters most. A field the
-system was unsure about and sent to the citizen to check counts as "sent to review", not as a miss.
+### Run 2 · 12 December 2026, each photo read in its own request (after the fix)
+
+Same images, sent the same way, after the fix below was deployed. Answers: `eval/results/degraded-2026-12-12-separate-reads.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.5-flash-lite (36), gemini-3.5-flash-lite+gemini-3.6-flash (3), gemini-3.6-flash (1).
+
+| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Out of focus | 8 | 66/72 (91.7%) | 4/4 | 0 | 0 | 4 | 1/8 | **2** (d11, d31) |
+| Glare spot | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 1 | 1/8 | **1** (d32) |
+| Tilted, card smaller in frame | 8 | 67/72 (93.1%) | 4/4 | 0 | 0 | 0 | 1/8 | **0** |
+| Dim room with sensor noise | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 0 | 2/8 | **0** |
+| Small, heavily compressed copy | 8 | 66/72 (91.7%) | 12/12 | 0 | 0 | 1 | 1/8 | **1** (d20) |
+| **All damaged** | 40 | 339/360 (94.2%) | 28/28 | 0 | 0 | 6 | 6/40 | **4** (d11, d20, d31, d32) |

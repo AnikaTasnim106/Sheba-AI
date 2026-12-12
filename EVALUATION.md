@@ -62,23 +62,23 @@ On Windows PowerShell: `$env:GEMINI_API_KEY="your-key"; node eval/run-eval.mjs`.
 
 ## Results
 
-Run file: `eval/results/run-2026-12-01-live.jsonl` · scored 2026-12-12 · model(s): gemini-3.5-flash-lite (39), gemini-3.6-flash (1)
+Run file: `eval/results/run-2026-12-12-separate-reads.jsonl` · scored 2026-12-12 · model(s): gemini-3.5-flash-lite (40)
 Pairs scored: **40 of 40**
 
 ### 1. Extraction accuracy (did the AI read each field correctly?)
 
 | Measure | Result |
 | --- | --- |
-| Fields read exactly right | **347/360 (96.4%)** |
+| Fields read exactly right | **346/360 (96.1%)** |
 | Fields left empty (unreadable, no guess) | 0/360 (0.0%) |
-| Wrong value given with "high" confidence | 12 |
+| Wrong value given with "high" confidence | 13 |
 | Document type not recognised | 0 of 80 images |
-| Accuracy when AI said high / medium / low confidence | 96.7% (n=359) / 0.0% (n=1) / n/a (n=0) |
+| Accuracy when AI said high / medium / low confidence | 96.4% (n=359) / n/a (n=0) / 0.0% (n=1) |
 
 | Field | Correct |
 | --- | --- |
 | nid.name_en | 40/40 (100.0%) |
-| nid.name_bn | 40/40 (100.0%) |
+| nid.name_bn | 39/40 (97.5%) |
 | nid.father | 34/40 (85.0%) |
 | nid.mother | 34/40 (85.0%) |
 | nid.dob | 40/40 (100.0%) |
@@ -91,55 +91,80 @@ Pairs scored: **40 of 40**
 
 | | Truly mismatched | Truly matching |
 | --- | --- | --- |
-| Flagged as mismatch | 28 (true positive) | 4 (false positive) |
-| Not flagged | 0 (false negative) | 124 (true negative) |
+| Flagged as mismatch | 28 (true positive) | 2 (false positive) |
+| Not flagged | 0 (false negative) | 126 (true negative) |
 | Sent to human review instead | 0 | 4 |
 
 | Measure | Result |
 | --- | --- |
-| Precision (flagged mismatches that were real) | **87.5%** |
+| Precision (flagged mismatches that were real) | **93.3%** |
 | Recall (real mismatches flagged; deferred count as missed) | **100.0%** |
-| F1 | 0.933 |
-| Accuracy on fields the system decided itself | 97.4% |
+| F1 | 0.966 |
+| Accuracy on fields the system decided itself | 98.7% |
 | Share of fields decided automatically (not deferred) | 97.5% |
 | Abbreviation-only names (MD. / MOHAMMAD) correctly not flagged | 4/4 |
 
 | Field | TP | FP | FN | TN | Deferred |
 | --- | --- | --- | --- | --- | --- |
 | name_en | 8 | 0 | 0 | 32 | 0 |
-| father | 4 | 3 | 0 | 32 | 1 |
-| mother | 4 | 1 | 0 | 32 | 3 |
+| father | 4 | 0 | 0 | 33 | 3 |
+| mother | 4 | 2 | 0 | 33 | 1 |
 | dob | 12 | 0 | 0 | 28 | 0 |
 
 ### 3. Uncertainty handling (pair level)
 
 | Measure | Result |
 | --- | --- |
-| Pairs where every field result was right | **33/40 (82.5%)** |
+| Pairs where every field result was right | **34/40 (85.0%)** |
 | Pairs with an error that WAS sent to human review | 4 |
-| **Silent errors** (wrong result shown without a review warning) | **3** (p09, p24, p32) |
+| **Silent errors** (wrong result shown without a review warning) | **2** (p23, p32) |
 
 | Photo quality tier | Field extraction accuracy | Pairs sent to human review |
 | --- | --- | --- |
-| clean | 213/224 (95.1%) | 1/16 (6.3%) |
+| clean | 213/224 (95.1%) | 2/16 (12.5%) |
 | mild | 89/89 (100.0%) | 1/16 (6.3%) |
-| hard | 45/47 (95.7%) | 2/8 (25.0%) |
+| hard | 44/47 (93.6%) | 1/8 (12.5%) |
 
 ### 4. Privacy and speed
 
 | Measure | Result |
 | --- | --- |
 | Responses containing a 10+ digit number (possible ID leak) | 0 |
-| Latency per pair, median / 95th percentile | 2.4 s / 4.9 s |
+| Latency per pair, median / 95th percentile | 1.7 s / 2.3 s |
 
 ## How this run was done
+
+- **Date and endpoint.** 12 December 2026, against the production endpoint `https://sheba-ai-three.vercel.app/api/vision`, after commit `aca7ef4` was deployed. That code uses rules v2 (below) and reads **each photo in its own request** (see the damaged-photo section for why). The images are the repo's `eval/dataset/images`, fetched unchanged and sent one pair at a time from a browser; the Gemini key stays in Vercel's environment.
+- **What was saved.** The server's full answer per pair (document type, quality, every field value and confidence, comparison per field, review level): `run-2026-12-12-separate-reads.jsonl`. The browser file it came from has FNV-1a hash `e31ba8e2` (both runs of that session, clean and damaged).
+- **Model.** All 40 pairs were read by `gemini-3.5-flash-lite`: on the free tier the server falls back to it when `gemini-3.6-flash` does not answer in time.
+
+### Clean set: this run compared with earlier ones
+
+| Measure | 1 Dec, rules v1, one request | Same readings, rules v2 (re-score) | **12 Dec, rules v2, separate reads** |
+| --- | --- | --- | --- |
+| Fields read right | 347/360 | 347/360 | **346/360 (96.1%)** |
+| Real mismatches found | 28/28 | 28/28 | **28/28** |
+| Missed mismatches | 0 | 0 | **0** |
+| False alarms | 4 | 1 | **2** |
+| Precision | 87.5% | 96.6% | **93.3% (28/30)** |
+| Silent errors | 3 (p09, p24, p32) | 1 (p32) | **2 (p23, p32)** |
+
+On clean images the separate reads change nothing measurable: one field and one false alarm either way is within
+the noise of 40 pairs (one pair is 2.5 points). Both remaining silent errors are **false alarms** from a Bangla name on
+the NID misread as another valid-looking name with high confidence (p32 "সাহসুলা" for "মাহমুদা", the same pair as
+before; p23 "আহিযা" for "আছিয়া"). No real mismatch was missed. In the app a false alarm is not hidden: the field is
+shown to the citizen with both values side by side, and the draft is not final until they confirm it.
+
+## Earlier run: 1 December 2026
+
+### How the 1 December run was done
 
 - **Date and endpoint.** 1 December 2026, 15:52–16:01 BST, against the production endpoint `https://sheba-ai-three.vercel.app/api/vision`, which runs the same `checkDocuments()` code. The requests were sent one by one from a browser, with the free-tier Gemini key held only in Vercel's environment.
 - **What the server answered.** For each pair the server's reading (document type, quality, every field value and confidence) and its decisions (comparison status per field, review level) were saved. They are in `run-2026-12-01-live-raw.txt`, one line per pair, verified character by character against the browser copy with a hash per line.
 - **Consistency check.** `run-2026-12-01-live.jsonl` rebuilds each pair from those readings with the repo's rules. The rebuilt decisions match the live server's decisions for 40 of 40 pairs.
 - **Model.** 39 of 40 pairs were read by `gemini-3.5-flash-lite` and 1 by `gemini-3.6-flash`. The server tries `gemini-3.6-flash` first and falls back when it does not answer in time, so on the free tier the lighter model did nearly all the reading. Some requests needed a retry after rate limiting; none failed in the end.
 
-## What the evaluation found
+### What the 1 December run found
 
 | Pair | What went wrong | Effect in the app |
 | --- | --- | --- |
@@ -151,7 +176,7 @@ Pairs scored: **40 of 40**
 
 Every real mismatch (28 of 28) was found. All errors were in **Bangla-script names on the NID**. English text, dates and document types were read correctly in all 40 pairs.
 
-## Fix made after this run (rules v2)
+### Fix made after that run (rules v2)
 
 A name or date can only contain Bangla letters, Latin letters, digits and simple punctuation. `lib/doccheck.js` now forces the confidence of any field containing other characters to "low". A low-confidence read can neither confirm nor flag a mismatch, so the field goes to human review. This is a general rule, not tuned to these names, and it has a unit test.
 
@@ -165,15 +190,18 @@ A name or date can only contain Bangla letters, Latin letters, digits and simple
 | Silent errors | 3 (p09, p24, p32) | 1 (p32) |
 | Pairs sent to human review | 4 of 40 | 6 of 40 |
 
-The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The next full run, on the deployed rules v2, will replace this table with fresh numbers.
+The remaining silent error (p32) is a plausible-looking misread that no character rule can catch. It is why the app never finalises a draft without the citizen confirming every corrected field. The 12 December run above is that fresh run, on rules v2 and with each photo read separately.
 
-## Damaged photos (live run, 2026-12-12)
+## Damaged photos
 
 The same 40 synthetic pairs, each given one kind of photo damage on both images (8 pairs per kind), to see how the
 check behaves on the kind of pictures people actually take. Same people, same truth, same expected answers as the
-clean run above. Images: `eval/dataset-degraded/` (the exact files sent). Answers: `eval/results/degraded-2026-12-12-live.jsonl`.
-Sent one by one from a browser to the production endpoint `https://sheba-ai-three.vercel.app/api/vision` (rules v2), 13:19–13:30 UTC.
-Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-lite (18).
+clean set. Images: `eval/dataset-degraded/` (the exact files sent). "Silent error" means a wrong result shown without
+a review warning, the outcome that matters most; a field sent to the citizen to check counts as "sent to review", not as a miss.
+
+### Run 1 · 12 December 2026, both photos read in one request (before the fix)
+
+Sent one by one from a browser to the production endpoint, rules v2. Answers: `eval/results/degraded-2026-12-12-live.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-lite (18).
 
 | Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -184,26 +212,61 @@ Pairs scored: **40 of 40** · model(s): gemini-3.6-flash (22), gemini-3.5-flash-
 | Small, heavily compressed copy | 8 | 70/72 (97.2%) | 12/12 | 0 | 0 | 0 | 0/8 | **0** |
 | **All damaged** | 40 | 347/360 (96.4%) | 26/28 | 0 | 2 | 1 | 3/40 | **3** (d14, d32, d36) |
 
-"Silent error" means a wrong result shown without a review warning, the outcome that matters most. A field the
-system was unsure about and sent to the citizen to check counts as "sent to review", not as a miss.
+### Run 2 · 12 December 2026, each photo read in its own request (after the fix)
 
-### What the damaged-photo run found
+Same images, sent the same way, after the fix below was deployed. Answers: `eval/results/degraded-2026-12-12-separate-reads.jsonl`. Pairs scored: **40 of 40** · model(s): gemini-3.5-flash-lite (36), gemini-3.5-flash-lite+gemini-3.6-flash (3), gemini-3.6-flash (1).
 
-Most damage was handled: 96.4% of fields were read right, the same share as on clean images, and every real mismatch
-on tilted or compressed photos was found. Three pairs gave a wrong result without a review warning:
+| Damage | Pairs | Fields read right | Real mismatches flagged | Sent to review instead | Missed | False alarms | Pairs sent to human review | Silent errors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Out of focus | 8 | 66/72 (91.7%) | 4/4 | 0 | 0 | 4 | 1/8 | **2** (d11, d31) |
+| Glare spot | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 1 | 1/8 | **1** (d32) |
+| Tilted, card smaller in frame | 8 | 67/72 (93.1%) | 4/4 | 0 | 0 | 0 | 1/8 | **0** |
+| Dim room with sensor noise | 8 | 70/72 (97.2%) | 4/4 | 0 | 0 | 0 | 2/8 | **0** |
+| Small, heavily compressed copy | 8 | 66/72 (91.7%) | 12/12 | 0 | 0 | 1 | 1/8 | **1** (d20) |
+| **All damaged** | 40 | 339/360 (94.2%) | 28/28 | 0 | 0 | 6 | 6/40 | **4** (d11, d20, d31, d32) |
+
+### What the damaged-photo runs found
+
+**Run 1 (before the fix).** Most damage was handled: 96.4% of fields were read right, the same share as on clean
+images. Three pairs gave a wrong result without a review warning:
 
 | Pair | Damage | What went wrong | Effect |
 | --- | --- | --- | --- |
 | d14 | Dim | The SSC birth year 1999 was read as **1998, the year printed on the NID**, with high confidence | A real date-of-birth mismatch was **missed** |
 | d36 | Blur | The SSC name "MAHMUDUL" was read as **"MAHMODUL", the spelling on the NID**, with high confidence | A real name mismatch was **missed** |
-| d32 | Glare | The same NID mother's-name misread as p32 in the clean run ("সাহসুদা" for "মাহমুদা") | A false mismatch, as before |
+| d32 | Glare | The same NID mother's-name misread as p32 in the clean runs | A false mismatch |
 
-**The two misses have the same cause.** Both documents were read in one request, and when one value was hard to read
-the model wrote the value from the other document. Of the 13 field readings that were wrong in this run, exactly these two were
-copies of the other document, and they are the two missed mismatches. This is the most harmful kind of error for this
-app, because it hides the very mismatch the citizen needs to fix. The model also rated 55 of the 80 damaged photos "good" and gave 12 of the 13 wrong readings
-"high" confidence, so confidence alone would not have caught them.
+The two misses have the same cause. Both documents were read in one request, and when one value was hard to read the
+model wrote the value from the other document. Of the 13 field readings that were wrong in run 1, exactly these two
+were copies of the other document, and they are the two missed mismatches. This is the most harmful error for this
+app, because it hides the very mismatch the citizen needs to fix. The model also rated 55 of the 80 damaged photos
+"good" and gave 12 of the 13 wrong readings "high" confidence, so confidence alone would not have caught them.
 
-**Fix (12 December 2026):** `lib/doccheck.js` now reads each photo in its own request, in parallel, so neither reading
-can see the other document. The numbers above are from the code before this fix. The next run, on the deployed fix,
-will be added here with both the clean and the damaged sets.
+**Fix (12 December 2026).** `lib/doccheck.js` now reads each photo in its own request, in parallel, so neither
+reading can see the other document.
+
+**Run 2 (after the fix), same images.**
+
+| Measure | Run 1 (one request) | Run 2 (separate requests) |
+| --- | --- | --- |
+| Real mismatches found | 26/28 | **28/28** |
+| Missed mismatches | 2 (d14, d36) | **0** |
+| False alarms | 1 | 6 |
+| Silent errors | 3 (d14, d32, d36) | 4 (d11, d20, d31, d32) |
+| Fields read right | 347/360 | 339/360 |
+| Model | 3.6-flash 22 pairs, 3.5-flash-lite 18 | 3.5-flash-lite for at least one photo in 39 of 40 pairs |
+
+The fix did what it was for: **no real mismatch was missed in run 2, nor in the clean run on the same code, so 0 of
+56 real mismatches were missed across the 80 pairs.** Every remaining silent error is now a **false alarm**: a
+Bangla name on the NID misread as another valid-looking name (for example "সাজেদা" for "নাজমা" on a blurred card).
+False alarms went up, but the two runs are not a clean comparison of the fix alone: in run 2 the free tier fell back
+to the lighter `gemini-3.5-flash-lite` for almost every pair, and its Bangla reading is weaker. We report both runs
+as they came out.
+
+A false alarm and a miss are not equally bad in this app. A flagged field is shown to the citizen with both values
+side by side, and the draft stays locked until they confirm it, so a wrong flag is something they see and correct
+from their own papers. A missed mismatch shows "match" and nothing asks them to look.
+
+**What would reduce the false alarms (not done yet):** a paid-tier model that does not fall back to the lighter one,
+and treating a medium-confidence reading as not enough to declare a mismatch on its own. Both need a fresh run to
+measure; neither is claimed here.

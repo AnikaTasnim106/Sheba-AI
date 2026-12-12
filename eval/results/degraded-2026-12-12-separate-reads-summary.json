@@ -1,0 +1,159 @@
+{
+ "n": 40,
+ "failed": [],
+ "models": {
+  "gemini-3.5-flash-lite": 36,
+  "gemini-3.5-flash-lite+gemini-3.6-flash": 3,
+  "gemini-3.6-flash": 1
+ },
+ "latency": {
+  "p50": 1309,
+  "p95": 11853
+ },
+ "idLeaks": 0,
+ "ex": {
+  "total": 360,
+  "correct": 339,
+  "nulls": 0,
+  "confidentWrong": 15,
+  "byField": {
+   "nid.name_en": [
+    40,
+    40
+   ],
+   "nid.name_bn": [
+    36,
+    40
+   ],
+   "nid.father": [
+    34,
+    40
+   ],
+   "nid.mother": [
+    30,
+    40
+   ],
+   "nid.dob": [
+    40,
+    40
+   ],
+   "ssc.name_en": [
+    40,
+    40
+   ],
+   "ssc.father": [
+    39,
+    40
+   ],
+   "ssc.mother": [
+    40,
+    40
+   ],
+   "ssc.dob": [
+    40,
+    40
+   ]
+  },
+  "byTier": {
+   "clean": [
+    206,
+    224
+   ],
+   "mild": [
+    88,
+    89
+   ],
+   "hard": [
+    45,
+    47
+   ]
+  },
+  "byConf": {
+   "high": [
+    324,
+    339
+   ],
+   "medium": [
+    15,
+    21
+   ],
+   "low": [
+    0,
+    0
+   ]
+  },
+  "typeErrors": 0
+ },
+ "mm": {
+  "tp": 28,
+  "fp": 6,
+  "fn": 0,
+  "tn": 119,
+  "deferredPos": 0,
+  "deferredNeg": 7,
+  "variantOk": 4,
+  "variantTotal": 4,
+  "byField": {
+   "name_en": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 32,
+    "deferred": 0
+   },
+   "father": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "tn": 30,
+    "deferred": 5
+   },
+   "mother": {
+    "tp": 4,
+    "fp": 5,
+    "fn": 0,
+    "tn": 29,
+    "deferred": 2
+   },
+   "dob": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 28,
+    "deferred": 0
+   }
+  }
+ },
+ "pair": {
+  "fullyCorrect": 30,
+  "silentErrors": [
+   "d11",
+   "d20",
+   "d31",
+   "d32"
+  ],
+  "reviewByTier": {
+   "clean": [
+    2,
+    16
+   ],
+   "mild": [
+    1,
+    16
+   ],
+   "hard": [
+    3,
+    8
+   ]
+  },
+  "wrongButFlagged": 6
+ },
+ "derived": {
+  "precision": 0.8235294117647058,
+  "recall": 1,
+  "f1": 0.9032258064516129,
+  "decided": 153,
+  "coverage": 0.95625,
+  "decidedAccuracy": 0.9607843137254902
+ }
+}
