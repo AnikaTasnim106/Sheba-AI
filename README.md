@@ -93,6 +93,6 @@ The server tries several Gemini models in order and remembers the first that ans
 - Sheba AI is for Bangladeshi citizens, at home or abroad. It assumes the NID or passport asked about is Bangladeshi and does not ask for nationality.
 - Lost passport: the assistant asks whether it is the first time, because the fee depends on it. For a repeat loss no verified source states the fee, so it says so and points to the official portal instead of guessing.
 - Voice input works only in browsers with built-in speech recognition (Chrome, Edge). Its accuracy has not been measured; the recognised text is shown as the citizen's message, so a mis-heard word can be corrected in the next message.
-- Willingness to pay is untested: the prices in BUSINESS_MODEL.md are assumptions until customer interviews are done.
+- Willingness to pay is untested: the prices in BUSINESS_MODEL.md are assumptions until they are tested in the free trial described there.
 - The MCP server is local (stdio) and text-only; a hosted version would need authentication and rate limits first.
 - Rules and fees change. The app always tells users to confirm on the official portal.

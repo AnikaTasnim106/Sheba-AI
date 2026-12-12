@@ -173,8 +173,8 @@ A re-score of the earlier readings with rules v3 had predicted 2 false alarms on
 from run to run.
 
 **Cost.** The run recorded the tokens of every check (both photos): 3,232 input tokens each, and on average 329 output
-tokens with `gemini-3.5-flash-lite`. At paid-tier prices that is about $0.002 (Tk 0.24) per check; see
-BUSINESS_MODEL.md. `node eval/cost.mjs <results .jsonl>` recomputes it.
+tokens with `gemini-3.5-flash-lite`. At paid-tier prices that is about $0.0018 (Tk 0.22) per check with that model, and Tk 0.24 on
+average for the mix the runs actually used (a few photos went to `gemini-3.6-flash`); see BUSINESS_MODEL.md. `node eval/cost.mjs <results .jsonl>` recomputes it.
 
 ## Earlier run: 12 December 2026, rules v2, separate reads
 
