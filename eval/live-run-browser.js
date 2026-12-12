@@ -29,7 +29,7 @@ window.runEval = async function (set = "degraded") {
         const j = await r.json().catch(() => ({}));
         if ((r.status === 429 || r.status >= 500) && attempt < 5) { RUN.log.push(`${id} HTTP ${r.status}, retry ${attempt}`); await sleep(20000 * attempt); continue; }
         row = r.ok
-          ? { id, ok: true, damage: kind, model: j.model, ms: j.ms ?? Math.round(performance.now() - t0), result: { documents: j.documents, comparisons: j.comparisons, review: j.review } }
+          ? { id, ok: true, damage: kind, model: j.model, ms: j.ms ?? Math.round(performance.now() - t0), usage: j.usage, result: { documents: j.documents, comparisons: j.comparisons, review: j.review } }
           : { id, ok: false, damage: kind, error: `HTTP ${r.status} ${j.error || ""}`.trim() };
         break;
       } catch (e) { row = { id, ok: false, damage: kind, error: String(e).slice(0, 100) }; await sleep(15000); }

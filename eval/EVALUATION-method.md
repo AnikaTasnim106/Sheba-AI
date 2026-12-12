@@ -14,7 +14,7 @@ Every run uses `checkDocuments()` in `lib/doccheck.js`, the same function the li
 | --- | --- | --- |
 | Read each photo: document type, name (English and Bangla), father, mother, date of birth, a confidence for every field, photo quality | Gemini (vision) | Extraction accuracy |
 | Compare NID vs SSC field by field (spelling, MD./MOHAMMAD abbreviations, Bangla vs English script, date formats) | Deterministic rules, `lib/names.js` | Mismatch precision, recall, false positives, false negatives |
-| Decide whether the result can be trusted, or must go to human review (low confidence, poor photo, unreadable or conflicting fields) | Deterministic rules, `lib/doccheck.js` | Silent errors, review rate per photo quality |
+| Decide whether the result can be trusted, or must go to human review (low confidence, poor photo, unreadable or conflicting fields) | Deterministic rules, `lib/doccheck.js` | Wrong results shown as certain, review rate per photo quality |
 
 ## Test set
 

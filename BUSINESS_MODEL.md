@@ -35,6 +35,17 @@ The public demo runs on free tiers (Vercel Hobby, Gemini API free tier), which i
 documents. A paying customer means real documents, so a paid, billing-linked Gemini project is required first (see
 PRIVACY.md). The cost per document check on the paid tier will be measured on the first real pilot, not guessed here.
 
+## How we will know if the model is wrong
+
+We have not tested prices with customers, so the first months after launch are set up to prove us wrong quickly:
+
+- **Digital centres:** a 14-day free trial, then Tk 300 per month. If fewer than 1 in 5 trial centres pay, we switch
+  to prepaid per-check bundles (for example via bKash) instead of a subscription.
+- **Recruiting agencies:** per-worker pricing from day one. If agencies use the check but will not pay Tk 50, we test
+  Tk 20 with a minimum monthly volume before dropping the segment.
+- **Getting customers costs little:** both start in the browser with no integration, and a partner system can reuse
+  the rules through the MCP tools, which need no AI calls and so cost nothing per use.
+
 ## What is not proven yet
 
 - **Willingness to pay is untested.** Next step: interviews with 3 digital centre entrepreneurs and 2 recruiting
