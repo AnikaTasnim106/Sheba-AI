@@ -33,7 +33,8 @@ rules engine and source checker, which are not tied to Bangladesh, to public-ser
 
 The public demo runs on free tiers (Vercel Hobby, Gemini API free tier), which is only acceptable for synthetic
 documents. A paying customer means real documents, so a paid, billing-linked Gemini project and a paid hosting plan
-are required first (see PRIVACY.md).
+are required first (see PRIVACY.md). Both are switched on only when the first customer pays, so nothing is spent
+before revenue: about 9 centre subscriptions (Tk 2,700), or 50 agency checks a month (Tk 2,500), cover the Vercel Pro fee.
 
 **AI cost per document check, measured.** The 12 December evaluation runs recorded the tokens of 80 live checks (two
 photos each): 3,232 input tokens per check, and on average 329 output tokens with `gemini-3.5-flash-lite`, the model that

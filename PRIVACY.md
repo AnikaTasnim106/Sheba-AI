@@ -19,7 +19,7 @@ The public demo runs on the **Gemini API free tier**. Google's terms let it use 
 | IP address | Our function's memory, for rate limiting only (timestamps of the last 60 s); Vercel's platform request logs | Ours: 60 s, in memory. Vercel runtime logs: 1 h on Hobby, 1 day on Pro | No |
 | Form draft | Browser memory; copied to the clipboard only when the user presses "copy" | Until the tab is closed | No |
 | Voice input (🎤, optional) | The browser's own speech recognition turns speech into text. In Chrome the audio goes to Google for this, under Google's terms, before Sheba AI can mask anything, so the first press of 🎤 only shows a notice (audio goes to Google; do not say ID numbers) and listening starts on the second press. Sheba AI never receives or records audio, only the resulting text, which is masked like typed text | Sheba AI: never | No |
-| Shared or printed case file | Only when the user presses "WhatsApp-এ পাঠান" or "প্রিন্ট / PDF". The text holds the checklist, fee, portal link and draft; values read from documents are left out until the citizen has confirmed them. No ID numbers are in it | Wherever the user sends or saves it | No |
+| Shared or printed case file | Only when the user presses "WhatsApp-এ পাঠান" or "প্রিন্ট / PDF". The text holds the checklist, fee, portal link and draft; values read from documents are left out until the citizen has confirmed them. For income tax, the draft includes the figures the citizen typed (taxable income, rebate, tax already paid) and the estimate. No ID numbers are in it | Wherever the user sends or saves it | No |
 
 There are no accounts, no database, no cookies set by Sheba AI, and no analytics.
 

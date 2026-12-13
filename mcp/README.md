@@ -24,7 +24,7 @@ Requires Node 20+.
 ```
 cd mcp
 npm ci
-node test.mjs      # 22 checks: starts the server over stdio and calls every tool through the protocol
+node test.mjs      # 25 checks: starts the server over stdio and calls every tool through the protocol
 ```
 
 Then add the server to your MCP host. Most hosts take a JSON entry like this (use the full path to your copy of the repo):
