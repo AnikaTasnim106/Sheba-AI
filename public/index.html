@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E5A47">
 <title>Sheba AI</title>
 <meta name="description" content="Sheba AI — Bangla assistant for Bangladesh government services: NID correction, lost NID, e-passport. Answers cite official and published sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,6 +191,7 @@ table.cmp td.good{background:var(--seal-soft);color:var(--seal);font-weight:600}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .stamp{display:inline-block;margin-left:8px;font:600 .75rem var(--f-display);color:var(--seal);border:1.5px solid var(--seal);border-radius:6px;padding:0 6px;transform:rotate(-2deg)}
 .foot{max-width:1240px;margin:0 auto;padding-block:0 24px;color:var(--muted);font-size:.8rem}
+@media (max-width:520px){.compose textarea{font-size:16px}.tbl-wrap{font-size:.92rem}}
 </style>
 
 <header class="top">
@@ -780,7 +786,7 @@ async function handle(raw, {instant=false}={}){
       : `<p>আপনার পছন্দে সরকারি ফি <b>${p.fee.v}</b>, ভ্যাটসহ।</p>`;
   }
   if(S.svc==="passport" && S.loc==="abroad" && S.delivery==="super") extra=`<p>খেয়াল করুন: সুপার এক্সপ্রেস বিদেশ থেকে পাওয়া যায় না।</p>`;
-  addBot(`<p>${esc(p.summary)}</p><ol>${p.steps.slice(0,3).map(x=>`<li>${esc(stepText(x))}</li>`).join("")}</ol>${extra}<p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side} সাজানো আছে।</p>${srcHtml(p.src.slice(0,3))}`);
+  addBot(`<p>${esc(p.summary)}</p><ol>${p.steps.slice(0,3).map(x=>`<li>${esc(stepText(x))}</li>`).join("")}</ol>${extra}<p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side} সাজানো আছে। ${fileLink()}</p>${srcHtml(p.src.slice(0,3))}`);
   nudgeDocs();
 }
 function nudgeDocs(){
@@ -814,7 +820,7 @@ async function apiAnswer(text, s, p){
     const j = await post("api/chat",{mode:"answer",text,state:s,history:s.turns.slice(-4)});
     if(!j.reply) throw new Error("empty");
     const side = window.matchMedia("(max-width:880px)").matches ? "নিচে" : "ডান পাশে";
-    bub.innerHTML = `<p>${esc(j.reply)}</p><p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side}।</p>${srcHtml((j.used&&j.used.length?j.used:p.src).slice(0,4))}`;
+    bub.innerHTML = `<p>${esc(j.reply)}</p><p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side}। ${fileLink()}</p>${srcHtml((j.used&&j.used.length?j.used:p.src).slice(0,4))}`;
     if(Array.isArray(j.hits)) renderFile(p,s,j.hits.map(h=>({c:{t:h.t,src:h.src},s:h.s})));
     scroll(); return true;
   }catch{ bub.parentElement.remove(); return false; }
@@ -894,16 +900,21 @@ function renderDocResult(r){
   const side = window.matchMedia("(max-width:880px)").matches ? "নিচে" : "ডান পাশে";
   if(!S.loc){ S.asked.loc=true; S.lastQ="Are you in Bangladesh or abroad (which country)?";
     addBot(`<p>ফলাফল কেস ফাইলে বসিয়েছি। নিয়ম ঠিক করতে একটা প্রশ্ন: আপনি এখন কোথায় আছেন?</p>${chipsHtml(["বাংলাদেশে আছি","বিদেশে আছি (সৌদি আরব)","বিদেশে আছি (মালয়েশিয়া)"])}`); return; }
-  addBot(pending ? `<p>${side} কেস ফাইলে <b>${bn(pending)}টি তথ্য</b> আপনার যাচাইয়ের অপেক্ষায়। নিজের কাগজ দেখে প্রতিটির জন্য একটি বেছে নিন, তারপর খসড়া চূড়ান্ত করুন।</p>`
-    : `<p>${side} কেস ফাইলে খসড়া তৈরি। একবার মিলিয়ে <b>“খসড়া চূড়ান্ত করুন”</b> চাপুন; আপনি নিশ্চিত না করা পর্যন্ত এটি চূড়ান্ত হবে না।</p>`);
+  addBot(pending ? `<p>${side} কেস ফাইলে <b>${bn(pending)}টি তথ্য</b> আপনার যাচাইয়ের অপেক্ষায়। নিজের কাগজ দেখে প্রতিটির জন্য একটি বেছে নিন, তারপর খসড়া চূড়ান্ত করুন।</p>${fileLink()}`
+    : `<p>${side} কেস ফাইলে খসড়া তৈরি। একবার মিলিয়ে <b>“খসড়া চূড়ান্ত করুন”</b> চাপুন; আপনি নিশ্চিত না করা পর্যন্ত এটি চূড়ান্ত হবে না।</p>${fileLink()}`);
 }
 
 /* ---------------- Wiring ---------------- */
 const form=$("#form"), q=$("#q");
-form.addEventListener("submit",e=>{ e.preventDefault(); const v=q.value; q.value=""; q.style.height=""; handle(v); });
+// The example conversation fills S on load; the citizen's own first question must not inherit its answers.
+function leaveExample(){ if(S.example){ S=fresh(); renderFile(null); } }
+form.addEventListener("submit",e=>{ e.preventDefault(); const v=q.value; q.value=""; q.style.height=""; leaveExample(); handle(v); });
 q.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
 q.addEventListener("input",()=>{ q.style.height="auto"; q.style.height=Math.min(q.scrollHeight,120)+"px"; });
-msgs.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; if(c.dataset.doc) openDocCheck(); else handle(c.dataset.say); });
+msgs.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return;
+  if(c.dataset.tofile){ document.getElementById("file").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const ex=msgs.querySelector(".example"); if(ex && !c.dataset.doc && (c.compareDocumentPosition(ex) & Node.DOCUMENT_POSITION_FOLLOWING)) leaveExample(); // a topic chip in the welcome, above the example
+  if(c.dataset.doc) openDocCheck(); else handle(c.dataset.say); });
 $("#docBtn").addEventListener("click",()=>openDocCheck());
 
 /* Voice input (Bangla). Uses the browser's own speech recognition; in Chrome the audio goes to Google to be
@@ -940,8 +951,13 @@ function start(withExample){
     const ex=document.createElement("div"); ex.className="example"; ex.textContent="উদাহরণ কথোপকথন · নিজের প্রশ্ন লিখুন বা “নতুন করে শুরু” চাপুন"; msgs.append(ex);
     handle("আমার NID তে জন্ম তারিখ ভুল, কিভাবে ঠিক করব?",{instant:true});
     handle("বাংলাদেশে আছি",{instant:true});
+    S.example=true;
   }
 }
+
+// Phones: the case file sits under the chat, so messages that point to it carry a button that jumps there.
+const fileLink = () => matchMedia("(max-width:880px)").matches ? `<button class="chip" type="button" data-tofile="1">কেস ফাইল দেখুন ↓</button>` : "";
+if(matchMedia("(max-width:520px)").matches) document.getElementById("q").placeholder="প্রশ্ন লিখুন…";
 $("#reset").addEventListener("click",()=>start(false));
 start(true);
 msgs.scrollTop=0; // first visit: show the welcome guide first, the example conversation below it
