@@ -49,6 +49,12 @@ ok(abroad.data.facts.some(f => f.applies_to === "abroad"), "guide for abroad inc
 r = await call("get_service_guide", { service: "passport" });
 ok(r.data.fees?.currency === "BDT" && r.data.fees.table["48"]["5"].regular === 4025 && r.data.fees.source.type === "official", "passport guide returns the official BDT fee table (48 pages, 5 years, regular = 4,025)");
 
+r = await call("get_service_guide", { service: "income_tax" });
+ok(r.data.income_tax?.tax_free_limit_bdt.general === 400000 && r.data.income_tax.filing_windows.length === 4 && r.data.facts.some(f => f.source.type === "official"), "income tax guide: tax-free limit, four filing windows and official NBR facts");
+ok(r.data.income_tax.today_status.window || r.data.income_tax.today_status.note, "income tax guide says which filing window applies today (or that the year is out of range)");
+r = await call("search_sources", { question: "income tax return last date kobe?", service: "income_tax" });
+ok(r.data.results.length > 0 && r.data.results.some(x => /ডিসেম্বর/.test(x.text) && x.source.id === "nbr_faq"), "income tax deadline question finds the official NBR filing-window passage");
+
 const base = { name_en: "MD. RAHIM UDDIN", name_bn: "মোঃ রহিম উদ্দিন", father: "আব্দুল করিম", mother: "রোকেয়া বেগম", dob: "12 March 1998" };
 const ssc = { name_en: "MOHAMMAD RAHIM UDDIN", father: "ABDUL KARIM", mother: "ROKEYA BEGUM", dob: "21/03/1998" };
 r = await call("compare_documents", { nid: base, proof: { type: "ssc_certificate", fields: ssc } });

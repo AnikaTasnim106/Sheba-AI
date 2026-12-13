@@ -3,11 +3,11 @@
 // one set of comparison rules, three places (web app, evaluation, MCP).
 //
 // Nothing here calls an AI model, opens a network connection, reads a photo or writes a file.
-import { VERIFIED, SRC, KB, FEES, FEES_USD, SVC, retrieve } from "../lib/kb.js";
+import { VERIFIED, SRC, KB, FEES, FEES_USD, TAX, SVC, retrieve, taxStatus, todayDhaka } from "../lib/kb.js";
 import { cleanDocs, decide } from "../lib/doccheck.js";
 import { scrubIds } from "../lib/gemini.js";
 
-export const SERVICES = Object.keys(SVC); // nid_correction, nid_lost, passport, passport_lost
+export const SERVICES = Object.keys(SVC); // nid_correction, nid_lost, passport, passport_lost, income_tax
 
 const NOTE = "Answer only from these passages. Cite the source link for every fact, and prefer sources with type \"official\". " +
   "If the passages do not answer the question, say so and point to the official portal instead of guessing.";
@@ -24,7 +24,7 @@ export function searchSources({ question, service, location, limit = 5 }) {
   return {
     knowledge_base_verified_on: VERIFIED,
     results: hits.map(h => ({ ...passage(h.c), score: Math.round(h.s * 100) / 100 })),
-    note: hits.length ? NOTE : "No passage matched. Sheba AI covers NID correction, lost NID, e-passport and lost passport only. Point the user to the official portal.",
+    note: hits.length ? NOTE : "No passage matched. Sheba AI covers NID correction, lost NID, e-passport, lost passport and individual income tax (TIN and the 2026-27 return) only. Point the user to the official portal.",
   };
 }
 
@@ -43,6 +43,19 @@ export function getServiceGuide({ service, location = "bd" }) {
     out.fees = location === "abroad"
       ? { currency: "USD", applies_to: "applications through a Bangladesh mission abroad", table: FEES_USD, source: source("ep_fees") }
       : { currency: "BDT", applies_to: "applications inside Bangladesh, 15% VAT included", table: FEES, source: source("ep_fees") };
+  }
+  if (service === "income_tax") {
+    const today = todayDhaka(), st = taxStatus(today);
+    out.income_tax = {
+      tax_year: "2026-27", income_year: "1 July 2025 to 30 June 2026", figures_valid_until: TAX.valid_until,
+      tax_free_limit_bdt: TAX.threshold, slabs_after_limit: TAX.slabs.map(([band, pct]) => ({ next_bdt: band, percent: pct })),
+      minimum_tax_bdt: { general: TAX.min_tax, first_time_taxpayer: TAX.min_tax_first },
+      filing_windows: TAX.windows, today, today_status: st.state === "open"
+        ? { window: st.win, last_day_without_additional_tax: st.freeEnd, days_left: st.daysToFreeEnd }
+        : { note: "Outside the 2026-27 year covered here: do not quote amounts or dates; point to the NBR e-Return portal." },
+      sources: [source("nbr_faq"), source("ds_fin26"), source("pwc_fa26"), source("bdadv")],
+      caveat: "Windows come from NBR's e-Return FAQ (official). Limits, slabs and minimum tax come from Finance Act 2026 reporting, not an NBR page: say so.",
+    };
   }
   return out;
 }

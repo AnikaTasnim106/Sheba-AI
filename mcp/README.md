@@ -6,8 +6,8 @@ Gives any MCP host (an AI assistant that supports the Model Context Protocol) th
 
 | Tool | What it does |
 | --- | --- |
-| `search_sources` | BM25 search over the 29 verified passages (Bangla, Banglish or English). Every result carries its source link, official or news, and verification date. Out-of-scope questions return nothing and say so. |
-| `get_service_guide` | Every verified fact for one service (`nid_correction`, `nid_lost`, `passport`, `passport_lost`), in Bangladesh or abroad, plus the official portal and, for passports, the official fee table. |
+| `search_sources` | BM25 search over the 42 verified passages (Bangla, Banglish or English). Every result carries its source link, official or news, and verification date. Out-of-scope questions return nothing and say so. |
+| `get_service_guide` | Every verified fact for one service (`nid_correction`, `nid_lost`, `passport`, `passport_lost`, `income_tax`), in Bangladesh or abroad, plus the official portal and, for passports, the official fee table; for `income_tax`, the tax-free limits, slabs, minimum tax and the filing window that applies today. |
 | `compare_documents` | Compares NID details with an SSC certificate or birth certificate using the deterministic rules in `lib/names.js` and `lib/doccheck.js`: Bangla vs English script, MD./MOHAMMAD, date formats, confidence gates. Takes text, not photos. Values count as confirmed unless the caller passes `confidence: "medium"` or `"low"`; a difference is only reported as a mismatch when both values are high confidence, otherwise it is "uncertain" and goes to review. |
 
 ## Permissions

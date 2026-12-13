@@ -13,6 +13,10 @@ jobs:
         run: node scripts/sync-kb.mjs --check
       - name: Comparison rule tests
         run: node eval/test-compare.mjs
+      - name: Income tax rule tests
+        run: node eval/test-tax.mjs
+      - name: Income tax input parsing tests
+        run: node eval/test-tax-input.mjs
       - name: Scoring self-check (perfect reading)
         run: node eval/run-eval.mjs --oracle
       - name: Privacy checks

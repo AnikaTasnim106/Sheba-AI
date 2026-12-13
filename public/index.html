@@ -142,6 +142,8 @@ table.fees th,table.fees td{border-bottom:1px solid var(--line);padding:6px 8px;
 table.fees th:first-child,table.fees td:first-child{text-align:left}
 table.fees td{font-family:var(--f-data);font-size:.85rem}
 table.fees td.hit{background:var(--seal-soft);color:var(--seal);font-weight:600;border-radius:4px}
+table.fees.txt th,table.fees.txt td{text-align:left;white-space:normal}
+table.fees.txt td:first-child{white-space:nowrap}
 .form dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
 .form dt{color:var(--muted);font-size:.88rem}
 .form dd{margin:0;font-weight:500;overflow-wrap:anywhere}
@@ -252,7 +254,14 @@ const SRC = {
   dt_nid:{"t":"Dhaka Tribune · সংশোধন আবেদন প্রক্রিয়া","u":"https://www.dhakatribune.com/bangladesh/385651/nearly-350-000-nids-pending-correction","type":"news","v":"১৪ নভেম্বর ২০২৬"},
   tbs_gd:{"t":"TBS · হারানো NID-তে জিডি লাগবে না","u":"https://www.tbsnews.net/bangladesh/now-no-need-file-gd-if-nid-lost-ec-1229221","type":"news","v":"১৪ নভেম্বর ২০২৬"},
   unb_police:{"t":"UNB · পুলিশ ভেরিফিকেশন ছাড়া ই-পাসপোর্ট","u":"https://unb.com.bd/category/Bangladesh/getting-e-passport-without-police-verification-in-bangladesh-documents-fees-and-online-application-process/154686","type":"news","v":"১৪ নভেম্বর ২০২৬"},
-  dt_lost:{"t":"Dhaka Tribune · হারানো পাসপোর্টের নিয়ম","u":"https://www.dhakatribune.com/bangladesh/420982/the-curious-case-of-600-%E2%80%98lost%E2%80%99-passports-a-day","type":"news","v":"১৪ নভেম্বর ২০২৬"}
+  dt_lost:{"t":"Dhaka Tribune · হারানো পাসপোর্টের নিয়ম","u":"https://www.dhakatribune.com/bangladesh/420982/the-curious-case-of-600-%E2%80%98lost%E2%80%99-passports-a-day","type":"news","v":"১৪ নভেম্বর ২০২৬"},
+  nbr_faq:{"t":"NBR · e-Return প্রশ্নোত্তর (২০২৬-২৭)","u":"https://nbr.gov.bd/uploads/news-scroller/FAQ_e-Return_-_2026.pdf","type":"official","v":"১৩ ডিসেম্বর ২০২৬"},
+  nbr_press:{"t":"NBR · প্রেস বিজ্ঞপ্তি: e-Return ও প্রবাসী করদাতা","u":"https://nbr.gov.bd/uploads/public-notice/Press_Release_3_million_e-Return.pdf","type":"official","v":"১৩ ডিসেম্বর ২০২৬"},
+  ds_fin26:{"t":"The Daily Star · অর্থ বিল পাস, করমুক্ত সীমা ৪ লাখ","u":"https://www.thedailystar.net/business/economy/news/money-whitening-provision-ends-tax-free-income-threshold-raised-4211621","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
+  pwc_fa26:{"t":"PwC Bangladesh · অর্থ আইন ২০২৬: মূল পরিবর্তন","u":"https://www.pwc.com/bd/en/assets/pdfs/budget/finance-act-2026-key-amendments.pdf","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
+  bdadv:{"t":"BD Advocacy · আয়করের হার ও করমুক্ত সীমা ২০২৬-২৭","u":"https://bdadvocacy.com/guides/income-tax-rates-tax-free-limit-bangladesh/","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
+  unb_etin:{"t":"UNB · e-TIN অনলাইনে নেওয়ার ধাপ","u":"https://unb.com.bd/category/Bangladesh/e-tin-online-registration-process-in-bangladesh/102907","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
+  dt_ereturn:{"t":"Dhaka Tribune · অনলাইনে রিটার্ন দেওয়ার ধাপ","u":"https://www.dhakatribune.com/business/366084/how-to-submit-tax-return-online-a-step-by-step","type":"news","v":"১৩ ডিসেম্বর ২০২৬"}
 };
 const KB = [
   {"id":"n1","svc":"nid_correction","scope":"all","src":"nid_portal","t":"যাদের জাতীয় পরিচয়পত্র আছে তারা NID Wing-এর অনলাইন পোর্টাল services.nidw.gov.bd-তে সংশোধন বা ডুপ্লিকেট কপির আবেদন করতে পারেন।"},
@@ -283,17 +292,32 @@ const KB = [
   {"id":"p7","svc":"passport","scope":"abroad","src":"ep_fees","t":"মিশন থেকে আবেদনের ফি তালিকায় শুধু রেগুলার ও এক্সপ্রেস ডেলিভারি আছে; সুপার এক্সপ্রেস দেশের ভেতরের আবেদনের জন্য।"},
   {"id":"x1","svc":"passport_lost","scope":"all","src":"dt_lost","t":"পাসপোর্ট হারালে, চুরি হলে বা নষ্ট হলে অনলাইনে জানাতে হয়। প্রথমবার হলে শুধু রেগুলার পুনঃইস্যুর ফি দিতে হয়।"},
   {"id":"x2","svc":"passport_lost","scope":"all","src":"ep_instr","t":"পাসপোর্ট হারিয়ে গেলে বা চুরি হলে দ্রুত নিকটস্থ থানায় জিডি করতে হয়। নতুন আবেদনের সময় পুরোনো পাসপোর্টের ফটোকপি ও জিডির কপিসহ আবেদন জমা দিতে হয় এবং মূল জিডির কপি দেখাতে হয়।"},
-  {"id":"x3","svc":"passport_lost","scope":"abroad","src":"dt_lost","t":"বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"}
+  {"id":"x3","svc":"passport_lost","scope":"abroad","src":"dt_lost","t":"বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"},
+  {"id":"t1","svc":"income_tax","scope":"all","src":"nbr_faq","t":"২০২৬-২৭ কর বছরে সব সাধারণ ব্যক্তি করদাতার জন্য অনলাইনে আয়কর রিটার্ন দাখিল বাধ্যতামূলক। ৬৫ বছর বা তার বেশি বয়সী, শারীরিকভাবে অক্ষম বা বিশেষ চাহিদাসম্পন্ন, বিদেশে থাকা বাংলাদেশি করদাতা এবং মৃত করদাতার আইনগত প্রতিনিধি এই শর্তের বাইরে; তারা চাইলে অনলাইনেও দিতে পারেন।"},
+  {"id":"t2","svc":"income_tax","scope":"all","src":"nbr_faq","t":"রিটার্ন দিতে প্রথমে etaxnbr.gov.bd-তে e-Return সিস্টেমে নিবন্ধন করতে হয়। এর জন্য TIN এবং আপনার নিজের NID দিয়ে বায়োমেট্রিকভাবে নিবন্ধিত মোবাইল নম্বর লাগে। “I am not registered yet” চেপে TIN ও মোবাইল নম্বর দিয়ে Verify করলে ৬ ডিজিটের OTP আসে; তা দিয়ে পাসওয়ার্ড সেট করলে নিবন্ধন সম্পন্ন হয়।"},
+  {"id":"t3","svc":"income_tax","scope":"all","src":"nbr_faq","t":"মোবাইল নম্বরটি আপনার NID-তে নিবন্ধিত কি না *16001# ডায়াল করে NID-র শেষ ৪ ডিজিট দিয়ে যাচাই করা যায়। অনলাইনে রিটার্ন জমার সময় কোনো ডকুমেন্ট আপলোড করতে হয় না; জমা দেওয়ার সঙ্গে সঙ্গে প্রাপ্তিস্বীকারপত্র ও ট্যাক্স সার্টিফিকেট পাওয়া যায়।"},
+  {"id":"t4","svc":"income_tax","scope":"all","src":"nbr_faq","t":"অনলাইন রিটার্ন সাতটি ধাপে জমা দিতে হয়: Assessment, Income, Rebate, Expenditure, Asset & liabilities, Tax & payment এবং Return view। প্রযোজ্য কর e-Return-এর Pay Now থেকে বিকাশ, রকেট, নগদ, ইন্টারনেট ব্যাংকিং বা কার্ডে দেওয়া যায়।"},
+  {"id":"t5","svc":"income_tax","scope":"all","src":"nbr_faq","t":"আয়কর রিটার্ন জমার শেষ তারিখ ও অতিরিক্ত কর: ২০২৬-২৭ কর বছরে সাধারণ ব্যক্তি করদাতা ৩০ জুন ২০২৭ পর্যন্ত রিটার্ন দিতে পারেন, তবে কখন দিচ্ছেন তার ওপর কর বদলায়। ১ জুলাই–৩০ সেপ্টেম্বর: নীট প্রদেয় করের ৫% রেয়াত (সর্বোচ্চ ২৫,০০০ টাকা)। ১ অক্টোবর–৩১ ডিসেম্বর: কোনো রেয়াত বা অতিরিক্ত কর নেই। ১ জানুয়ারি–৩১ মার্চ: নীট করের ২% অতিরিক্ত কর (সর্বনিম্ন ৩,০০০ টাকা)। ১ এপ্রিল–৩০ জুন: ৫% অতিরিক্ত কর (সর্বনিম্ন ৫,০০০ টাকা)।"},
+  {"id":"t6","svc":"income_tax","scope":"all","src":"nbr_faq","t":"অনলাইনে জমা দেওয়া রিটার্নে ভুল থাকলে জমার ১৮০ দিনের মধ্যে অনলাইনে সংশোধিত রিটার্ন দিতে হয়, এবং সংশোধিত রিটার্ন একবারই দেওয়া যায়। e-Return নিয়ে সমস্যায় NBR কল সেন্টার ০৯৬৪৩ ৭১৭১৭১ (ছুটির দিন বাদে সকাল ৯টা থেকে বিকাল ৫টা)।"},
+  {"id":"t7","svc":"income_tax","scope":"all","src":"nbr_faq","t":"e-Return সিস্টেমে নিবন্ধন সংক্রান্ত সমস্যায় অনলাইনে রিটার্ন দিতে না পারলে যৌক্তিক কারণ দেখিয়ে সংশ্লিষ্ট উপ কর কমিশনারের কাছে আবেদন করতে হয়। অতিরিক্ত বা যুগ্ম কর কমিশনার অনুমোদন দিলে কাগজে (পেপার) রিটার্ন দেওয়া যায়।"},
+  {"id":"t8","svc":"income_tax","scope":"abroad","src":"nbr_press","t":"বিদেশে থাকা বাংলাদেশি করদাতার জন্য অনলাইনে রিটার্ন দেওয়া বাধ্যতামূলক নয়। তবে পাসপোর্ট নম্বর, NID নম্বর, ই-মেইল ঠিকানা ইত্যাদি তথ্য ereturn@etaxnbr.gov.bd ঠিকানায় ই-মেইলে জানালে আবেদনকারীর ই-মেইলে OTP ও নিবন্ধনের লিংক পাঠানো হয়, যা দিয়ে প্রবাসী করদাতাও e-Return-এ নিবন্ধন করে অনলাইনে রিটার্ন দিতে পারেন।"},
+  {"id":"t9","svc":"income_tax","scope":"all","src":"unb_etin","t":"নতুন TIN (e-TIN) NBR-এর অনলাইন TIN নিবন্ধন সেবা থেকে ঘরে বসে নেওয়া যায়: ইউজার আইডি, পাসওয়ার্ড, সিকিউরিটি প্রশ্ন, মোবাইল নম্বর ও ই-মেইল দিয়ে অ্যাকাউন্ট খুলে মোবাইলে আসা কোড দিয়ে সক্রিয় করে “TIN registration” থেকে আবেদন করতে হয়।"},
+  {"id":"t10","svc":"income_tax","scope":"all","src":"dt_ereturn","t":"TIN থাকলে আয় করযোগ্য সীমার নিচে হলেও প্রতি বছর রিটার্ন দিতে হয়; একে শূন্য রিটার্ন (zero return) বলা হয়।"},
+  {"id":"t11","svc":"income_tax","scope":"all","src":"ds_fin26","t":"অর্থ আইন ২০২৬ অনুযায়ী সাধারণ করদাতার করমুক্ত আয়সীমা ২০২৬-২৭ ও ২০২৭-২৮ কর বছরে ৪ লাখ টাকা, ২০২৮-২৯ ও ২০২৯-৩০-এ ৪ লাখ ৫০ হাজার এবং ২০৩০-৩১-এ ৫ লাখ টাকা।"},
+  {"id":"t12","svc":"income_tax","scope":"all","src":"pwc_fa26","t":"করমুক্ত সীমার পর আয়ের প্রথম ৩ লাখ টাকায় ১০%, পরের ৪ লাখে ১৫%, পরের ৫ লাখে ২০%, পরের ২০ লাখে ২৫% এবং বাকি আয়ে ৩০% আয়কর।"},
+  {"id":"t13","svc":"income_tax","scope":"all","src":"bdadv","t":"আয় করমুক্ত সীমার বেশি হলে ন্যূনতম কর সারা দেশে ৫,০০০ টাকা; প্রথমবার করদাতার জন্য ১,০০০ টাকা। মহিলা ও ৬৫ বছর বা বেশি বয়সীদের করমুক্ত সীমা ৪,৫০,০০০, প্রতিবন্ধী ও তৃতীয় লিঙ্গের করদাতার ৫,২৫,০০০, যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা ও জুলাই যোদ্ধার ৫,৫০,০০০ টাকা।"}
 ];
 const FEES = {"48":{"5":{"regular":4025,"express":6325,"super":8625},"10":{"regular":5750,"express":8050,"super":10350}},"64":{"5":{"regular":6325,"express":8625,"super":12075},"10":{"regular":8050,"express":10350,"super":13800}}}; // BDT incl. 15% VAT, inside Bangladesh (official e-passport portal)
 const FEES_USD = {"general":{"48":{"5":{"regular":100,"express":150},"10":{"regular":125,"express":175}},"64":{"5":{"regular":150,"express":200},"10":{"regular":175,"express":225}}},"labour_student":{"48":{"5":{"regular":30,"express":45},"10":{"regular":50,"express":75}},"64":{"5":{"regular":150,"express":200},"10":{"regular":175,"express":225}}}}; // USD, applications through Bangladesh missions
+const TAX = {"note":"Individual income tax, tax year 2026-27 (income year 1 Jul 2025 - 30 Jun 2026). Filing windows: NBR e-Return FAQ. Threshold, slabs, minimum tax: Finance Act 2026 reporting. Review every July; the app stops quoting this block after valid_until.","valid_until":"2027-06-30","threshold":{"general":400000,"women_senior":450000,"disabled":525000,"fighter":550000},"slabs":[[300000,10],[400000,15],[500000,20],[2000000,25],[null,30]],"min_tax":5000,"min_tax_first":1000,"windows":[{"from":"2026-07-01","to":"2026-09-30","kind":"rebate","pct":5,"cap":25000},{"from":"2026-10-01","to":"2026-12-31","kind":"none"},{"from":"2027-01-01","to":"2027-03-31","kind":"extra","pct":2,"min":3000},{"from":"2027-04-01","to":"2027-06-30","kind":"extra","pct":5,"min":5000}]}; // individual income tax, tax year 2026-27 (NBR e-Return FAQ + Finance Act 2026 reporting)
 /* KB:END */
 const DEL = {regular:"রেগুলার",express:"এক্সপ্রেস",super:"সুপার এক্সপ্রেস"};
 const SVC = {
   nid_correction:{name:"NID তথ্য সংশোধন",portal:"https://services.nidw.gov.bd",portalName:"services.nidw.gov.bd"},
   nid_lost:{name:"হারানো NID পুনরায় পাওয়া",portal:"https://services.nidw.gov.bd",portalName:"services.nidw.gov.bd"},
   passport:{name:"ই-পাসপোর্ট (নতুন / নবায়ন)",portal:"https://www.epassport.gov.bd",portalName:"epassport.gov.bd"},
-  passport_lost:{name:"হারানো পাসপোর্ট",portal:"https://www.epassport.gov.bd",portalName:"epassport.gov.bd"}
+  passport_lost:{name:"হারানো পাসপোর্ট",portal:"https://www.epassport.gov.bd",portalName:"epassport.gov.bd"},
+  income_tax:{name:"আয়কর (TIN ও রিটার্ন)",portal:"https://etaxnbr.gov.bd",portalName:"etaxnbr.gov.bd"}
 };
 
 /* ---------------- Helpers ---------------- */
@@ -311,7 +335,9 @@ const SYN = {jonmo:"জন্ম",jonmotarikh:"জন্ম",tarikh:"তার�
   renew:"নবায়ন",notun:"নতুন",new:"নতুন",time:"সময়",somoy:"সময়",din:"কর্মদিবস",days:"কর্মদিবস",police:"পুলিশ",
   document:"সনদ",documents:"সনদ",kagoj:"সনদ",lagbe:"লাগে",lage:"লাগে",thikana:"ঠিকানা",address:"ঠিকানা",
   express:"এক্সপ্রেস",regular:"রেগুলার",super:"সুপার",chobi:"ছবি",photo:"ছবি",dalal:"দালাল",broker:"দালাল",gd:"জিডি",
-  ssc:"ssc",correction:"সংশোধন",songshodhon:"সংশোধন",bhul:"সংশোধন",vul:"সংশোধন",hotline:"হটলাইন",help:"হটলাইন"};
+  ssc:"ssc",correction:"সংশোধন",songshodhon:"সংশোধন",bhul:"সংশোধন",vul:"সংশোধন",hotline:"হটলাইন",help:"হটলাইন",
+  tax:"আয়কর",income:"আয়কর",itax:"আয়কর",ayokor:"আয়কর",ritarn:"রিটার্ন",return:"রিটার্ন",riturn:"রিটার্ন",tin:"tin",etin:"tin",
+  deadline:"তারিখ",date:"তারিখ",last:"শেষ",slab:"আয়কর",rebate:"রেয়াত",penalty:"অতিরিক্ত"};
 const STOP = new Set(["কি","কী","কিভাবে","করব","করতে","আমার","আমি","আর","ও","এর","হয়","the","a","to","is","korte","ki","kivabe","amar","ami","er","e","hobe"]);
 function tokens(s){
   return asciiDigits(s.toLowerCase()).split(/[^a-z0-9ঀ-৿]+/).filter(Boolean)
@@ -338,6 +364,35 @@ function retrieve(query, svc, loc, k=4){
   }).filter(x=>x.s>0.4).sort((a,b)=>b.s-a.s).slice(0,k);
 }
 
+/* ---------------- Income tax, tax year 2026-27 (numbers come from the generated TAX block; same code as lib/kb.js) ---------------- */
+const MONTHS_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const bnDateIso = iso => { const [y,m,d] = iso.split("-").map(Number); return `${bn(d)} ${MONTHS_BN[m-1]} ${bn(y)}`; };
+const todayDhaka = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"});
+function taxFor(income, cat="general", first=false){
+  const limit = TAX.threshold[cat] ?? TAX.threshold.general;
+  if(!(income>limit)) return 0;
+  let rest = income-limit, tax = 0;
+  for(const [band,pct] of TAX.slabs){ const part = band===null ? rest : Math.min(rest,band); tax += part*pct/100; rest -= part; if(rest<=0) break; }
+  return Math.max(Math.round(tax), first ? TAX.min_tax_first : TAX.min_tax);
+}
+function taxStatus(iso=todayDhaka()){
+  const W = TAX.windows, free = W.find(w=>w.kind==="none");
+  if(iso > TAX.valid_until) return {state:"expired"};
+  if(iso < W[0].from) return {state:"before", opens:W[0].from};
+  const win = W.find(w=>iso>=w.from && iso<=w.to);
+  return {state:"open", win, freeEnd:free.to, daysToFreeEnd:Math.round((Date.parse(free.to)-Date.parse(iso))/864e5)};
+}
+function extraTax(tax, win){ return win && win.kind==="extra" && tax>0 ? Math.max(Math.round(tax*win.pct/100), win.min) : 0; }
+function calculateTaxEstimate(income,cat,firstTime,personalRebate,taxPaid,win){
+  const baseTax=taxFor(income,cat,firstTime);
+  const rebate=Math.min(baseTax,Math.max(0,Number.isFinite(personalRebate)?personalRebate:0));
+  const afterPersonalRebate=Math.max(0,baseTax-rebate);
+  const filingRebate=win&&win.kind==="rebate"?Math.min(Math.round(afterPersonalRebate*win.pct/100),win.cap):0;
+  const netTax=Math.max(0,afterPersonalRebate-filingRebate);
+  const additionalTax=extraTax(netTax,win), paid=Math.max(0,Number.isFinite(taxPaid)?taxPaid:0);
+  return {baseTax,personalRebate:rebate,filingRebate,netTax,additionalTax,taxPaid:paid,payable:Math.max(0,netTax+additionalTax-paid)};
+}
+
 /* ---------------- Understanding the message ---------------- */
 const RX = {
   nid:/(\bnid\b|এনআইডি|এন আই ডি|ভোটার|\bvoter\b|জাতীয় পরিচয়|পরিচয়পত্র|national id|smart card|স্মার্ট কার্ড|id card|আইডি কার্ড)/,
@@ -354,7 +409,17 @@ const RX = {
   trade:/(trade licen|ট্রেড লাইসেন্স|ট্রেড লাইসেন্স)/,
   land:/(jomi|জমি|namjari|নামজারি|khatian|খতিয়ান|mutation|porcha|পর্চা)/,
   sup:/(super|সুপার|অতি জরুরি|oti joruri)/, exp:/(express|এক্সপ্রেস|joruri|জরুরি|urgent)/, reg:/(regular|রেগুলার|সাধারণ|normal)/,
-  secret:/(otp|ওটিপি|password|পাসওয়ার্ড|pin\b|পিন)/
+  secret:/(otp|ওটিপি|password|পাসওয়ার্ড|pin\b|পিন)/,
+  tax:/(income ?tax|\btax\b|ট্যাক্স|আয়কর|ayokor|\btin\b|e-?tin|টিআইএন|\bitr\b|রিটার্ন|ritarn|riturn|e-?return)/,
+  tinNew:/((notun|নতুন|\bnew\b)\s*(e-?)?(tin|টিআইএন)|(tin|টিআইএন)\s*(banate|banano|nai|nei|নেই|নাই|lagbe|লাগবে|kivabe|kibhabe)|(get|apply)\s*(for\s*)?(a\s*)?tin)/,
+  tinHave:/((tin|টিআইএন)\s*(ache|achhe|আছে)|(have|already have)\s*(a\s*)?tin)/,
+  firstTaxYes:/(first.?time|first return|prothom bar|প্রথমবার|প্রথম বার|আগে কখনো রিটার্ন দিইনি|never filed|not filed before)/,
+  firstTaxNo:/(not first|আগে রিটার্ন দিয়েছি|আগেও রিটার্ন|previously filed|filed before|আগে জমা দিয়েছি)/,
+  incomeTaxable:/(taxable income|করযোগ্য আয়|করযোগ্য আয়|taxable amount)/,
+  incomeGross:/(gross income|gross salary|মোট বেতন|মোট আয়|মোট আয়|salary|বেতন|gross)/,
+  taxWomen:/(mohila|মহিলা|\bnari\b|নারী|\bwomen?\b|female|senior citizen|\b65\b|৬৫|(?:age|boyos|বয়স|বয়স)\s*(?:is\s*)?(?:6[5-9]|[7-9]\d|1\d\d)\b|\b(?:6[5-9]|[7-9]\d|1\d\d)\s*(?:years?|yrs?|bochor|bosor|বছর))/,
+  taxDis:/(protibondhi|প্রতিবন্ধী|disab|third gender|তৃতীয় লিঙ্গ|hijra|হিজড়া)/,
+  taxFight:/(war.?wounded.{0,20}freedom fighter|যুদ্ধাহত.{0,20}মুক্তিযোদ্ধা|july fighter|জুলাই যোদ্ধা)/
 };
 const COUNTRIES = [["saudi|সৌদি|riyadh|jeddah","সৌদি আরব"],["dubai|দুবাই|\\buae\\b","সংযুক্ত আরব আমিরাত"],["qatar|কাতার|doha","কাতার"],["kuwait|কুয়েত","কুয়েত"],["oman|ওমান","ওমান"],["malaysia|মালয়েশিয়া","মালয়েশিয়া"],["singapore|সিঙ্গাপুর","সিঙ্গাপুর"],["italy|ইতালি","ইতালি"],["\\buk\\b|london|লন্ডন","যুক্তরাজ্য"],["\\busa\\b|america|আমেরিকা","যুক্তরাষ্ট্র"],["canada|কানাডা","কানাডা"],["japan|জাপান","জাপান"],["maldives|মালদ্বীপ","মালদ্বীপ"]];
 
@@ -367,16 +432,45 @@ function readMoney(t){
   return v>=50 ? Math.round(v) : null;
 }
 
+/* Yearly income in taka from a message like "8 lakh", "৮ লাখ", "মাসে 50 hajar" (monthly figures are multiplied by 12). */
+function readIncome(t){
+  if(!/(income|\bay\b|আয়|salary|beton|বেতন|kamai|earn|taka|টাকা|lakh|lac|লাখ|লক্ষ|crore|কোটি|hajar|হাজার|thousand|monthly|per month|\/\s*month|\/\s*mo\b|মাসে|মাসিক|\bk\b|\d{5,})/.test(t)) return null;
+  const re = /(\d[\d,]*(?:\.\d+)?)\s*(lakh|lac|laakh|লাখ|লক্ষ|crore|কোটি|hajar|hazar|হাজার|thousand|thousands|k)?(?![\w])/g; let m;
+  while((m=re.exec(t))){
+    const unit = m[2]||"", n = parseFloat(m[1].replace(/,/g,"")); if(!(n>0)) continue;
+    if(!unit && ((n>=1900&&n<=2100) || (n<10000 && !isMonthlyIncome(t)))) continue;               // a year, or a small number that is not an income
+    let v = n*(/lakh|lac|লাখ|লক্ষ/.test(unit)?1e5:/crore|কোটি/.test(unit)?1e7:/hajar|hazar|হাজার|thousand|^k$/.test(unit)?1e3:1);
+    if(/(mashe|মাসে|monthly|per month|\/\s*month|\/\s*mo\b|মাসিক|\bpm\b|a month)/.test(t)) v*=12;
+    return v>=1000 && v<=1e10 ? Math.round(v) : null;
+  }
+  return null;
+}
+function isMonthlyIncome(t){ return /(mashe|মাসে|monthly|per month|\/\s*month|\/\s*mo\b|মাসিক|\bpm\b|a month)/.test(t); }
+function readOptionalMoney(t){
+  if(/unknown|not sure|jani na|জানি না|জানা নেই/i.test(t)) return 0;
+  if(/(^|\s)0+(\s|$)|০+(\s|$)|\b(none|no|zero|nai|nei)\b|কিছু নেই|নেই|না/.test(t)) return 0;
+  const v=readMoney(t); return v==null ? null : v;
+}
+
 let S; // conversation state
 const FIRSTQ = "Is this the first time the passport was lost, stolen or damaged?";
-function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,lostFirst:null,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false}; }
+const TINQ = "Do you already have a TIN?";
+const FIRST_TAX_Q = "Is this your first-ever income tax return?";
+const INCOME_CONFIRM_Q = "I converted your monthly income to an annual amount. Is that correct?";
+const INCOME_BASIS_Q = "Is this amount already your taxable income, or is it gross salary/income before exemptions?";
+const TAXABLE_VALUE_Q = "Please provide the taxable-income amount from your NBR/e-Return calculation.";
+const TAX_GROUP_Q = "Which special taxpayer category applies, if any?";
+const REBATE_Q = "Do you know the actual tax rebate amount shown/calculated for you (not the investment amount)? If none or unknown, say 0 or unknown.";
+const TAX_PAID_Q = "How much tax has already been deducted/paid (TDS plus advance tax)? If none or unknown, say 0 or unknown.";
+function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,lostFirst:null,hasTin:null,firstTaxReturn:null,income:null,incomeBasis:null,incomeNeedsConfirm:false,incomeConfirmed:false,incomeCorrectionNeeded:false,taxCat:null,taxGroupUnknown:false,taxRebate:null,taxPaid:null,taxRebateUnknown:false,taxPaidUnknown:false,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false}; }
 
 function understand(raw){
   const t = asciiDigits(raw.toLowerCase());
   const f = {};
   if(RX.land.test(t)) f.soon="জমির নামজারি ও খতিয়ান";
   else if(RX.trade.test(t)) f.soon="ট্রেড লাইসেন্স";
-  if(RX.passport.test(t)) f.svc = RX.lost.test(t) ? "passport_lost" : "passport";
+  if(RX.tax.test(t) && !RX.passport.test(t) && !RX.nid.test(t)) f.svc = "income_tax";
+  else if(RX.passport.test(t)) f.svc = RX.lost.test(t) ? "passport_lost" : "passport";
   else if(RX.nid.test(t)) f.svc = RX.lost.test(t)&&!RX.correct.test(t) ? "nid_lost" : "nid_correction";
   else if((RX.dob.test(t)||RX.name.test(t)||RX.address.test(t)) && RX.correct.test(t)) f.svc="nid_correction";
   if(RX.abroad.test(t)){ f.loc="abroad"; for(const [re,n] of COUNTRIES) if(new RegExp(re).test(t)){f.country=n;break;} }
@@ -389,6 +483,17 @@ function understand(raw){
   if(/(kokhono|কখনো|never).{0,25}(hara|হারা|lost)|(hara|হারা).{0,15}(ni|nai|নি|নাই)\b.{0,10}(age|আগে)|first time|1st time|1st bar|prot*hom ?bar|prothom ?bar|প্রথম ?বার|এই প্রথম|ei prothom/.test(t)) f.lostFirst=true;
   else if(/second time|2nd time|2nd bar|ditiyo|দ্বিতীয়|২য়|dui ?bar|দুই ?বার|more than once|abar(o)? hara|আবার(ও)? হার|age(o|w)|ager ?bar(o)?|আগেও|আগের বার(ও)?|before too|again lost|lost again/.test(t)) f.lostFirst=false;
   if(RX.renew.test(t)) f.kind="renew"; else if(!RX.lost.test(t) && /(notun|নতুন|\bnew\b|first time|প্রথম)/.test(t)) f.kind="new";
+  if(f.svc==="income_tax" || (typeof S!=="undefined" && S && S.svc==="income_tax" && !f.svc)){
+    if(RX.tinNew.test(t)) f.hasTin=false; else if(RX.tinHave.test(t)) f.hasTin=true;
+    if(RX.firstTaxYes.test(t)) f.firstTaxReturn=true; else if(RX.firstTaxNo.test(t)) f.firstTaxReturn=false;
+    if(RX.incomeTaxable.test(t)) f.incomeBasis="taxable"; else if(RX.incomeGross.test(t)) f.incomeBasis="gross";
+    if(/(general|ordinary|সাধারণ|কোনোটাই না|কোনোটিই না|none of these)/.test(t)) { f.taxCat="general"; f.taxGroupUnknown=false; }
+    else if(/(other special|not sure|unsure|অন্য বিশেষ|নিশ্চিত নই|নিশ্চিত না)/.test(t)) f.taxGroupUnknown=true;
+    else if(RX.taxFight.test(t)) { f.taxCat="fighter"; f.taxGroupUnknown=false; } else if(RX.taxDis.test(t)) { f.taxCat="disabled"; f.taxGroupUnknown=false; } else if(RX.taxWomen.test(t)) { f.taxCat="women_senior"; f.taxGroupUnknown=false; }
+    const inc = readIncome(t); if(inc!=null && !RX.broker.test(t)) { f.income=inc; f.incomeNeedsConfirm=isMonthlyIncome(t); f.incomeConfirmed=!f.incomeNeedsConfirm; f.incomeCorrectionNeeded=false; }
+    if(S.lastQ===REBATE_Q) { const v=readOptionalMoney(t); if(v!=null){f.taxRebate=v;f.taxRebateUnknown=/unknown|not sure|jani na|জানি না|জানা নেই/i.test(t);} }
+    if(S.lastQ===TAX_PAID_Q) { const v=readOptionalMoney(t); if(v!=null){f.taxPaid=v;f.taxPaidUnknown=/unknown|not sure|jani na|জানি না|জানা নেই/i.test(t);} }
+  }
   if(RX.broker.test(t)) f.broker = readMoney(t) ?? true;
   if(RX.secret.test(t)) f.secret = true;
   return f;
@@ -474,6 +579,59 @@ function plan(s){
         : {v:"রেগুলার পুনঃইস্যু ফি",k:"প্রথমবার হারালে, চুরি বা নষ্ট হলে"},
       time:"পুলিশ বা মিশনের যাচাইয়ের পর", src: abroad ? ["dt_lost","ep_instr"] : ["ep_instr","dt_lost"],
       form:{title:"হারানো পাসপোর্ট · খসড়া",rows:[["সেবা","পুনঃইস্যু (হারানো)"],["আপনি আছেন",s.loc?where:null],["প্রথমবার হারিয়েছেন?",s.lostFirst==null?null:s.lostFirst?"হ্যাঁ":"না, আগেও হারিয়েছে"],["ফি",s.lostFirst==null?null:s.lostFirst?"রেগুলার পুনঃইস্যু ফি":"অফিসিয়াল পোর্টালে দেখুন"]]}
+    };
+  }
+  if(s.svc==="income_tax"){
+    const needTin = s.hasTin===false, firstTaxReturn = s.firstTaxReturn===true, cat = s.taxCat||"general", st = taxStatus();
+    const estimateReady = Number.isFinite(s.income) && s.incomeBasis==="taxable" && s.incomeConfirmed && s.firstTaxReturn!==null && s.taxCat!==null && !s.taxGroupUnknown && s.taxRebate!==null && s.taxPaid!==null && !s.taxRebateUnknown && !s.taxPaidUnknown;
+    const est = estimateReady && st.state==="open" ? (()=>{
+      const calc=calculateTaxEstimate(s.income,cat,firstTaxReturn,s.taxRebate,s.taxPaid,st.win);
+      return {income:s.income,...calc,limit:TAX.threshold[cat],firstTaxReturn};
+    })() : null;
+    const regStep = abroad
+      ? ["প্রবাসীদের জন্য অনলাইন রিটার্ন বাধ্যতামূলক নয়। দিতে চাইলে ereturn@etaxnbr.gov.bd-তে পাসপোর্ট নম্বর, NID নম্বর ও ই-মেইল ঠিকানা ই-মেইল করুন; আপনার ই-মেইলে OTP ও নিবন্ধনের লিংক আসবে।","nbr_press"]
+      : ["etaxnbr.gov.bd-তে “I am not registered yet” চেপে TIN ও আপনার NID-তে নিবন্ধিত মোবাইল নম্বর দিয়ে Verify করুন। ৬ ডিজিটের OTP দিয়ে পাসওয়ার্ড সেট করলে নিবন্ধন শেষ।","nbr_faq"];
+    const steps = [
+      ...(needTin ? [["NBR-এর অনলাইন e-TIN সেবায় ইউজার আইডি, পাসওয়ার্ড, মোবাইল নম্বর ও ই-মেইল দিয়ে অ্যাকাউন্ট খুলুন; মোবাইলে আসা কোড দিয়ে সক্রিয় করুন।","unb_etin"],["“TIN registration” থেকে আবেদন সম্পূর্ণ করে TIN পান। TIN পাওয়ার পর নিচের ধাপে যান।","unb_etin"]] : []),
+      regStep,
+      ["লগইন করে Submission → Regular e-Return বেছে সাতটি ধাপে আয়, রেয়াত, ব্যয়, সম্পদ-দায় ও কর পূরণ করুন। কোনো ডকুমেন্ট আপলোড করতে হয় না, তবে হাতে কাগজ রেখে সঠিক তথ্য দিন।","nbr_faq"],
+      ["Tax & payment থেকে প্রযোজ্য কর Pay Now দিয়ে বিকাশ, রকেট, নগদ, ব্যাংকিং বা কার্ডে দিন; Submit করলে প্রাপ্তিস্বীকারপত্র ও ট্যাক্স সার্টিফিকেট পাবেন।","nbr_faq"],
+      ["ভুল ধরা পড়লে জমার ১৮০ দিনের মধ্যে একবার অনলাইনে সংশোধিত রিটার্ন দেওয়া যায়।","nbr_faq"]];
+    const docs = [
+      "TIN (নম্বর শুধু e-Return পোর্টালে নিজে লিখবেন, Sheba AI-কে নয়)",
+      "আপনার নিজের NID দিয়ে নিবন্ধিত মোবাইল নম্বর (*১৬০০১# ডায়াল করে মিলিয়ে নিন)",
+      "আয়ের তথ্য: বেতন, ভাড়া, কৃষি, ব্যবসা, সঞ্চয়পত্র বা অন্য উৎস অনুযায়ী",
+      "উৎসে কাটা কর ও আগাম পরিশোধিত করের চালান বা সার্টিফিকেটের নম্বর ও তারিখ",
+      "সম্পদ, দায় ও পারিবারিক বার্ষিক ব্যয়ের তথ্য",
+      "রেয়াতযোগ্য বিনিয়োগের তথ্য (জীবন বিমা, DPS, সঞ্চয়পত্র ইত্যাদি)"
+    ].concat(needTin?["NID এবং ই-মেইল ঠিকানা (e-TIN নিবন্ধনের জন্য)"]:[]).concat(abroad?["পাসপোর্ট ও NID নম্বর, ই-মেইল (শুধু NBR-এর ঠিকানায় পাঠানোর জন্য)"]:[]);
+    return {
+      summary: abroad ? `${where} থেকে ২০২৬-২৭ কর বছরের রিটার্ন অনলাইনে দেওয়া বাধ্যতামূলক নয়, তবে ই-মেইলে নিবন্ধন করে e-Return-এ দেওয়া যায়।`
+        : needTin ? "আগে অনলাইনে নিজে e-TIN নিন, তারপর etaxnbr.gov.bd-তে নিবন্ধন করে রিটার্ন দিন। ২০২৬-২৭ কর বছরে সাধারণ করদাতার রিটার্ন অনলাইনেই দিতে হয়।"
+        : "২০২৬-২৭ কর বছরে সাধারণ করদাতার রিটার্ন অনলাইনে (etaxnbr.gov.bd) দিতে হয়। ঘরে বসে নিজেই দেওয়া যায়।",
+      steps, docs,
+      docsNote:"পোর্টালে কোনো ডকুমেন্ট আপলোড করতে হয় না। ৬৫ বছর বা বেশি বয়সী ও প্রতিবন্ধী করদাতার জন্য অনলাইন বাধ্যতামূলক নয়। TIN, NID বা পাসপোর্ট নম্বর শুধু NBR-এর পোর্টালে নিজে লিখবেন।",
+      feeLabel:"শেষ তারিখ",
+      fee: st.state==="open"
+        ? {v:"শেষ তারিখ "+bnDateIso(st.freeEnd), k: st.daysToFreeEnd>=0 ? `অতিরিক্ত কর ছাড়া জমার শেষ দিন · আর ${bn(st.daysToFreeEnd)} দিন` : "অতিরিক্ত কর ছাড়া জমার সময় শেষ"}
+        : {v:"নতুন কর বছরের নিয়ম দেখুন", k:"এখানের তথ্য ২০২৬-২৭ কর বছরের"},
+      time:"অনলাইনে জমা দিলেই প্রাপ্তিস্বীকারপত্র ও ট্যাক্স সার্টিফিকেট পাওয়া যায়",
+      help:"NBR কল সেন্টার ০৯৬৪৩ ৭১৭১৭১ · ছুটির দিন বাদে ৯টা–৫টা",
+      tax:{st,est,cat,needTin,abroad},
+      src:["nbr_faq","ds_fin26","pwc_fa26","bdadv"].concat(needTin?["unb_etin"]:[]).concat(abroad?["nbr_press"]:[]).concat(est&&est.tax===0?["dt_ereturn"]:[]),
+      form:{title:"আয়কর · রিটার্নের প্রস্তুতি",rows:[
+        ["সেবা", needTin?"নতুন TIN, তারপর আয়কর রিটার্ন":"আয়কর রিটার্ন"],
+        ["আপনি আছেন",s.loc?where:null],
+        ["TIN আছে?", s.hasTin==null?null:s.hasTin?"হ্যাঁ":"না, নতুন লাগবে"],
+        ["প্রথমবার রিটার্ন?", s.firstTaxReturn==null?null:s.firstTaxReturn?"হ্যাঁ":"না"],
+        ["আয়ের ধরন", s.incomeBasis==="taxable"?"করযোগ্য আয়":s.incomeBasis==="gross"?"মোট/গ্রস আয়":"জানা নেই"],
+        ["বিশেষ করদাতা শ্রেণি", s.taxGroupUnknown?"অন্যান্য / অনিশ্চিত":s.taxCat||null],
+        ["কর বছর","২০২৬-২৭ (আয়বছর ১ জুলাই ২০২৫–৩০ জুন ২০২৬)"],
+        ["রিটার্ন দেওয়ার ধরন", abroad?"ঐচ্ছিক অনলাইন (ই-মেইলে নিবন্ধন)":"অনলাইন e-Return"],
+        ["বার্ষিক করযোগ্য আয় (আপনি বলেছেন)", est?taka(est.income):null],
+        ["রেয়াত (আপনার দেওয়া অঙ্ক)", s.taxRebateUnknown?"জানা নেই":s.taxRebate==null?null:taka(s.taxRebate)],
+        ["আগে কাটা/দেওয়া কর", s.taxPaidUnknown?"জানা নেই":s.taxPaid==null?null:taka(s.taxPaid)],
+        ["আনুমানিক বাকি কর", est?taka(est.payable):null]]}
     };
   }
 }
@@ -576,19 +734,62 @@ let LAST_HITS = [];
 function caseText(p,s,withDraft){
   const where = s.loc==="abroad" ? (s.country||"বিদেশে") : s.loc==="bd" ? "বাংলাদেশে" : "";
   const L = [`Sheba AI · ${SVC[s.svc].name}${where?` (${where})`:""}`, "",
-    `সরকারি ফি: ${p.fee.v}${p.fee.k?` (${p.fee.k})`:""}`, `সময়: ${p.time}`, "",
+    `${p.feeLabel||"সরকারি ফি"}: ${p.fee.v}${p.fee.k?` (${p.fee.k})`:""}`, `সময়: ${p.time}`, "",
     "ধাপ:", ...p.steps.map((x,i)=>`${bn(i+1)}. ${stepText(x)}`), "",
     "কাগজপত্র:", ...p.docs.map(d=>`- ${d}`)];
   if(withDraft) L.push("", p.form.title+(s.confirmed?" (যাচাই করা)":""), ...p.form.rows.filter(r=>r[1]!=null).map(([k,v])=>`${k}: ${v.pending?v.t:v}`));
   L.push("", `আবেদন: ${SVC[s.svc].portal}`, `তথ্য যাচাই: ${VERIFIED}। নিয়ম ও ফি বদলাতে পারে, আবেদনের আগে অফিসিয়াল পোর্টালে মিলিয়ে নিন। NID বা পাসপোর্ট নম্বর কাউকে পাঠাবেন না।`);
   return L.join("\n");
 }
+function taxCards(p,s){
+  const t=p.tax, st=t.st, W=TAX.windows;
+  const effect = w => w.kind==="rebate" ? `৫% রেয়াত (সর্বোচ্চ ${taka(w.cap)})` : w.kind==="none" ? "কোনো রেয়াত বা অতিরিক্ত কর নেই" : `অতিরিক্ত কর ${bn(w.pct)}% (সর্বনিম্ন ${taka(w.min)})`;
+  const rows = W.map(w=>{ const hit = st.state==="open" && st.win===w ? ' class="hit"' : ""; return `<tr><td${hit}>${bnDateIso(w.from)} – ${bnDateIso(w.to)}</td><td${hit}>${effect(w)}</td></tr>`; }).join("");
+  const limit = TAX.threshold[t.cat];
+  const slabs = "এর পরে প্রথম ৩ লাখে ১০%, পরের ৪ লাখে ১৫%, পরের ৫ লাখে ২০%, পরের ২০ লাখে ২৫%, বাকিটায় ৩০%। আয় সীমার বেশি হলে ন্যূনতম কর "+taka(TAX.min_tax)+" (প্রথমবার করদাতার "+taka(TAX.min_tax_first)+").";
+  let cost;
+  if(t.est){
+    const e=t.est;
+    cost = `<div class="fee"><span class="v">${taka(e.payable)}</span><span class="k">সম্ভাব্য বাকি কর · মূল কর ${taka(e.baseTax)} · মোট কর রেয়াত ${taka(e.personalRebate+e.filingRebate)} · আগে দেওয়া কর ${taka(e.taxPaid)}</span></div>${e.additionalTax?`<div class="note">বর্তমান সময়ের অতিরিক্ত কর অন্তর্ভুক্ত: ${taka(e.additionalTax)}।</div>`:""}`;
+    cost += `<div class="note">শুধু আপনার দেওয়া করযোগ্য আয়, অনুমোদিত রেয়াত ও আগে দেওয়া করের অঙ্ক ব্যবহার করা হয়েছে। বেতন-ছাড়/অব্যাহতি, রেয়াতের যোগ্যতা ও NBR-এর চূড়ান্ত হিসাব স্বাধীনভাবে যাচাই করা হয়নি। বিশেষ করদাতা শ্রেণির যোগ্যতার প্রমাণও NBR-এর নিয়মে যাচাই করুন। এটি আনুমানিক হিসাব, চূড়ান্ত payable amount নয়।</div>`;
+  } else {
+    cost = s.taxGroupUnknown
+      ? `<div class="note">আপনার বিশেষ করদাতা শ্রেণি তালিকাভুক্ত নয় বা নিশ্চিত নয়। ভুল করমুক্ত সীমা ধরে হিসাব না করে NBR/e-Return বা কর বিশেষজ্ঞের মাধ্যমে শ্রেণি নিশ্চিত করুন।</div>`
+      : `<div class="fee"><span class="v">${taka(limit)}</span><span class="k">করমুক্ত আয়সীমা ${t.cat==="general"?"(সাধারণ করদাতা)":t.cat==="women_senior"?"(মহিলা ও ৬৫+ বছর)":t.cat==="disabled"?"(প্রতিবন্ধী ও তৃতীয় লিঙ্গ)":"(যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা ও জুলাই যোদ্ধা)"}</span></div>
+        <div class="note">${slabs}</div><div class="note">সঠিক অনুমানের জন্য বার্ষিক করযোগ্য আয়, প্রথমবার রিটার্ন কি না, প্রযোজ্য করদাতা শ্রেণি, কর রেয়াত ও আগে দেওয়া কর জানতে হবে. ${s.taxRebateUnknown||s.taxPaidUnknown?"রেয়াত বা আগে দেওয়া করের অঙ্ক অজানা বলেছেন, তাই বাকি করের অঙ্ক দেখাচ্ছি না।":""}</div>`;
+  }
+  const verified = SRC.nbr_faq.v;
+  return `<div class="card">
+    <div class="eyebrow">রিটার্নের শেষ তারিখ</div>
+    <div class="fee"><span class="v">${esc(p.fee.v)}</span><span class="k">${esc(p.fee.k)}</span></div>
+    ${st.state==="open"?`<div class="tbl-wrap" style="margin-top:10px"><table class="fees txt"><thead><tr><th>কখন দিলে</th><th>কী হবে</th></tr></thead><tbody>${rows}</tbody></table></div>`:""}
+    <div class="note">কর বছর ২০২৬-২৭ · ${bnDateIso(TAX.valid_until)} পর্যন্ত জমা দেওয়া যায় · তথ্য যাচাই: ${verified} · <a href="${SRC.nbr_faq.u}" target="_blank" rel="noopener">NBR প্রশ্নোত্তর</a></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">খরচ ও আনুমানিক কর</div>
+    <div class="note" style="margin-top:0">e-TIN নেওয়া ও রিটার্ন জমার জন্য আলাদা সরকারি ফির উল্লেখ কোনো সূত্রে পাইনি; দিতে হয় শুধু প্রযোজ্য আয়কর। কেউ সরকারি ফির নামে টাকা চাইলে NBR কল সেন্টারে (০৯৬৪৩ ৭১৭১৭১) যাচাই করুন।</div>
+    ${st.state==="open"?cost:`<div class="note">এই তথ্য ২০২৬-২৭ কর বছরের। নতুন বছরের হার ও তারিখ NBR পোর্টালে দেখুন।</div>`}
+  </div>`;
+}
+function taxChat(p){
+  const t=p.tax, st=t.st; let h="";
+  if(st.state!=="open") return `<p>এই তথ্য ২০২৬-২৭ কর বছরের। নতুন বছরের নিয়ম NBR-এর পোর্টালে দেখুন।</p>`;
+  const w=st.win;
+  h += w.kind==="rebate" ? `<p>এখন রেয়াতের সময়: ${bnDateIso(w.to)} পর্যন্ত জমা দিলে নীট করের ৫% ছাড় (সর্বোচ্চ ${taka(w.cap)})। অতিরিক্ত কর ছাড়া জমার শেষ দিন <b>${bnDateIso(st.freeEnd)}</b>।</p>`
+     : w.kind==="none" ? `<p><b>শেষ তারিখ ${bnDateIso(st.freeEnd)}</b> (আর ${bn(st.daysToFreeEnd)} দিন)। এর মধ্যে দিলে অতিরিক্ত কর নেই; ১ জানুয়ারি থেকে অতিরিক্ত কর লাগে।</p>`
+     : `<p>অতিরিক্ত কর ছাড়া জমার সময় শেষ। এখন নীট করের ${bn(w.pct)}% (সর্বনিম্ন ${taka(w.min)}) অতিরিক্ত কর লাগবে; ${bnDateIso(TAX.valid_until)} পর্যন্ত দেওয়া যায়।</p>`;
+  if(t.est){
+    const e=t.est;
+    h += `<p>আপনার দেওয়া তথ্য ধরে সম্ভাব্য বাকি কর <b>${taka(e.payable)}</b>। মূল slab tax ${taka(e.baseTax)}, কর রেয়াত ${taka(e.personalRebate+e.filingRebate)}, অতিরিক্ত কর ${taka(e.additionalTax)}, আগে দেওয়া কর ${taka(e.taxPaid)}। চূড়ান্ত অঙ্ক e-Return-এ যাচাই করুন।</p>`;
+  } else h += `<p>${S.taxGroupUnknown?"আপনার বিশেষ করদাতা শ্রেণি নিশ্চিত নয় বা তালিকাভুক্ত নয়, তাই সাধারণ শ্রেণি ধরে হিসাব করছি না।":S.taxRebateUnknown||S.taxPaidUnknown?"রেয়াত বা আগে কাটা/দেওয়া করের অঙ্ক আপনি জানেন না বলেছেন। ভুলভাবে ০ ধরে বাকি কর দেখানোর বদলে হিসাবটি আটকে রাখছি।":"আনুমানিক হিসাবের জন্য বার্ষিক করযোগ্য আয়, প্রথমবার রিটার্ন কি না, করদাতা শ্রেণি, অনুমোদিত রেয়াত এবং আগে কাটা/দেওয়া কর জানতে হবে।"} গ্রস বেতনকে করযোগ্য আয় ধরে হিসাব করব না।</p>${chipsHtml(["আমার বার্ষিক করযোগ্য আয় ৮ লাখ টাকা","মাসে ৫০ হাজার টাকা বেতন পাই"])}`;
+  return h;
+}
 function renderFile(p, s, hits){
   if(hits) LAST_HITS = hits; else hits = LAST_HITS;
   if(!p){
     fileEl.innerHTML = `<div class="card"><div class="eyebrow">আপনার কেস ফাইল</div><h2>এখানে আপনার কাজের পরিকল্পনা তৈরি হবে</h2>
       <p class="empty">একটা সেবার কথা লিখুন। Sheba AI ধাপ, কাগজপত্রের তালিকা, সরকারি ফি, আবেদনের খসড়া ও প্রতিটি তথ্যের সূত্র এখানে সাজিয়ে দেবে।</p>
-      <div class="chips">${["NID সংশোধন","হারানো NID","ই-পাসপোর্ট","হারানো পাসপোর্ট"].map(x=>`<span class="tag">${x}</span>`).join("")}<span class="tag" style="opacity:.6">ট্রেড লাইসেন্স · শীঘ্রই</span><span class="tag" style="opacity:.6">জমির নামজারি · শীঘ্রই</span></div></div>`;
+      <div class="chips">${["NID সংশোধন","হারানো NID","ই-পাসপোর্ট","হারানো পাসপোর্ট","আয়কর · TIN"].map(x=>`<span class="tag">${x}</span>`).join("")}<span class="tag" style="opacity:.6">ট্রেড লাইসেন্স · শীঘ্রই</span><span class="tag" style="opacity:.6">জমির নামজারি · শীঘ্রই</span></div></div>`;
     return;
   }
   const where = s.loc==="abroad" ? (s.country||"বিদেশে") : s.loc==="bd" ? "বাংলাদেশে" : "অবস্থান জানা নেই";
@@ -603,12 +804,13 @@ function renderFile(p, s, hits){
   </div>
   ${s.svc==="nid_correction"?journeyCard(s):""}
   ${s.svc==="nid_correction"&&s.doc?reviewCard(s):""}
-  <div class="card">
+  ${s.svc==="income_tax"?taxCards(p,s):""}
+  ${s.svc==="income_tax"?"":`<div class="card">
     <div class="eyebrow">সরকারি ফি</div>
     <div class="fee"><span class="v">${esc(p.fee.v)}</span><span class="k">${esc(p.fee.k)}${p.fee.link?` · <a href="${SRC[p.fee.link].u}" target="_blank" rel="noopener">ফি পেজ</a>`:""}</span></div>
     ${p.fee.table||p.highlight&&s.svc==="passport"?`<div style="margin-top:10px">${feeTable(p.highlight)}</div>`:""}
     <div class="note">সময়: ${esc(p.time)}${p.help?` · ${esc(p.help)}`:""}</div>
-  </div>
+  </div>`}
   <div class="card">
     <div class="eyebrow">ধাপ</div>
     <ol class="steps">${p.steps.map(x=>`<li>${esc(stepText(x))}${Array.isArray(x)?` <span class="cite">${srcLink(x[1],true)}</span>`:""}</li>`).join("")}</ol>
@@ -721,8 +923,18 @@ async function handle(raw, {instant=false}={}){
     if(/^\s*(ha+|hae|hya|hm+|yes|ji|জি|হ্যাঁ|হাঁ|হা|হুম)(\s|[,.!]|$)/i.test(text)) f.lostFirst=true;
     else if(/^\s*(na|nah|no|না)(\s|[,.!]|$)/i.test(text)) f.lostFirst=false;
   }
+  const yes=/^\s*(ha+|hae|hya|hm+|yes|ji|জি|হ্যাঁ|হাঁ|হা|হুম)(\s|[,.!]|$)/i.test(text);
+  const no=/^\s*(na|nah|no|না)(\s|[,.!]|$)/i.test(text);
+  if(S.lastQ===TINQ && f.hasTin==null){if(yes)f.hasTin=true;else if(no)f.hasTin=false;}
+  if(S.lastQ===FIRST_TAX_Q && f.firstTaxReturn==null){if(yes)f.firstTaxReturn=true;else if(no)f.firstTaxReturn=false;}
+  if(S.lastQ===INCOME_CONFIRM_Q){if(yes){f.incomeConfirmed=true;f.incomeNeedsConfirm=false;}else if(no && !Number.isFinite(f.income)){f.incomeConfirmed=false;f.incomeNeedsConfirm=false;f.incomeCorrectionNeeded=true;}}
+  if(S.lastQ===INCOME_BASIS_Q && f.incomeBasis==null){if(/taxable|করযোগ্য/i.test(text))f.incomeBasis="taxable";else if(/gross|মোট|salary|বেতন/i.test(text))f.incomeBasis="gross";}
+  if(S.lastQ===TAXABLE_VALUE_Q && Number.isFinite(f.income)){f.incomeBasis="taxable";f.incomeConfirmed=!f.incomeNeedsConfirm;}
+  if(S.lastQ===TAX_GROUP_Q && f.taxCat==null && no) f.taxCat="general";
+  if(S.lastQ===REBATE_Q && f.taxRebate==null && no) f.taxRebate=0;
+  if(S.lastQ===TAX_PAID_Q && f.taxPaid==null && no) f.taxPaid=0;
   S.lastQ=null;
-  for(const k of ["loc","country","field","pages","validity","delivery","kind","lostFirst"]) if(f[k]!=null) S[k]=f[k];
+  for(const k of ["loc","country","field","pages","validity","delivery","kind","lostFirst","hasTin","firstTaxReturn","income","incomeBasis","incomeNeedsConfirm","incomeConfirmed","incomeCorrectionNeeded","taxCat","taxGroupUnknown","taxRebate","taxPaid","taxRebateUnknown","taxPaidUnknown"]) if(f[k]!=null) S[k]=f[k];
 
   if(f.broker){
     const p0 = S.svc ? plan(S) : null;
@@ -735,6 +947,8 @@ async function handle(raw, {instant=false}={}){
         : `দেশে ই-পাসপোর্টের সরকারি ফি সর্বোচ্চ <b>${taka(official)}</b>, তাও সবচেয়ে দামি ৬৪ পৃষ্ঠা, ১০ বছর, সুপার এক্সপ্রেসে।`;
     } else if(S.svc.startsWith("passport")){
       line = `বিদেশ থেকে পাসপোর্টের ফি মার্কিন ডলারে, আপনার মিশনের ওয়েবসাইটে লেখা থাকে। তার বাইরে কাউকে টাকা দেওয়ার দরকার নেই।`;
+    } else if(S.svc==="income_tax"){
+      line = `e-TIN নেওয়া ও রিটার্ন জমা অনলাইনে নিজে করা যায়। আলাদা সরকারি ফির উল্লেখ সূত্রে নেই; দিতে হয় শুধু প্রযোজ্য আয়কর, তাও NBR-এর পোর্টালে সরাসরি।`;
     } else if(S.svc==="nid_correction"||S.svc==="nid_lost"){
       line = `NID-এর সরকারি ফি সংশোধনের ধরন অনুযায়ী, যা অফিসিয়াল ফি পেজে দেখা যায়, আর পরিশোধ হয় বিকাশ বা রকেটে সরাসরি।`;
     }
@@ -743,13 +957,13 @@ async function handle(raw, {instant=false}={}){
       return;
     }
     const over = asked && official && asked>official ? `<p>আপনার কাছে চাওয়া হচ্ছে ${taka(asked)}, যা সরকারি ফির চেয়ে <b>${taka(asked-official)} বেশি</b>।</p>` : asked && !official ? `<p>আপনার কাছে চাওয়া হচ্ছে ${taka(asked)}।</p>` : "";
-    addBot(`<div class="warn"><b>সাবধান: দালালকে টাকা দেবেন না।</b><p style="margin:6px 0 0">${line}</p>${over}<p style="margin:6px 0 0">ফি শুধু অফিসিয়াল মাধ্যমে দিন: ${S.svc.startsWith("nid")?"বিকাশ/রকেটে NID পেমেন্ট অপশনে":"ই-চালান বা নির্ধারিত ব্যাংকে"}, এবং রসিদ রাখুন।${S.svc.startsWith("nid")?" অভিযোগ বা তথ্যের জন্য NID হটলাইন ১০৫।":""}</p></div>${srcHtml(S.svc.startsWith("nid")?["tbs_nid","unb_broker","nid_fees"]:["ep_fees"])}`);
+    addBot(`<div class="warn"><b>সাবধান: দালালকে টাকা দেবেন না।</b><p style="margin:6px 0 0">${line}</p>${over}<p style="margin:6px 0 0">ফি শুধু অফিসিয়াল মাধ্যমে দিন: ${S.svc.startsWith("nid")?"বিকাশ/রকেটে NID পেমেন্ট অপশনে":S.svc==="income_tax"?"e-Return পোর্টালের Pay Now-এ":"ই-চালান বা নির্ধারিত ব্যাংকে"}, এবং রসিদ রাখুন।${S.svc.startsWith("nid")?" অভিযোগ বা তথ্যের জন্য NID হটলাইন ১০৫।":""}</p></div>${srcHtml(S.svc.startsWith("nid")?["tbs_nid","unb_broker","nid_fees"]:S.svc==="income_tax"?["nbr_faq"]:["ep_fees"])}`);
     if(p0) renderFile(p0,S,retrieve(S.turns.join(" "),S.svc,S.loc));
     return;
   }
 
   if(!S.svc){
-    addBot(`<p>দুঃখিত, কোন সেবার কথা বলছেন বুঝতে পারিনি। এখন এই সেবাগুলোতে সাহায্য করতে পারি:</p>${chipsHtml(["NID তে জন্ম তারিখ ভুল, কিভাবে ঠিক করব?","আমার NID কার্ড হারিয়ে গেছে","পাসপোর্ট রিনিউ করতে কী লাগে?","বিদেশে পাসপোর্ট হারিয়ে গেছে"])}`);
+    addBot(`<p>দুঃখিত, কোন সেবার কথা বলছেন বুঝতে পারিনি। এখন এই সেবাগুলোতে সাহায্য করতে পারি:</p>${chipsHtml(["NID তে জন্ম তারিখ ভুল, কিভাবে ঠিক করব?","আমার NID কার্ড হারিয়ে গেছে","পাসপোর্ট রিনিউ করতে কী লাগে?","বিদেশে পাসপোর্ট হারিয়ে গেছে","আয়কর রিটার্নের শেষ তারিখ কবে?"])}`);
     return;
   }
 
@@ -766,6 +980,48 @@ async function handle(raw, {instant=false}={}){
     renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc));
     return;
   }
+  if(S.svc==="income_tax" && S.hasTin==null && !S.asked.tin){
+    S.asked.tin=true; S.lastQ=TINQ;
+    addBot(`<p>একটা প্রশ্ন, কারণ ধাপ আলাদা: আপনার কি আগে থেকেই TIN আছে?</p>${chipsHtml(["হ্যাঁ, TIN আছে","না, নতুন TIN লাগবে"])}`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && S.incomeCorrectionNeeded){
+    addBot(`<p>ঠিক আছে। অনুগ্রহ করে সঠিক বার্ষিক আয়ের অঙ্কটি লিখুন। মাসিক অঙ্ক দিলে সেটি ×১২ করে নিশ্চিত করতে বলব।</p>`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeNeedsConfirm && !S.incomeConfirmed){
+    S.lastQ=INCOME_CONFIRM_Q; addBot(`<p>মাসিক আয়কে ১২ দিয়ে গুণ করে বার্ষিক <b>${taka(S.income)}</b> ধরেছি। এটা কি ঠিক?</p>${chipsHtml(["হ্যাঁ, ঠিক","না, সংশোধন করব"])}`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.firstTaxReturn==null && !S.asked.firstTax){
+    S.asked.firstTax=true; S.lastQ=FIRST_TAX_Q; addBot(`<p>TIN থাকা আর প্রথমবার রিটার্ন দেওয়া এক বিষয় নয়। এটা কি আপনার জীবনের প্রথম আয়কর রিটার্ন?</p>${chipsHtml(["হ্যাঁ, প্রথমবার","না, আগেও রিটার্ন দিয়েছি"])}`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeBasis==null && !S.asked.incomeBasis){
+    S.asked.incomeBasis=true; S.lastQ=INCOME_BASIS_Q; addBot(`<p>আপনার বলা বার্ষিক আয় <b>${taka(S.income)}</b> কি NBR অনুযায়ী <b>করযোগ্য আয়</b>, নাকি ছাড়ের আগের মোট/গ্রস বেতন বা আয়?</p>${chipsHtml(["এটা করযোগ্য আয়","এটা মোট/গ্রস বেতন বা আয়"])}`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeBasis==="gross"){
+    S.lastQ=TAXABLE_VALUE_Q;
+    addBot(`<p>গ্রস আয় থেকে করযোগ্য আয় নির্ভুলভাবে বের করতে বেতন-ছাড়, অব্যাহতি ও অন্যান্য প্রযোজ্য নিয়ম জানা দরকার। তাই গ্রস আয়ের ওপর সরাসরি কর হিসাব করছি না। NBR/e-Return-এ নির্ধারিত <b>করযোগ্য আয়ের অঙ্ক</b> জানা থাকলে সেটি দিন।</p>`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeBasis==="taxable" && S.taxCat==null && !S.taxGroupUnknown && !S.asked.taxCat){
+    S.asked.taxCat=true; S.lastQ=TAX_GROUP_Q; addBot(`<p>করমুক্ত সীমা ঠিক করতে আপনার ক্ষেত্রে কোন শ্রেণিটি প্রযোজ্য?</p>${chipsHtml(["সাধারণ করদাতা","মহিলা বা ৬৫ বছর বা বেশি","প্রতিবন্ধী বা তৃতীয় লিঙ্গ","যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা বা জুলাই যোদ্ধা","অন্য বিশেষ শ্রেণি / নিশ্চিত নই"])}`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeBasis==="taxable" && S.taxGroupUnknown && S.taxCat==null){
+    addBot(`<p>আপনার করদাতা শ্রেণি নিশ্চিত নয় বা তালিকাভুক্ত শ্রেণির বাইরে হতে পারে। তাই ভুল করমুক্ত সীমা ধরে হিসাব করছি না। NBR/e-Return বা কর বিশেষজ্ঞের কাছে শ্রেণি নিশ্চিত করুন। যদি সাধারণ, মহিলা/৬৫+, প্রতিবন্ধী/তৃতীয় লিঙ্গ, অথবা যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা/জুলাই যোদ্ধা শ্রেণির হন, সেটি স্পষ্ট করে লিখুন।</p>`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeBasis==="taxable" && S.taxCat!==null && S.taxRebate==null){
+    S.lastQ=REBATE_Q; addBot(`<p>আপনার জানা থাকলে অনুমোদিত/হিসাবকৃত কর রেয়াতের অঙ্ক দিন (বিনিয়োগের মোট অঙ্ক নয়)। না থাকলে ০, জানা না থাকলে “জানি না” লিখুন।</p>`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
+  if(S.svc==="income_tax" && Number.isFinite(S.income) && S.incomeBasis==="taxable" && S.taxRebate!==null && S.taxPaid==null){
+    S.lastQ=TAX_PAID_Q; addBot(`<p>বেতন থেকে কাটা TDS এবং অগ্রিম করসহ ইতিমধ্যে কত কর দিয়েছেন? না থাকলে ০, জানা না থাকলে “জানি না” লিখুন।</p>`);
+    renderFile(plan(S),S,retrieve(S.turns.join(" "),S.svc,S.loc)); return;
+  }
   if(S.svc==="nid_correction" && !S.field && !S.asked.field){
     S.asked.field=true; S.lastQ="Which NID field is wrong: date of birth, name or address?";
     addBot(`<p>কোন তথ্যটা ভুল? কাগজপত্র সেটার ওপর নির্ভর করে।</p>${chipsHtml(["জন্ম তারিখ","নামের বানান","ঠিকানা"])}`);
@@ -778,13 +1034,14 @@ async function handle(raw, {instant=false}={}){
   renderFile(p,S,hits);
   const side = window.matchMedia("(max-width:880px)").matches ? "নিচে" : "ডান পাশে";
 
-  if(API && !instant){ if(await apiAnswer(text,S,p)){ nudgeDocs(); return; } }
+  if(API && !instant){ if(await apiAnswer(text,S,p)){ if(S.svc==="income_tax") addBot(taxChat(p)); nudgeDocs(); return; } }
 
   let extra="";
   if(S.svc==="passport" && S.loc!=="abroad"){
     extra = p.fee.table ? `<p>ফি ${p.fee.v} টাকার মধ্যে। কোনটা চান বললে ঠিক অঙ্কটা বের করে দেব।</p>${chipsHtml(["৪৮ পৃষ্ঠা, ১০ বছর, রেগুলার","৪৮ পৃষ্ঠা, ৫ বছর, এক্সপ্রেস","৬৪ পৃষ্ঠা, ১০ বছর, সুপার এক্সপ্রেস"])}`
       : `<p>আপনার পছন্দে সরকারি ফি <b>${p.fee.v}</b>, ভ্যাটসহ।</p>`;
   }
+  if(S.svc==="income_tax") extra = taxChat(p);
   if(S.svc==="passport" && S.loc==="abroad" && S.delivery==="super") extra=`<p>খেয়াল করুন: সুপার এক্সপ্রেস বিদেশ থেকে পাওয়া যায় না।</p>`;
   addBot(`<p>${esc(p.summary)}</p><ol>${p.steps.slice(0,3).map(x=>`<li>${esc(stepText(x))}</li>`).join("")}</ol>${extra}<p class="note">পুরো ধাপ, কাগজপত্রের চেকলিস্ট আর আবেদনের খসড়া ${side} সাজানো আছে। ${fileLink()}</p>${srcHtml(p.src.slice(0,3))}`);
   nudgeDocs();
@@ -942,7 +1199,7 @@ if(SpeechRec){
 }
 
 function welcome(){
-  addBot(`<p>আসসালামু আলাইকুম! আমি Sheba AI। NID ও পাসপোর্টের সরকারি কাজের ধাপ, কাগজপত্র এবং ফি বুঝতে সাহায্য করি। তথ্যের সঙ্গে সূত্রও দেখাই।</p><p>বাংলা, Banglish বা English-এ আপনার সমস্যাটা লিখুন, অথবা নিচের একটি বিষয় বেছে নিন।</p><div class="welcome-guide"><b>যেভাবে ব্যবহার করবেন</b><ol><li>আপনার কাজটি বলুন—যেমন NID সংশোধন বা পাসপোর্ট নবায়ন।</li><li>প্রয়োজন হলে কোথায় আছেন বা কোন তথ্যটি ভুল, তা জানান।</li><li>চেকলিস্ট ও সূত্র দেখে পরের ধাপ নিন। আবেদন জমা দেবেন নিজেই সরকারি পোর্টালে।</li></ol></div><div class="welcome-label">কী নিয়ে সাহায্য চান?</div>${chipsHtml(["NID সংশোধন করতে চাই","আমার NID হারিয়ে গেছে","পাসপোর্ট নতুন করতে বা নবায়ন করতে চাই","বিদেশে পাসপোর্ট হারিয়েছে"])}<div class="welcome-label">NID সংশোধনের ডকুমেন্টও মিলিয়ে দেখতে পারেন</div><div class="chips"><button class="chip" type="button" data-doc="1">NID ও SSC/জন্ম সনদ মিলিয়ে দেখুন</button></div><p class="note">ডেমোতে ডকুমেন্ট যাচাইয়ের জন্য শুধু নমুনা ফাইল ব্যবহার করুন।</p>`);
+  addBot(`<p>আসসালামু আলাইকুম! আমি Sheba AI। NID, পাসপোর্ট ও আয়কর রিটার্নের সরকারি কাজের ধাপ, কাগজপত্র, ফি এবং শেষ তারিখ বুঝতে সাহায্য করি। তথ্যের সঙ্গে সূত্রও দেখাই।</p><p>বাংলা, Banglish বা English-এ আপনার সমস্যাটা লিখুন, অথবা নিচের একটি বিষয় বেছে নিন।</p><div class="welcome-guide"><b>যেভাবে ব্যবহার করবেন</b><ol><li>আপনার কাজটি বলুন—যেমন NID সংশোধন বা পাসপোর্ট নবায়ন।</li><li>প্রয়োজন হলে কোথায় আছেন বা কোন তথ্যটি ভুল, তা জানান।</li><li>চেকলিস্ট ও সূত্র দেখে পরের ধাপ নিন। আবেদন জমা দেবেন নিজেই সরকারি পোর্টালে।</li></ol></div><div class="welcome-label">কী নিয়ে সাহায্য চান?</div>${chipsHtml(["NID সংশোধন করতে চাই","আমার NID হারিয়ে গেছে","পাসপোর্ট নতুন করতে বা নবায়ন করতে চাই","বিদেশে পাসপোর্ট হারিয়েছে","আয়কর রিটার্ন ও TIN"])}<div class="welcome-label">NID সংশোধনের ডকুমেন্টও মিলিয়ে দেখতে পারেন</div><div class="chips"><button class="chip" type="button" data-doc="1">NID ও SSC/জন্ম সনদ মিলিয়ে দেখুন</button></div><p class="note">ডেমোতে ডকুমেন্ট যাচাইয়ের জন্য শুধু নমুনা ফাইল ব্যবহার করুন।</p>`);
 }
 function start(withExample){
   S = fresh(); msgs.innerHTML=""; renderFile(null);

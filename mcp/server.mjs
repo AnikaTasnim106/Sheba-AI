@@ -15,7 +15,7 @@ import { SERVICES, searchSources, getServiceGuide, compareDocuments } from "./to
 const server = new McpServer(
   { name: "sheba-ai", version: "1.0.0" },
   { instructions:
-      "Sheba AI: verified information on Bangladesh government services (NID correction, lost NID, e-passport, lost passport) " +
+      "Sheba AI: verified information on Bangladesh government services (NID correction, lost NID, e-passport, lost passport, income tax: TIN and the 2026-27 return) " +
       "and rule-based checking of NID against an SSC certificate or birth certificate. Answer only from what the tools return, " +
       "cite the source links, prefer official sources, and never ask the user for their NID number." },
 );
@@ -42,9 +42,9 @@ server.registerTool("search_sources", {
 server.registerTool("get_service_guide", {
   title: "Get service guide",
   description: "Get every verified fact Sheba AI has for one service: rules, required papers, fees, time, helpline and " +
-    "the official portal to apply on, each with its source. For passports it also returns the official fee table.",
+    "the official portal to apply on, each with its source. For passports it also returns the official fee table; for income_tax it returns the tax-free limits, slabs, minimum tax and the filing windows with today's status.",
   inputSchema: {
-    service: service.describe("nid_correction, nid_lost, passport or passport_lost"),
+    service: service.describe("nid_correction, nid_lost, passport, passport_lost or income_tax"),
     location: location.optional().describe("\"bd\" (default) or \"abroad\""),
   },
   annotations: READ_ONLY,

@@ -126,6 +126,55 @@
       "publisher": "Dhaka Tribune",
       "verified": "2026-11-14",
       "anchors": []
+    },
+    "nbr_faq": {
+      "t": "NBR · e-Return প্রশ্নোত্তর (২০২৬-২৭)",
+      "u": "https://nbr.gov.bd/uploads/news-scroller/FAQ_e-Return_-_2026.pdf",
+      "type": "official",
+      "publisher": "National Board of Revenue (NBR)",
+      "verified": "2026-12-13"
+    },
+    "nbr_press": {
+      "t": "NBR · প্রেস বিজ্ঞপ্তি: e-Return ও প্রবাসী করদাতা",
+      "u": "https://nbr.gov.bd/uploads/public-notice/Press_Release_3_million_e-Return.pdf",
+      "type": "official",
+      "publisher": "National Board of Revenue (NBR)",
+      "verified": "2026-12-13"
+    },
+    "ds_fin26": {
+      "t": "The Daily Star · অর্থ বিল পাস, করমুক্ত সীমা ৪ লাখ",
+      "u": "https://www.thedailystar.net/business/economy/news/money-whitening-provision-ends-tax-free-income-threshold-raised-4211621",
+      "type": "news",
+      "publisher": "The Daily Star",
+      "verified": "2026-12-13"
+    },
+    "pwc_fa26": {
+      "t": "PwC Bangladesh · অর্থ আইন ২০২৬: মূল পরিবর্তন",
+      "u": "https://www.pwc.com/bd/en/assets/pdfs/budget/finance-act-2026-key-amendments.pdf",
+      "type": "news",
+      "publisher": "PwC Bangladesh",
+      "verified": "2026-12-13"
+    },
+    "bdadv": {
+      "t": "BD Advocacy · আয়করের হার ও করমুক্ত সীমা ২০২৬-২৭",
+      "u": "https://bdadvocacy.com/guides/income-tax-rates-tax-free-limit-bangladesh/",
+      "type": "news",
+      "publisher": "BD Advocacy",
+      "verified": "2026-12-13"
+    },
+    "unb_etin": {
+      "t": "UNB · e-TIN অনলাইনে নেওয়ার ধাপ",
+      "u": "https://unb.com.bd/category/Bangladesh/e-tin-online-registration-process-in-bangladesh/102907",
+      "type": "news",
+      "publisher": "UNB",
+      "verified": "2026-12-13"
+    },
+    "dt_ereturn": {
+      "t": "Dhaka Tribune · অনলাইনে রিটার্ন দেওয়ার ধাপ",
+      "u": "https://www.dhakatribune.com/business/366084/how-to-submit-tax-return-online-a-step-by-step",
+      "type": "news",
+      "publisher": "Dhaka Tribune",
+      "verified": "2026-12-13"
     }
   },
   "chunks": [
@@ -157,7 +206,20 @@
     {"id": "p7", "svc": "passport", "scope": "abroad", "src": "ep_fees", "t": "মিশন থেকে আবেদনের ফি তালিকায় শুধু রেগুলার ও এক্সপ্রেস ডেলিভারি আছে; সুপার এক্সপ্রেস দেশের ভেতরের আবেদনের জন্য।"},
     {"id": "x1", "svc": "passport_lost", "scope": "all", "src": "dt_lost", "t": "পাসপোর্ট হারালে, চুরি হলে বা নষ্ট হলে অনলাইনে জানাতে হয়। প্রথমবার হলে শুধু রেগুলার পুনঃইস্যুর ফি দিতে হয়।"},
     {"id": "x2", "svc": "passport_lost", "scope": "all", "src": "ep_instr", "t": "পাসপোর্ট হারিয়ে গেলে বা চুরি হলে দ্রুত নিকটস্থ থানায় জিডি করতে হয়। নতুন আবেদনের সময় পুরোনো পাসপোর্টের ফটোকপি ও জিডির কপিসহ আবেদন জমা দিতে হয় এবং মূল জিডির কপি দেখাতে হয়।"},
-    {"id": "x3", "svc": "passport_lost", "scope": "abroad", "src": "dt_lost", "t": "বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"}
+    {"id": "x3", "svc": "passport_lost", "scope": "abroad", "src": "dt_lost", "t": "বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"},
+    {"id": "t1", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "২০২৬-২৭ কর বছরে সব সাধারণ ব্যক্তি করদাতার জন্য অনলাইনে আয়কর রিটার্ন দাখিল বাধ্যতামূলক। ৬৫ বছর বা তার বেশি বয়সী, শারীরিকভাবে অক্ষম বা বিশেষ চাহিদাসম্পন্ন, বিদেশে থাকা বাংলাদেশি করদাতা এবং মৃত করদাতার আইনগত প্রতিনিধি এই শর্তের বাইরে; তারা চাইলে অনলাইনেও দিতে পারেন।"},
+    {"id": "t2", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "রিটার্ন দিতে প্রথমে etaxnbr.gov.bd-তে e-Return সিস্টেমে নিবন্ধন করতে হয়। এর জন্য TIN এবং আপনার নিজের NID দিয়ে বায়োমেট্রিকভাবে নিবন্ধিত মোবাইল নম্বর লাগে। “I am not registered yet” চেপে TIN ও মোবাইল নম্বর দিয়ে Verify করলে ৬ ডিজিটের OTP আসে; তা দিয়ে পাসওয়ার্ড সেট করলে নিবন্ধন সম্পন্ন হয়।"},
+    {"id": "t3", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "মোবাইল নম্বরটি আপনার NID-তে নিবন্ধিত কি না *16001# ডায়াল করে NID-র শেষ ৪ ডিজিট দিয়ে যাচাই করা যায়। অনলাইনে রিটার্ন জমার সময় কোনো ডকুমেন্ট আপলোড করতে হয় না; জমা দেওয়ার সঙ্গে সঙ্গে প্রাপ্তিস্বীকারপত্র ও ট্যাক্স সার্টিফিকেট পাওয়া যায়।"},
+    {"id": "t4", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "অনলাইন রিটার্ন সাতটি ধাপে জমা দিতে হয়: Assessment, Income, Rebate, Expenditure, Asset & liabilities, Tax & payment এবং Return view। প্রযোজ্য কর e-Return-এর Pay Now থেকে বিকাশ, রকেট, নগদ, ইন্টারনেট ব্যাংকিং বা কার্ডে দেওয়া যায়।"},
+    {"id": "t5", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "আয়কর রিটার্ন জমার শেষ তারিখ ও অতিরিক্ত কর: ২০২৬-২৭ কর বছরে সাধারণ ব্যক্তি করদাতা ৩০ জুন ২০২৭ পর্যন্ত রিটার্ন দিতে পারেন, তবে কখন দিচ্ছেন তার ওপর কর বদলায়। ১ জুলাই–৩০ সেপ্টেম্বর: নীট প্রদেয় করের ৫% রেয়াত (সর্বোচ্চ ২৫,০০০ টাকা)। ১ অক্টোবর–৩১ ডিসেম্বর: কোনো রেয়াত বা অতিরিক্ত কর নেই। ১ জানুয়ারি–৩১ মার্চ: নীট করের ২% অতিরিক্ত কর (সর্বনিম্ন ৩,০০০ টাকা)। ১ এপ্রিল–৩০ জুন: ৫% অতিরিক্ত কর (সর্বনিম্ন ৫,০০০ টাকা)।"},
+    {"id": "t6", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "অনলাইনে জমা দেওয়া রিটার্নে ভুল থাকলে জমার ১৮০ দিনের মধ্যে অনলাইনে সংশোধিত রিটার্ন দিতে হয়, এবং সংশোধিত রিটার্ন একবারই দেওয়া যায়। e-Return নিয়ে সমস্যায় NBR কল সেন্টার ০৯৬৪৩ ৭১৭১৭১ (ছুটির দিন বাদে সকাল ৯টা থেকে বিকাল ৫টা)।"},
+    {"id": "t7", "svc": "income_tax", "scope": "all", "src": "nbr_faq", "t": "e-Return সিস্টেমে নিবন্ধন সংক্রান্ত সমস্যায় অনলাইনে রিটার্ন দিতে না পারলে যৌক্তিক কারণ দেখিয়ে সংশ্লিষ্ট উপ কর কমিশনারের কাছে আবেদন করতে হয়। অতিরিক্ত বা যুগ্ম কর কমিশনার অনুমোদন দিলে কাগজে (পেপার) রিটার্ন দেওয়া যায়।"},
+    {"id": "t8", "svc": "income_tax", "scope": "abroad", "src": "nbr_press", "t": "বিদেশে থাকা বাংলাদেশি করদাতার জন্য অনলাইনে রিটার্ন দেওয়া বাধ্যতামূলক নয়। তবে পাসপোর্ট নম্বর, NID নম্বর, ই-মেইল ঠিকানা ইত্যাদি তথ্য ereturn@etaxnbr.gov.bd ঠিকানায় ই-মেইলে জানালে আবেদনকারীর ই-মেইলে OTP ও নিবন্ধনের লিংক পাঠানো হয়, যা দিয়ে প্রবাসী করদাতাও e-Return-এ নিবন্ধন করে অনলাইনে রিটার্ন দিতে পারেন।"},
+    {"id": "t9", "svc": "income_tax", "scope": "all", "src": "unb_etin", "t": "নতুন TIN (e-TIN) NBR-এর অনলাইন TIN নিবন্ধন সেবা থেকে ঘরে বসে নেওয়া যায়: ইউজার আইডি, পাসওয়ার্ড, সিকিউরিটি প্রশ্ন, মোবাইল নম্বর ও ই-মেইল দিয়ে অ্যাকাউন্ট খুলে মোবাইলে আসা কোড দিয়ে সক্রিয় করে “TIN registration” থেকে আবেদন করতে হয়।"},
+    {"id": "t10", "svc": "income_tax", "scope": "all", "src": "dt_ereturn", "t": "TIN থাকলে আয় করযোগ্য সীমার নিচে হলেও প্রতি বছর রিটার্ন দিতে হয়; একে শূন্য রিটার্ন (zero return) বলা হয়।"},
+    {"id": "t11", "svc": "income_tax", "scope": "all", "src": "ds_fin26", "t": "অর্থ আইন ২০২৬ অনুযায়ী সাধারণ করদাতার করমুক্ত আয়সীমা ২০২৬-২৭ ও ২০২৭-২৮ কর বছরে ৪ লাখ টাকা, ২০২৮-২৯ ও ২০২৯-৩০-এ ৪ লাখ ৫০ হাজার এবং ২০৩০-৩১-এ ৫ লাখ টাকা।"},
+    {"id": "t12", "svc": "income_tax", "scope": "all", "src": "pwc_fa26", "t": "করমুক্ত সীমার পর আয়ের প্রথম ৩ লাখ টাকায় ১০%, পরের ৪ লাখে ১৫%, পরের ৫ লাখে ২০%, পরের ২০ লাখে ২৫% এবং বাকি আয়ে ৩০% আয়কর।"},
+    {"id": "t13", "svc": "income_tax", "scope": "all", "src": "bdadv", "t": "আয় করমুক্ত সীমার বেশি হলে ন্যূনতম কর সারা দেশে ৫,০০০ টাকা; প্রথমবার করদাতার জন্য ১,০০০ টাকা। মহিলা ও ৬৫ বছর বা বেশি বয়সীদের করমুক্ত সীমা ৪,৫০,০০০, প্রতিবন্ধী ও তৃতীয় লিঙ্গের করদাতার ৫,২৫,০০০, যুদ্ধাহত গেজেটভুক্ত মুক্তিযোদ্ধা ও জুলাই যোদ্ধার ৫,৫০,০০০ টাকা।"}
   ],
   "passport_fees_bdt_incl_vat": {
     "48": {"5": {"regular": 4025, "express": 6325, "super": 8625}, "10": {"regular": 5750, "express": 8050, "super": 10350}},
@@ -166,5 +228,19 @@
   "passport_fees_usd_mission": {
     "general": {"48": {"5": {"regular": 100, "express": 150}, "10": {"regular": 125, "express": 175}}, "64": {"5": {"regular": 150, "express": 200}, "10": {"regular": 175, "express": 225}}},
     "labour_student": {"48": {"5": {"regular": 30, "express": 45}, "10": {"regular": 50, "express": 75}}, "64": {"5": {"regular": 150, "express": 200}, "10": {"regular": 175, "express": 225}}}
+  },
+  "income_tax_2026_27": {
+    "note": "Individual income tax, tax year 2026-27 (income year 1 Jul 2025 - 30 Jun 2026). Filing windows: NBR e-Return FAQ. Threshold, slabs, minimum tax: Finance Act 2026 reporting. Review every July; the app stops quoting this block after valid_until.",
+    "valid_until": "2027-06-30",
+    "threshold": {"general": 400000, "women_senior": 450000, "disabled": 525000, "fighter": 550000},
+    "slabs": [[300000, 10], [400000, 15], [500000, 20], [2000000, 25], [null, 30]],
+    "min_tax": 5000,
+    "min_tax_first": 1000,
+    "windows": [
+      {"from": "2026-07-01", "to": "2026-09-30", "kind": "rebate", "pct": 5, "cap": 25000},
+      {"from": "2026-10-01", "to": "2026-12-31", "kind": "none"},
+      {"from": "2027-01-01", "to": "2027-03-31", "kind": "extra", "pct": 2, "min": 3000},
+      {"from": "2027-04-01", "to": "2027-06-30", "kind": "extra", "pct": 5, "min": 5000}
+    ]
   }
 }

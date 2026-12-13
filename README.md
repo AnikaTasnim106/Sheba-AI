@@ -26,15 +26,16 @@ The case file can be printed or saved as PDF to take to the office, or sent on W
 | Extraction and mismatch accuracy, false positives and false negatives | [EVALUATION.md](EVALUATION.md): 40 synthetic NID + SSC pairs with known mismatches and three photo-quality tiers, run through the live production endpoint. Latest run (12 Dec 2026, current code): 96.7% of fields read exactly right, 28 of 28 real mismatches found, none missed, 1 false alarm. The same 40 pairs as damaged photos: none missed (25 flagged, 3 sent to the citizen to check), 3 false alarms. Earlier runs exposed two failure modes (foreign letters inside Bangla names; copying a value from the other document). Both were addressed and re-measured: missed mismatches went to 0, while false alarms on damaged photos rose (see EVALUATION.md). Raw outputs are in `eval/results/`. |
 | Behaviour on damaged photos (blur, glare, tilt, dim room, heavy compression) | [EVALUATION.md](EVALUATION.md), damaged-photo run: the same 40 pairs, results per kind of damage, what went wrong and the fix (each photo now read in its own request) |
 | Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
+| Income tax estimate, filing window by date, extra tax (hand-computed expected values) | `node eval/test-tax.mjs` (28 checks) |
 | Sheba AI never stores or logs photos, and never returns ID or roll numbers (Google's own handling is described in PRIVACY.md) | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
 | Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs`, run every Monday by GitHub Actions. Some Bangladeshi government sites (epassport.gov.bd, nidw.gov.bd) block foreign servers; the report lists them as "blocked" and they are checked by running the same script from Bangladesh. |
-| Other assistants can reuse the verified sources and rules | `mcp/`: an MCP server with 3 read-only tools, tested end to end over the protocol by `cd mcp && node test.mjs` (22 checks) |
+| Other assistants can reuse the verified sources and rules | `mcp/`: an MCP server with 3 read-only tools, tested end to end over the protocol by `cd mcp && node test.mjs` (25 checks) |
 
 All checks except the live evaluation run on every push (`.github/workflows/checks.yml`) and need no API key.
 
 ## Knowledge base
 
-29 passages from 15 sources; 6 are official government pages (e-passport portal fees and instructions, NID Wing portal and fee calculator, NID Wing duplicate card page, the Dubai consulate), and 15 of the 29 passages cite one of them. News reports are kept only where no official page states the fact (for example the 45-day settlement directive), and are labelled as news in the app.
+42 passages from 22 sources; 8 are official government pages (e-passport portal fees and instructions, NID Wing portal and fee calculator, NID Wing duplicate card page, the Dubai consulate, and two NBR documents for income tax: the e-Return FAQ and a press release on expatriate taxpayers), and 23 of the 42 passages cite one of them. News reports are kept only where no official page states the fact (for example the 45-day settlement directive), and are labelled as news in the app.
 
 `kb/knowledge-base.json` is the single source of truth. After editing it:
 
@@ -89,7 +90,9 @@ The server tries several Gemini models in order and remembers the first that ans
 
 - The demo runs on the Gemini free tier, so **only synthetic sample documents** may be uploaded. A paid, billing-linked project is a launch requirement (see PRIVACY.md).
 - The evaluation uses rendered synthetic documents, not phone photos of real cards. Its numbers are an upper bound.
-- Services covered: NID correction (full journey), lost NID, e-passport (new or renewal, in Bangladesh or abroad), lost passport. NRB guidance is general; mission-specific steps are not yet verified.
+- Services covered: NID correction (full journey), lost NID, e-passport (new or renewal, in Bangladesh or abroad), lost passport, individual income tax (e-TIN, e-Return, deadline, estimated tax). NRB guidance is general; mission-specific steps are not yet verified.
+- Income tax covers tax year 2026-27 only (income year 1 July 2025 to 30 June 2026). The filing windows come from NBR's own e-Return FAQ. The tax-free limits, slabs and minimum tax come from Finance Act 2026 reporting (Daily Star, PwC, BD Advocacy), not from an NBR page, and are labelled as news in the app. The tax amount is an estimate on the taxable income the citizen states. Salary exemptions and investment-rebate eligibility are not calculated; a rebate and tax already paid (TDS, advance tax) are taken as the amounts the citizen enters, and an unknown amount stops the estimate. The e-Return system gives the final figure. The deadline and the day count are computed from today's date in Bangladesh; after 30 June 2027 the app stops quoting these figures until `income_tax_2026_27` in `kb/knowledge-base.json` is reviewed for the next year (do this every July).
+- Sheba AI does not call the NBR portal live. Dates and rates are a verified snapshot, and the weekly source check flags when an NBR page changes.
 - Sheba AI is for Bangladeshi citizens, at home or abroad. It assumes the NID or passport asked about is Bangladeshi and does not ask for nationality.
 - Lost passport: the assistant asks whether it is the first time, because the fee depends on it. For a repeat loss no verified source states the fee, so it says so and points to the official portal instead of guessing.
 - Voice input works only in browsers with built-in speech recognition (Chrome, Edge). Its accuracy has not been measured; the recognised text is shown as the citizen's message, so a mis-heard word can be corrected in the next message.

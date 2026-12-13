@@ -10,7 +10,7 @@ const kb = JSON.parse(fs.readFileSync(path.join(root, "kb/knowledge-base.json"),
 
 // ---------- schema validation ----------
 const errors = [];
-const SVCS = new Set(["nid_correction", "nid_lost", "passport", "passport_lost"]);
+const SVCS = new Set(["nid_correction", "nid_lost", "passport", "passport_lost", "income_tax"]);
 const SCOPES = new Set(["all", "bd", "abroad"]);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 if (!ISO.test(kb.verified)) errors.push("verified: not YYYY-MM-DD");
@@ -33,6 +33,22 @@ const used = new Set(kb.chunks.map(c => c.src));
 for (const id of Object.keys(kb.sources)) if (!used.has(id)) errors.push(`source ${id}: not used by any chunk`);
 for (const p of ["48", "64"]) for (const v of ["5", "10"]) for (const d of ["regular", "express", "super"])
   if (!Number.isInteger(kb.passport_fees_bdt_incl_vat?.[p]?.[v]?.[d])) errors.push(`fee ${p}/${v}/${d} missing`);
+const tax = kb.income_tax_2026_27;
+if (!tax) errors.push("income_tax_2026_27 block missing");
+else {
+  if (!ISO.test(tax.valid_until || "")) errors.push("income_tax_2026_27.valid_until: not YYYY-MM-DD");
+  for (const k of ["general", "women_senior", "disabled", "fighter"]) if (!Number.isInteger(tax.threshold?.[k])) errors.push(`income_tax_2026_27.threshold.${k} missing`);
+  if (!Array.isArray(tax.slabs) || !tax.slabs.length || tax.slabs.at(-1)[0] !== null || tax.slabs.slice(0, -1).some(b => !Number.isInteger(b[0]))) errors.push("income_tax_2026_27.slabs: list of [band, percent], the last band must be null");
+  if (!Number.isInteger(tax.min_tax) || !Number.isInteger(tax.min_tax_first)) errors.push("income_tax_2026_27: min_tax and min_tax_first must be integers");
+  const w = tax.windows || [];
+  if (w.length < 2) errors.push("income_tax_2026_27.windows missing");
+  w.forEach((x, i) => {
+    if (!ISO.test(x.from || "") || !ISO.test(x.to || "") || x.from > x.to) errors.push(`income_tax_2026_27.windows[${i}]: bad dates`);
+    if (!["rebate", "none", "extra"].includes(x.kind)) errors.push(`income_tax_2026_27.windows[${i}]: kind must be rebate|none|extra`);
+    if (i && w[i - 1].to >= x.from) errors.push(`income_tax_2026_27.windows[${i}]: windows overlap or are out of order`);
+  });
+  if (w.length && !w.some(x => x.kind === "none")) errors.push("income_tax_2026_27.windows: needs one kind \"none\" (the last extra-tax-free window)");
+}
 if (errors.length) { console.error("Knowledge base is invalid:\n- " + errors.join("\n- ")); process.exit(1); }
 
 // ---------- generate the shared block ----------
@@ -50,6 +66,7 @@ const lines = [
   `];`,
   `const FEES = ${JSON.stringify(kb.passport_fees_bdt_incl_vat)}; // BDT incl. 15% VAT, inside Bangladesh (official e-passport portal)`,
   `const FEES_USD = ${JSON.stringify(kb.passport_fees_usd_mission)}; // USD, applications through Bangladesh missions`,
+  `const TAX = ${JSON.stringify(kb.income_tax_2026_27)}; // individual income tax, tax year 2026-27 (NBR e-Return FAQ + Finance Act 2026 reporting)`,
 ];
 const BEGIN = "/* KB:BEGIN generated from kb/knowledge-base.json by scripts/sync-kb.mjs, do not edit by hand */";
 const END = "/* KB:END */";

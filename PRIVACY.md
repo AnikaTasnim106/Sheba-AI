@@ -11,6 +11,7 @@ The public demo runs on the **Gemini API free tier**. Google's terms let it use 
 | Data | Where it exists | How long | Stored by us? |
 | --- | --- | --- | --- |
 | Chat messages | Browser memory; sent to our function and to Gemini for one reply | Until the tab is closed or reset | No |
+| An income figure typed in chat (income tax estimate) | Browser memory; sent in the message like any other chat text | Until the tab is closed or reset | No |
 | ID-like numbers typed in chat (10–17 digits) | Replaced with ••••• in the browser **before** sending | Never leave the device | No |
 | Document photos | Browser memory → our Vercel function's memory → Gemini | Our side: the length of one request (a few seconds; median 1–6 s, 95% under about 16 s in the evaluation runs) | No |
 | Fields read from the photos (names, date of birth) | Sent back to the browser, shown in the case file | Until the tab is closed | No |
