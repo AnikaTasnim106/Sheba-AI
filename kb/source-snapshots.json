@@ -58,5 +58,35 @@
   "length": 12165,
   "checked": "2026-12-07",
   "how": "fetch"
+ },
+ "nbr_faq": {
+  "hash": "8b65038d95f72cd4",
+  "length": 166261,
+  "checked": "2026-12-14",
+  "how": "fetch"
+ },
+ "nbr_press": {
+  "hash": "35405982593a6f68",
+  "length": 25327,
+  "checked": "2026-12-14",
+  "how": "fetch"
+ },
+ "ds_fin26": {
+  "hash": "a50e2f90ddedb4ad",
+  "length": 8778,
+  "checked": "2026-12-14",
+  "how": "fetch"
+ },
+ "bdadv": {
+  "hash": "e6e964b3e16104ff",
+  "length": 16163,
+  "checked": "2026-12-14",
+  "how": "fetch"
+ },
+ "unb_etin": {
+  "hash": "c1e3a5719ccd863a",
+  "length": 9628,
+  "checked": "2026-12-14",
+  "how": "fetch"
  }
 }
