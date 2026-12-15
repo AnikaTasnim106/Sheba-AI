@@ -81,7 +81,9 @@ for (const [id, src] of Object.entries(kb.sources)) {
   else if (!text || text.length < 200) state = "unreachable";
   else if (anchorsMissing.length) state = "fact missing";
   else if (!prev) state = INIT ? "baseline recorded" : "no baseline";
-  else if (prev.hash !== hash) state = "changed";
+  // News pages carry "latest news" lists and ads that change daily, so a changed news page is listed, not failed;
+  // its key facts are still checked through anchors. Official pages fail the run when they change.
+  else if (prev.hash !== hash) state = src.type === "official" ? "changed" : "news page changed";
   else state = "unchanged";
   rows.push({ id, src, state, how, status, hash, anchorsMissing, age, len: text.length });
   console.log(`${state.padEnd(14)} ${id.padEnd(12)} ${how.padEnd(7)} ${String(status).padEnd(4)} ${src.u}`);
@@ -93,6 +95,7 @@ if ((UPDATE || INIT) && Object.keys(snaps).length) { fs.writeFileSync(snapFile, 
 const needsHuman = rows.filter(r => !["unchanged", "no baseline", "baseline recorded"].includes(r.state) || r.age > STALE_DAYS);
 const ACTION = {
   "changed": "Page text changed since the baseline. Re-read it, update the passages that cite it, set its `verified` date, then run with --update.",
+  "news page changed": "A news page changed, usually only its lists of other stories. Re-read it if its passage matters for the demo; no failure is raised for this.",
   "fact missing": "A key fact (anchor) is no longer on the page. The fee, rule or wording may have changed: check before the next demo.",
   "unreachable": "Page did not load. Retry later; if it stays down, find a replacement source.",
   "blocked": "The site refused this checker (HTTP 403/429/5xx). Some Bangladeshi government sites block foreign cloud servers such as GitHub's runners. Run `node scripts/check-sources.mjs` from a computer in Bangladesh to check these pages.",

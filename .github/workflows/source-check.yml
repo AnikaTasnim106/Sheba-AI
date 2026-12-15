@@ -1,5 +1,6 @@
-# Every Monday: re-check every knowledge-base source page. If a page changed or a key fact disappeared, the run
-# fails, GitHub emails the repo owner, and the report shows which passages to re-verify.
+# Every Monday: re-check every knowledge-base source page. If an official page changed or a key fact disappeared,
+# the run fails, GitHub emails the repo owner, and the report shows which passages to re-verify. News pages change
+# their story lists every day, so a changed news page is listed in the report without failing the run.
 # Some Bangladeshi government sites block foreign servers like GitHub's; the report lists them as "blocked",
 # and they are checked by running the same script from a computer in Bangladesh.
 name: source-check
