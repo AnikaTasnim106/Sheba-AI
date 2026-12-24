@@ -116,6 +116,32 @@ button{font:inherit;color:inherit}
   .print-only{display:block!important}
 }
 .print-only{display:none}
+/* portal form guide */
+.fg-bar{height:6px;background:var(--seal-soft);border-radius:3px;margin-top:10px;overflow:hidden}
+.fg-bar i{display:block;height:100%;background:var(--seal);border-radius:3px;transition:width .3s}
+.fg-ask{margin-top:12px;padding:12px 14px;border:1px solid var(--seal);border-radius:10px;background:var(--seal-soft)}
+.fg-q{font-weight:600}
+.fg-n{display:inline-block;font:600 .75rem var(--f-display);color:var(--seal);border:1px solid var(--seal);border-radius:999px;padding:0 8px;margin-right:4px}
+.fg-ask input{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--sheet);color:var(--ink)}
+.fg-ask .row{margin-top:10px}
+.fg-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip.on{background:var(--seal);color:#fff}
+.fg-done{margin-top:12px;padding:10px 13px;border:1px solid var(--seal);border-radius:10px;background:var(--seal-soft)}
+.fg-sec{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.fg-h{font:600 .85rem var(--f-display);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.fg-h span{color:var(--muted);font-weight:500}
+.fg dl{margin:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px 12px}
+.fg dt{color:var(--muted);font-size:.86rem}
+.fg dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.fg dd.miss{color:var(--stamp);font-weight:400}
+.fg dd.lock{color:var(--muted);font-weight:400;font-size:.86rem}
+.fg-src{display:inline-block;font-size:.72rem;font-weight:400;color:var(--muted);margin-left:6px}
+.fg-act{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.fg-act button,.linkish{border:0;background:none;color:var(--seal);font:inherit;font-size:.78rem;padding:0 2px;cursor:pointer;text-decoration:underline}
+.scans li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.scans .done .fg-act,.scans .done .fg-act *{text-decoration:none}
+.cal-row{margin-top:10px}
+@media print{.fg-ask,.fg-act,.fg-bar{display:none!important}}
 .ic svg{width:20px;height:20px}
 .privacy{font-size:.78rem;color:var(--muted);padding:0 14px 12px}
 
@@ -261,7 +287,9 @@ const SRC = {
   pwc_fa26:{"t":"PwC Bangladesh · অর্থ আইন ২০২৬: মূল পরিবর্তন","u":"https://www.pwc.com/bd/en/assets/pdfs/budget/finance-act-2026-key-amendments.pdf","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
   bdadv:{"t":"BD Advocacy · আয়করের হার ও করমুক্ত সীমা ২০২৬-২৭","u":"https://bdadvocacy.com/guides/income-tax-rates-tax-free-limit-bangladesh/","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
   unb_etin:{"t":"UNB · e-TIN অনলাইনে নেওয়ার ধাপ","u":"https://unb.com.bd/category/Bangladesh/e-tin-online-registration-process-in-bangladesh/102907","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
-  dt_ereturn:{"t":"Dhaka Tribune · অনলাইনে রিটার্ন দেওয়ার ধাপ","u":"https://www.dhakatribune.com/business/366084/how-to-submit-tax-return-online-a-step-by-step","type":"news","v":"১৩ ডিসেম্বর ২০২৬"}
+  dt_ereturn:{"t":"Dhaka Tribune · অনলাইনে রিটার্ন দেওয়ার ধাপ","u":"https://www.dhakatribune.com/business/366084/how-to-submit-tax-return-online-a-step-by-step","type":"news","v":"১৩ ডিসেম্বর ২০২৬"},
+  bhc_guide:{"t":"বাংলাদেশ হাইকমিশন লন্ডন · ই-পাসপোর্ট ফর্ম পূরণের ধাপ","u":"https://bhclondon.org.uk/uploads/file/2024/05/76c1f75fefe25869d92f20d43bdf7429.pdf","type":"official","v":"২৪ ডিসেম্বর ২০২৬"},
+  unb_renew:{"t":"UNB · প্রবাসীদের পাসপোর্ট নবায়নের ধাপ","u":"https://unb.com.bd/category/Bangladesh/bangladeshi-passport-renewal-process-for-expatriates-living-abroad/108855","type":"news","v":"২৪ ডিসেম্বর ২০২৬"}
 };
 const KB = [
   {"id":"n1","svc":"nid_correction","scope":"all","src":"nid_portal","t":"যাদের জাতীয় পরিচয়পত্র আছে তারা NID Wing-এর অনলাইন পোর্টাল services.nidw.gov.bd-তে সংশোধন বা ডুপ্লিকেট কপির আবেদন করতে পারেন।"},
@@ -290,6 +318,8 @@ const KB = [
   {"id":"p5","svc":"passport","scope":"all","src":"ep_instr","t":"৬ বছরের কম বয়সী আবেদনকারীর জন্য ল্যাবে প্রিন্ট করা ধূসর ব্যাকগ্রাউন্ডের ৩আর (3R) সাইজের ছবি জমা দিতে হয়।"},
   {"id":"p6","svc":"passport","scope":"abroad","src":"ep_fees","t":"বিদেশের বাংলাদেশ মিশন থেকে সাধারণ আবেদনকারীর ফি: ৪৮ পৃষ্ঠা ৫ বছর রেগুলার ১০০, এক্সপ্রেস ১৫০ মার্কিন ডলার; ৪৮ পৃষ্ঠা ১০ বছর ১২৫ / ১৭৫; ৬৪ পৃষ্ঠা ৫ বছর ১৫০ / ২০০; ৬৪ পৃষ্ঠা ১০ বছর ১৭৫ / ২২৫ ডলার। শ্রমিক ও ছাত্রদের জন্য ৪৮ পৃষ্ঠা ৫ বছর রেগুলার ৩০, এক্সপ্রেস ৪৫ ডলার; ৪৮ পৃষ্ঠা ১০ বছর ৫০ / ৭৫ ডলার।"},
   {"id":"p7","svc":"passport","scope":"abroad","src":"ep_fees","t":"মিশন থেকে আবেদনের ফি তালিকায় শুধু রেগুলার ও এক্সপ্রেস ডেলিভারি আছে; সুপার এক্সপ্রেস দেশের ভেতরের আবেদনের জন্য।"},
+  {"id":"p8","svc":"passport","scope":"all","src":"bhc_guide","t":"ই-পাসপোর্টের অনলাইন ফর্মের ক্রম: পাসপোর্টের ধরন (সাধারণ বা অফিসিয়াল), ব্যক্তিগত তথ্য (লিঙ্গ, পেশা, মোবাইল নম্বর, জন্মের দেশ), নাগরিকত্বের ধরন, স্থায়ী ঠিকানা (বাংলাদেশের; পোস্ট কোড ও থানা ঠিকভাবে), বর্তমান ঠিকানা, আগের পাসপোর্টের তথ্য, দ্বৈত নাগরিকত্ব, NID বা ১৭ অঙ্কের জন্মনিবন্ধন নম্বর, পিতা-মাতার তথ্য, ডেলিভারি, তারপর অ্যাপয়েন্টমেন্ট ও পেমেন্ট।"},
+  {"id":"p9","svc":"passport","scope":"all","src":"unb_renew","t":"অনলাইন আবেদনে পিতা-মাতার তথ্যের পর বিবাহিত হলে স্বামী বা স্ত্রীর তথ্য দিতে হয়, আর একজন জরুরি যোগাযোগের ব্যক্তির তথ্যও দিতে হয়।"},
   {"id":"x1","svc":"passport_lost","scope":"all","src":"dt_lost","t":"পাসপোর্ট হারালে, চুরি হলে বা নষ্ট হলে অনলাইনে জানাতে হয়। প্রথমবার হলে শুধু রেগুলার পুনঃইস্যুর ফি দিতে হয়।"},
   {"id":"x2","svc":"passport_lost","scope":"all","src":"ep_instr","t":"পাসপোর্ট হারিয়ে গেলে বা চুরি হলে দ্রুত নিকটস্থ থানায় জিডি করতে হয়। নতুন আবেদনের সময় পুরোনো পাসপোর্টের ফটোকপি ও জিডির কপিসহ আবেদন জমা দিতে হয় এবং মূল জিডির কপি দেখাতে হয়।"},
   {"id":"x3","svc":"passport_lost","scope":"abroad","src":"dt_lost","t":"বিদেশে পাসপোর্ট হারালে সংশ্লিষ্ট বাংলাদেশ দূতাবাস, হাইকমিশন বা মিশনে জানাতে হয়; মিশন 'Lost Circular' জারি করে পুনঃইস্যুর আবেদন প্রক্রিয়া করে।"},
@@ -462,7 +492,7 @@ const TAXABLE_VALUE_Q = "Please provide the taxable-income amount from your NBR/
 const TAX_GROUP_Q = "Which special taxpayer category applies, if any?";
 const REBATE_Q = "Do you know the actual tax rebate amount shown/calculated for you (not the investment amount)? If none or unknown, say 0 or unknown.";
 const TAX_PAID_Q = "How much tax has already been deducted/paid (TDS plus advance tax)? If none or unknown, say 0 or unknown.";
-function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,lostFirst:null,hasTin:null,firstTaxReturn:null,income:null,incomeBasis:null,incomeNeedsConfirm:false,incomeConfirmed:false,incomeCorrectionNeeded:false,taxCat:null,taxGroupUnknown:false,taxRebate:null,taxPaid:null,taxRebateUnknown:false,taxPaidUnknown:false,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false}; }
+function fresh(){ return {svc:null,loc:null,country:null,field:null,pages:null,validity:null,delivery:null,kind:null,lostFirst:null,hasTin:null,firstTaxReturn:null,income:null,incomeBasis:null,incomeNeedsConfirm:false,incomeConfirmed:false,incomeCorrectionNeeded:false,taxCat:null,taxGroupUnknown:false,taxRebate:null,taxPaid:null,taxRebateUnknown:false,taxPaidUnknown:false,correction:null,lastQ:null,asked:{},turns:[],doc:null,dec:{},confirmed:null,nudged:false,form:{},formSkip:{},formAsk:null,scanTick:{}}; }
 
 function understand(raw){
   const t = asciiDigits(raw.toLowerCase());
@@ -763,6 +793,7 @@ function taxCards(p,s){
     <div class="eyebrow">রিটার্নের শেষ তারিখ</div>
     <div class="fee"><span class="v">${esc(p.fee.v)}</span><span class="k">${esc(p.fee.k)}</span></div>
     ${st.state==="open"?`<div class="tbl-wrap" style="margin-top:10px"><table class="fees txt"><thead><tr><th>কখন দিলে</th><th>কী হবে</th></tr></thead><tbody>${rows}</tbody></table></div>`:""}
+    ${calButtons(st)}
     <div class="note">কর বছর ২০২৬-২৭ · ${bnDateIso(TAX.valid_until)} পর্যন্ত জমা দেওয়া যায় · তথ্য যাচাই: ${verified} · <a href="${SRC.nbr_faq.u}" target="_blank" rel="noopener">NBR প্রশ্নোত্তর</a></div>
   </div>
   <div class="card">
@@ -778,12 +809,232 @@ function taxChat(p){
   h += w.kind==="rebate" ? `<p>এখন রেয়াতের সময়: ${bnDateIso(w.to)} পর্যন্ত জমা দিলে নীট করের ৫% ছাড় (সর্বোচ্চ ${taka(w.cap)})। অতিরিক্ত কর ছাড়া জমার শেষ দিন <b>${bnDateIso(st.freeEnd)}</b>।</p>`
      : w.kind==="none" ? `<p><b>শেষ তারিখ ${bnDateIso(st.freeEnd)}</b> (আর ${bn(st.daysToFreeEnd)} দিন)। এর মধ্যে দিলে অতিরিক্ত কর নেই; ১ জানুয়ারি থেকে অতিরিক্ত কর লাগে।</p>`
      : `<p>অতিরিক্ত কর ছাড়া জমার সময় শেষ। এখন নীট করের ${bn(w.pct)}% (সর্বনিম্ন ${taka(w.min)}) অতিরিক্ত কর লাগবে; ${bnDateIso(TAX.valid_until)} পর্যন্ত দেওয়া যায়।</p>`;
+  h += calButtons(st);
   if(t.est){
     const e=t.est;
     h += `<p>আপনার দেওয়া তথ্য ধরে সম্ভাব্য বাকি কর <b>${taka(e.payable)}</b>। মূল slab tax ${taka(e.baseTax)}, কর রেয়াত ${taka(e.personalRebate+e.filingRebate)}, অতিরিক্ত কর ${taka(e.additionalTax)}, আগে দেওয়া কর ${taka(e.taxPaid)}। চূড়ান্ত অঙ্ক e-Return-এ যাচাই করুন।</p>`;
   } else h += `<p>${S.taxGroupUnknown?"আপনার বিশেষ করদাতা শ্রেণি নিশ্চিত নয় বা তালিকাভুক্ত নয়, তাই সাধারণ শ্রেণি ধরে হিসাব করছি না।":S.taxRebateUnknown||S.taxPaidUnknown?"রেয়াত বা আগে কাটা/দেওয়া করের অঙ্ক আপনি জানেন না বলেছেন। ভুলভাবে ০ ধরে বাকি কর দেখানোর বদলে হিসাবটি আটকে রাখছি।":"আনুমানিক হিসাবের জন্য বার্ষিক করযোগ্য আয়, প্রথমবার রিটার্ন কি না, করদাতা শ্রেণি, অনুমোদিত রেয়াত এবং আগে কাটা/দেওয়া কর জানতে হবে।"} গ্রস বেতনকে করযোগ্য আয় ধরে হিসাব করব না।</p>${chipsHtml(["আমার বার্ষিক করযোগ্য আয় ৮ লাখ টাকা","মাসে ৫০ হাজার টাকা বেতন পাই"])}`;
   return h;
 }
+/* ---------------- Portal form guide: the official form's sections in order, filled from what we know, asking for the rest.
+   Values stay in this page's memory only: never sent to the server or the AI, gone when the page closes. ---------------- */
+const FG_SKIP = "পরে দেবেন";
+const docVal = (s,f) => { const c = s.doc && s.doc.comparisons.find(x=>x.field===f); return c && c.nid_value ? fmtVal(f,c.nid_value) : null; };
+const FORMS = {
+  passport:{ src:["ep_instr","bhc_guide","unb_renew"], sections:[
+    ["আবেদনের ধরন",[
+      {k:"loc",l:"কোথা থেকে আবেদন করবেন",type:"select",opts:["বাংলাদেশ থেকে","বিদেশের বাংলাদেশ মিশন থেকে"],bind:{get:s=>s.loc==="bd"?"বাংলাদেশ থেকে":s.loc==="abroad"?"বিদেশের বাংলাদেশ মিশন থেকে":null,set:(s,v)=>{s.loc=v.startsWith("বাংলাদেশ")?"bd":"abroad";}}},
+      {k:"kind",l:"নতুন না নবায়ন",type:"select",opts:["নতুন","নবায়ন"],bind:{get:s=>s.kind==="new"?"নতুন":s.kind==="renew"?"নবায়ন":null,set:(s,v)=>{s.kind=v==="নতুন"?"new":"renew";}}},
+      {k:"ptype",l:"পাসপোর্টের ধরন",type:"select",opts:["সাধারণ (Ordinary)","অফিসিয়াল"],h:"সরকারি চাকরিজীবী ছাড়া সবার জন্য সাধারণ।"}]],
+    ["ব্যক্তিগত তথ্য",[
+      {k:"name_en",l:"পুরো নাম (ইংরেজিতে)",h:"NID বা জন্মনিবন্ধনে যেভাবে লেখা, হুবহু সেভাবে।",pre:s=>docVal(s,"name_en")},
+      {k:"gender",l:"লিঙ্গ",type:"select",opts:["পুরুষ","মহিলা","তৃতীয় লিঙ্গ"]},
+      {k:"dob",l:"জন্ম তারিখ",ph:"দিন/মাস/বছর",pre:s=>docVal(s,"dob")},
+      {k:"birthplace",l:"জন্মস্থান (জেলা, বিদেশে জন্ম হলে দেশ)"},
+      {k:"profession",l:"পেশা",h:"ডাক্তার, ইঞ্জিনিয়ার, ড্রাইভার হলে সেই সনদ লাগবে।"},
+      {k:"mobile",l:"মোবাইল নম্বর",type:"tel"},
+      {k:"citizen",l:"নাগরিকত্বের ধরন",type:"select",opts:["জন্মসূত্রে (By birth)","বংশসূত্রে (By descent)"]}]],
+    ["ঠিকানা",[
+      {k:"perm_addr",l:"স্থায়ী ঠিকানা: গ্রাম/রাস্তা, থানা, জেলা, পোস্ট কোড",h:"বিদেশ থেকে আবেদন হলেও বাংলাদেশের ঠিকানা। থানা ও পোস্ট কোড ঠিকভাবে দিন।"},
+      {k:"pres_same",l:"বর্তমান ঠিকানা কি স্থায়ী ঠিকানার মতোই?",type:"select",opts:["হ্যাঁ, একই","না, আলাদা"]},
+      {k:"pres_addr",l:"বর্তমান ঠিকানা",h:"এই ঠিকানার পাসপোর্ট অফিসে (বিদেশে হলে মিশনে) আবেদন জমা দিতে হয়।",when:(f)=>f.pres_same==="না, আলাদা"}]],
+    ["আগের পাসপোর্ট ও পরিচয়পত্র",[
+      {k:"prev",l:"আগের পাসপোর্ট",type:"select",opts:["নেই বা হাতে লেখা","MRP","ই-পাসপোর্ট"]},
+      {k:"prev_no",l:"আগের পাসপোর্ট নম্বর",lock:true,when:f=>f.prev==="MRP"||f.prev==="ই-পাসপোর্ট"},
+      {k:"dual",l:"অন্য কোনো দেশের নাগরিকত্ব",type:"select",opts:["নেই","আছে"]},
+      {k:"nid_no",l:"NID নম্বর (না থাকলে ১৭ অঙ্কের জন্মনিবন্ধন নম্বর)",lock:true}]],
+    ["পিতা-মাতা ও স্বামী/স্ত্রী",[
+      {k:"father",l:"পিতার নাম",h:"NID অনুযায়ী।",pre:s=>docVal(s,"father")},
+      {k:"mother",l:"মাতার নাম",h:"NID অনুযায়ী।",pre:s=>docVal(s,"mother")},
+      {k:"married",l:"বৈবাহিক অবস্থা",type:"select",opts:["অবিবাহিত","বিবাহিত","তালাকপ্রাপ্ত বা বিধবা/বিপত্নীক"]},
+      {k:"spouse",l:"স্বামী/স্ত্রীর নাম",h:"বিবাহ সনদ বা নিকাহনামা জমা দিতে হবে।",when:f=>f.married==="বিবাহিত"}]],
+    ["জরুরি যোগাযোগ",[
+      {k:"em_name",l:"জরুরি যোগাযোগ: নাম ও সম্পর্ক"},
+      {k:"em_phone",l:"তার মোবাইল নম্বর",type:"tel"},
+      {k:"em_addr",l:"তার ঠিকানা"}]],
+    ["পাসপোর্ট অপশন ও ডেলিভারি",[
+      {k:"pages",l:"পৃষ্ঠা",type:"select",opts:["৪৮ পৃষ্ঠা","৬৪ পৃষ্ঠা"],h:"১৮ বছরের কম হলে শুধু ৪৮ পৃষ্ঠা, ৫ বছর।",bind:{get:s=>s.pages?bn(s.pages)+" পৃষ্ঠা":null,set:(s,v)=>{s.pages=v.startsWith("৬৪")?64:48;}}},
+      {k:"validity",l:"মেয়াদ",type:"select",opts:["৫ বছর","১০ বছর"],bind:{get:s=>s.validity?bn(s.validity)+" বছর":null,set:(s,v)=>{s.validity=v.startsWith("১০")?10:5;}}},
+      {k:"delivery",l:"ডেলিভারি",type:"select",opts:s=>s.loc==="abroad"?["রেগুলার","এক্সপ্রেস"]:["রেগুলার","এক্সপ্রেস","সুপার এক্সপ্রেস"],bind:{get:s=>s.delivery?DEL[s.delivery]:null,set:(s,v)=>{s.delivery=Object.keys(DEL).find(k=>DEL[k]===v)||"regular";}}}]]],
+    scans:(s,f)=>[
+      ["NID (২০ বছরের কম হলে অনলাইন জন্মনিবন্ধন সনদ, ইংরেজি)","মূল কপি সাথে নিয়ে যাবেন",true],
+      s.kind==="renew"||f.prev==="MRP"||f.prev==="ই-পাসপোর্ট" ? ["আগের পাসপোর্ট","মূল কপি দেখাতে হবে",true] : null,
+      f.married==="বিবাহিত" ? ["বিবাহ সনদ বা নিকাহনামা","জমা দিতে হবে",true] : null,
+      ["পেশার সনদ (ডাক্তার, ইঞ্জিনিয়ার, ড্রাইভার ইত্যাদি হলে)","পোর্টালে আপলোড করতে হবে",false],
+      ["সরকারি চাকরিজীবী হলে GO বা NOC","পোর্টালে আপলোড করতে হবে",false],
+      ["ফি পরিশোধের রসিদ ও অনলাইন আবেদনের প্রিন্ট","অফিসে জমা দিতে হবে",true]].filter(Boolean),
+    scanNote:"ছবি লাগবে না, কোনো কাগজ সত্যায়নও করতে হয় না। ৬ বছরের কম বয়সী শিশুর জন্য ল্যাবে প্রিন্ট করা ধূসর ব্যাকগ্রাউন্ডের 3R ছবি।" },
+  nid_correction:{ src:["nid_portal","unb_nid","nid_fees"], sections:[
+    ["লগইন ও ফি",[
+      {k:"nid_no",l:"NID নম্বর দিয়ে অ্যাকাউন্ট খোলা ও লগইন",lock:true},
+      {k:"mobile",l:"মোবাইল নম্বর",type:"tel"},
+      {k:"pay",l:"ফি দেবেন কীভাবে",type:"select",opts:["বিকাশ","রকেট","অন্য মোবাইল ব্যাংকিং"],h:"ফি দেওয়ার ৩০ মিনিট পর তথ্য সম্পাদনা শুরু করা যায়। কারও হাতে টাকা দেবেন না।"}]],
+    ["কোন তথ্য সংশোধন",[
+      {k:"field",l:"কোন তথ্য ভুল",type:"select",opts:["নাম","জন্ম তারিখ","ঠিকানা"],when:(f,s)=>!fgDocFixes(s).length,bind:{get:s=>FIELD[s.field]||null,set:(s,v)=>{s.field=Object.keys(FIELD).find(k=>FIELD[k]===v);}}},
+      {k:"cur",l:"NID-তে এখন যা লেখা",when:(f,s)=>!fgDocFixes(s).length&&!!s.field,pre:s=>s.correction&&s.correction.from||(s.field&&s.doc?docVal(s,s.field==="name"?"name_en":s.field):null)},
+      {k:"new_bn",l:"সঠিক তথ্য (বাংলায়)",when:(f,s)=>!fgDocFixes(s).length&&(s.field==="name"||s.field==="address"),pre:s=>s.correction&&s.correction.to||null},
+      {k:"new_en",l:"সঠিক তথ্য (ইংরেজিতে)",when:(f,s)=>!fgDocFixes(s).length&&s.field==="name"},
+      {k:"new_dob",l:"সঠিক জন্ম তারিখ",ph:"দিন/মাস/বছর",when:(f,s)=>!fgDocFixes(s).length&&s.field==="dob",pre:s=>s.correction&&s.correction.to||null},
+      {k:"proof",l:"কোন প্রমাণপত্র দেবেন",type:"select",opts:(s,p)=>p.docs.filter(d=>!/^প্রস্তুত|^প্রয়োজনে|^বিবাহিত/.test(d)),pre:s=>{ const c=fgDocFixes(s)[0]; return c&&c.proof_label||null; }}]]],
+    scans:(s)=>[
+      ...(s.field==="address" ? [["বাড়ির দলিল, ইউটিলিটি বিল, ভাড়ার চুক্তি বা রসিদ","পোর্টালে আপলোড",true],["বিবাহিত হলে স্বামী/স্ত্রীর NID ও বিয়ের সনদ","পোর্টালে আপলোড",false]]
+        : [["অনলাইন জন্ম নিবন্ধন সনদ","পোর্টালে আপলোড",true],["SSC বা সমমানের সনদ","পোর্টালে আপলোড",true]]),
+      ...(s.field==="name" ? [["ম্যাজিস্ট্রেট আদালতের হলফনামা ও পত্রিকার বিজ্ঞপ্তি","চাওয়া হতে পারে",false]] : []),
+      ["ফি পরিশোধের রসিদ (বিকাশ/রকেটের মেসেজ)","রেখে দিন",true]],
+    scanNote:"ডাক পেলে মূল কাগজ নিয়ে উপজেলা নির্বাচন অফিসে যেতে হতে পারে।" }
+};
+// Corrections the citizen already settled in the document check (NID differs from proof and they chose the proof or typed a value).
+function fgDocFixes(s){ return s.svc==="nid_correction" ? journeyItems(s).filter(c=>s.dec[c.field]&&s.dec[c.field].from!=="nid") : []; }
+function fgFields(s,p){
+  const F=FORMS[s.svc]; if(!F) return [];
+  const secs = F.sections.map(([title,fields])=>[title,fields.slice()]);
+  if(s.svc==="nid_correction"){
+    const extra = fgDocFixes(s).flatMap(c=>[
+      {k:"cur_"+c.field,l:`${c.field_bn}: NID-তে এখন`,fixed:fmtVal(c.field,c.nid_value),from:"doc"},
+      {k:"new_"+c.field,l:`${c.field_bn}: সঠিক তথ্য`,fixed:fmtVal(c.field,s.dec[c.field].v),from:s.confirmed?"ok":"doc"}]);
+    secs[1][1].unshift(...extra);
+  }
+  const out=[];
+  for(const [title,fields] of secs) for(const d of fields){
+    const f = Object.assign({},d,{sec:title});
+    const opts = typeof d.opts==="function" ? d.opts(s,p) : d.opts;
+    f.opts=opts;
+    const set = s.form[d.k];
+    f.value = d.fixed!=null ? d.fixed : d.bind ? d.bind.get(s) : (set!=null ? set : d.pre ? d.pre(s) : null);
+    f.auto = d.fixed!=null || (!d.bind && set==null && f.value!=null);
+    out.push(f);
+  }
+  const vals = Object.fromEntries(out.map(f=>[f.k,f.value]));
+  return out.filter(f=>!f.when || f.when(vals,s));
+}
+function fgNext(s,fields){
+  if(s.formAsk){ const f=fields.find(x=>x.k===s.formAsk&&!x.lock&&x.fixed==null); if(f) return f; }
+  return fields.find(f=>!f.lock && f.fixed==null && (f.value==null||f.value==="") && !s.formSkip[f.k]);
+}
+function fgText(s,fields){
+  return `${SVC[s.svc].name} · ${SVC[s.svc].portalName}-এর ফর্মের জন্য\n`+[...new Set(fields.map(f=>f.sec))].map(sec=>
+    `\n${sec}\n`+fields.filter(f=>f.sec===sec).map(f=>`${f.l}: ${f.lock?"(পোর্টালে নিজে লিখবেন)":f.value||FG_SKIP}`).join("\n")).join("\n");
+}
+function formGuideCard(p,s){
+  const F=FORMS[s.svc]; if(!F) return "";
+  const fields=fgFields(s,p), open=fields.filter(f=>!f.lock), ready=open.filter(f=>f.value).length, next=fgNext(s,fields);
+  const idx = next ? open.indexOf(next)+1 : 0;
+  const input = !next ? "" : next.type==="select"
+    ? `<div class="fg-opts">${next.opts.map(o=>`<button class="chip${next.value===o?" on":""}" type="button" data-fgpick="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
+    : `<input id="fgInput" type="${next.type==="tel"?"tel":"text"}" autocomplete="off" value="${esc(next.value||"")}" placeholder="${esc(next.ph||"")}" aria-label="${esc(next.l)}">`;
+  const ask = next ? `<form class="fg-ask" id="fgAsk">
+      <div class="fg-q"><span class="fg-n">${bn(idx)}/${bn(open.length)}</span> ${esc(next.l)}</div>
+      ${next.h?`<div class="note" style="margin-top:2px">${esc(next.h)}</div>`:""}
+      ${input}
+      <div class="row">${next.type==="select"?"":`<button class="btn solid" type="submit">রাখুন</button>`}<button class="btn" type="button" id="fgSkip">জানি না, পরে</button></div>
+    </form>`
+    : `<div class="fg-done">✓ ফর্মের সব তথ্য তৈরি${Object.keys(s.formSkip).length?`, শুধু “${FG_SKIP}” ঘরগুলো বাকি`:""}। এখন পোর্টাল খুলে নিচের ক্রমে বসিয়ে দিন।
+      <div class="row"><a class="btn solid" href="${SVC[s.svc].portal}" target="_blank" rel="noopener">${esc(SVC[s.svc].portalName)} খুলুন</a>${Object.keys(s.formSkip).length?`<button class="btn" type="button" id="fgUnskip">বাকিগুলো আবার জিজ্ঞেস করুন</button>`:""}</div></div>`;
+  const secs=[...new Set(fields.map(f=>f.sec))].map((sec,i)=>{
+    const fs=fields.filter(f=>f.sec===sec);
+    return `<div class="fg-sec"><div class="fg-h">${bn(i+1)}. ${esc(sec)} <span>${bn(fs.filter(f=>f.value||f.lock).length)}/${bn(fs.length)}</span></div>
+      <dl>${fs.map(f=>`<dt>${esc(f.l)}</dt><dd class="${f.lock?"lock":f.value?"":"miss"}">${
+        f.lock?"পোর্টালে নিজে লিখবেন, এখানে নয়"
+        :f.value?`${esc(f.value)}${f.auto?`<span class="fg-src">${f.from==="ok"?"আপনি যাচাই করেছেন":f.from==="doc"?"ডকুমেন্ট থেকে · যাচাই বাকি":"আগে থেকে জানা"}</span>`:""}<span class="fg-act">${f.fixed==null?`<button type="button" data-fgedit="${f.k}">বদলান</button>`:""}<button type="button" data-fgcopy="${f.k}">কপি</button></span>`
+        :`${s.formSkip[f.k]?FG_SKIP:"বাকি"} <span class="fg-act"><button type="button" data-fgedit="${f.k}">দিন</button></span>`}</dd>`).join("")}</dl></div>`;
+  }).join("");
+  const scans=F.scans(s,Object.fromEntries(fields.map(f=>[f.k,f.value])));
+  return `<div class="card fg" id="formGuide">
+    <div class="eyebrow">পোর্টাল ফর্ম গাইড · ${esc(SVC[s.svc].portalName)}-এর ক্রমে</div>
+    <h2>আবেদন ফর্মের সব তথ্য আগে থেকে তৈরি করুন</h2>
+    <div class="fg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${open.length}" aria-valuenow="${ready}"><i style="width:${open.length?Math.round(ready/open.length*100):0}%"></i></div>
+    <div class="note" style="margin-top:4px">${bn(open.length)}টির মধ্যে ${bn(ready)}টি তৈরি। যা জানা ছিল তা বসানো আছে; বাকিগুলো একে একে জিজ্ঞেস করছি।</div>
+    ${ask}
+    ${secs}
+    <div class="fg-sec"><div class="fg-h">স্ক্যান কপি ও কাগজ তৈরি রাখুন</div>
+      <ul class="docs scans">${scans.map(([d,how,must])=>{ const v=VAULT.get(d), on=!!(v||s.scanTick[d]);
+        return `<li class="${on?"done":""}"><label><input type="checkbox" data-scan="${esc(d)}" ${on?"checked":""}><span>${esc(d)} <span class="fg-src">${esc(how)}${must?"":" · প্রযোজ্য হলে"}</span></span></label>
+        <span class="fg-act">${v?`<span class="fg-src">✓ রাখা আছে</span><button type="button" data-vopen="${esc(d)}">দেখুন</button><button type="button" data-vdel="${esc(d)}">মুছুন</button>`:VAULT.ok?`<button type="button" data-vadd="${esc(d)}">ফাইল রাখুন</button>`:""}</span></li>`; }).join("")}</ul>
+      <div class="note">${esc(F.scanNote)}</div>
+      ${VAULT.ok?`<div class="note"><b>আমার কাগজ:</b> চাইলে স্ক্যান কপি এখানে রেখে দিন, পরে পোর্টালে আপলোডের সময় এক জায়গায় পাবেন। ফাইল শুধু এই ফোন বা কম্পিউটারের ব্রাউজারে থাকে, আমাদের সার্ভারে বা AI-এর কাছে যায় না। অন্যের বা দোকানের কম্পিউটারে রাখবেন না।${VAULT.size?` <button type="button" class="linkish" id="vaultClear">সব মুছে ফেলুন</button>`:""}</div><input type="file" id="vaultFile" accept="image/*,application/pdf" hidden>`:""}</div>
+    <div class="note">এই তথ্য শুধু এই পেজে থাকে: সার্ভারে বা AI-এর কাছে যায় না, পেজ বন্ধ করলে মুছে যায়। NID ও পাসপোর্ট নম্বর এখানে চাওয়া হয় না। ঘরের ক্রম ও কাগজের তালিকার সূত্র: ${F.src.map(i=>srcLink(i,true)).join(" ")}</div>
+    <div class="row"><button class="btn" type="button" id="fgCopyAll">সব কপি করুন</button><button class="btn" type="button" id="fgPrint">প্রিন্ট / PDF</button></div>
+  </div>`;
+}
+function wireFormGuide(p,s){
+  const card=$("#formGuide"); if(!card) return;
+  const fields=fgFields(s,p), next=fgNext(s,fields);
+  const again = ()=>{ renderFile(plan(s),s); const c=$("#formGuide"); if(c){ c.scrollIntoView({block:"nearest"}); ($("#fgInput")||c.querySelector("[data-fgpick]"))?.focus({preventScroll:true}); } };
+  const save = v=>{
+    v=String(v||"").trim(); if(!v||!next) return;
+    if(next.bind) next.bind.set(s,v); else s.form[next.k]=v;
+    delete s.formSkip[next.k]; s.formAsk=null; again();
+  };
+  $("#fgAsk")?.addEventListener("submit",e=>{ e.preventDefault(); save($("#fgInput").value); });
+  card.querySelectorAll("[data-fgpick]").forEach(b=>b.addEventListener("click",()=>save(b.dataset.fgpick)));
+  $("#fgSkip")?.addEventListener("click",()=>{ if(next){ s.formSkip[next.k]=true; s.formAsk=null; again(); } });
+  $("#fgUnskip")?.addEventListener("click",()=>{ s.formSkip={}; again(); });
+  card.querySelectorAll("[data-fgedit]").forEach(b=>b.addEventListener("click",()=>{ s.formAsk=b.dataset.fgedit; delete s.formSkip[b.dataset.fgedit]; again(); }));
+  const copy = async (txt,btn,label)=>{ try{ await navigator.clipboard.writeText(txt); btn.textContent="কপি হয়েছে"; } catch{ btn.textContent="কপি করা যায়নি"; } setTimeout(()=>btn.textContent=label,1500); };
+  card.querySelectorAll("[data-fgcopy]").forEach(b=>b.addEventListener("click",()=>{ const f=fields.find(x=>x.k===b.dataset.fgcopy); if(f&&f.value) copy(f.value,b,"কপি"); }));
+  $("#fgCopyAll").addEventListener("click",e=>copy(fgText(s,fields),e.target,"সব কপি করুন"));
+  $("#fgPrint").addEventListener("click",()=>window.print());
+  card.querySelectorAll("[data-scan]").forEach(cb=>cb.addEventListener("change",()=>{ s.scanTick[cb.dataset.scan]=cb.checked; cb.closest("li").classList.toggle("done",cb.checked); }));
+  let want=null; const fileIn=$("#vaultFile");
+  card.querySelectorAll("[data-vadd]").forEach(b=>b.addEventListener("click",()=>{ want=b.dataset.vadd; fileIn.value=""; fileIn.click(); }));
+  fileIn?.addEventListener("change",async()=>{
+    const f=fileIn.files[0]; if(!f||!want) return;
+    if(f.size>10*1024*1024){ alertNote(card,"ফাইলটি ১০ MB-এর বেশি। ছোট করে আবার দিন।"); return; }
+    try{ await vaultPut(want,f); s.scanTick[want]=true; again(); } catch{ alertNote(card,"এই ব্রাউজারে ফাইল রাখা গেল না।"); }
+  });
+  card.querySelectorAll("[data-vopen]").forEach(b=>b.addEventListener("click",async()=>{ const r=await vaultGet(b.dataset.vopen); if(!r) return; const u=URL.createObjectURL(r.blob); window.open(u,"_blank","noopener"); setTimeout(()=>URL.revokeObjectURL(u),60000); }));
+  card.querySelectorAll("[data-vdel]").forEach(b=>b.addEventListener("click",async()=>{ await vaultDel(b.dataset.vdel); again(); }));
+  $("#vaultClear")?.addEventListener("click",async()=>{ await vaultClear(); again(); });
+}
+function alertNote(card,msg){ const n=document.createElement("div"); n.className="warn"; n.style.marginTop="8px"; n.textContent=msg; card.querySelector(".scans").after(n); setTimeout(()=>n.remove(),4000); }
+
+/* ---------------- "আমার কাগজ": optional scans kept only in this browser (IndexedDB). Never uploaded. ---------------- */
+const VAULT = new Map(); VAULT.ok = typeof indexedDB!=="undefined";
+function vaultDb(){ return new Promise((res,rej)=>{ const r=indexedDB.open("sheba-docs",1); r.onupgradeneeded=()=>r.result.createObjectStore("docs"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function vaultTx(mode,fn){ const db=await vaultDb(); return new Promise((res,rej)=>{ const t=db.transaction("docs",mode), st=t.objectStore("docs"), out=fn(st); t.oncomplete=()=>{ db.close(); res(out&&out.result); }; t.onerror=()=>{ db.close(); rej(t.error); }; }); }
+async function vaultPut(k,file){ await vaultTx("readwrite",st=>st.put({name:file.name,type:file.type,blob:file,added:Date.now()},k)); VAULT.set(k,{name:file.name}); }
+async function vaultGet(k){ return vaultTx("readonly",st=>st.get(k)); }
+async function vaultDel(k){ await vaultTx("readwrite",st=>st.delete(k)); VAULT.delete(k); }
+async function vaultClear(){ await vaultTx("readwrite",st=>st.clear()); VAULT.clear(); }
+async function vaultLoad(){
+  if(!VAULT.ok) return;
+  try{ const keys=await vaultTx("readonly",st=>st.getAllKeys()); (keys||[]).forEach(k=>VAULT.set(k,{})); if(VAULT.size&&S.svc&&FORMS[S.svc]) renderFile(plan(S),S); }
+  catch{ VAULT.ok=false; }
+}
+
+/* ---------------- Tax deadline → the citizen's own calendar (.ics download or Google Calendar link). Nothing personal in it. ---------------- */
+function taxDeadline(st){
+  if(!st||st.state!=="open") return null;
+  const w=st.win;
+  return w.kind==="rebate" ? {d:w.to,t:"আয়কর রিটার্ন: ৫% রেয়াতের শেষ দিন"}
+    : w.kind==="none" ? {d:st.freeEnd,t:"আয়কর রিটার্ন: অতিরিক্ত কর ছাড়া জমার শেষ দিন"}
+    : {d:TAX.valid_until,t:"আয়কর রিটার্ন: কর বছর ২০২৬-২৭ জমার শেষ দিন"};
+}
+function icsFor(dl, now=new Date()){
+  const d=dl.d.replace(/-/g,""), n=new Date(Date.parse(dl.d)+864e5).toISOString().slice(0,10).replace(/-/g,"");
+  const stamp=now.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  const alarm=t=>["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+dl.t,"TRIGGER:"+t,"END:VALARM"];
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sheba AI//Tax deadline//BN","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    `UID:tax-${d}@sheba-ai`,"DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+n,"SUMMARY:"+dl.t,
+    "DESCRIPTION:e-Return: https://etaxnbr.gov.bd · তারিখ যাচাই: NBR প্রশ্নোত্তর",
+    ...alarm("-P3D"),...alarm("-P1D"),"END:VEVENT","END:VCALENDAR"].join("\r\n")+"\r\n";
+}
+function gcalFor(dl){
+  const d=dl.d.replace(/-/g,""), n=new Date(Date.parse(dl.d)+864e5).toISOString().slice(0,10).replace(/-/g,"");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(dl.t)+"&dates="+d+"/"+n+"&details="+encodeURIComponent("e-Return: https://etaxnbr.gov.bd");
+}
+function calButtons(st){
+  const dl=taxDeadline(st); if(!dl) return "";
+  return `<div class="row cal-row"><button class="btn" type="button" data-ics="${dl.d}">ক্যালেন্ডারে রাখুন (${bnDateIso(dl.d)})</button><a class="btn" href="${gcalFor(dl)}" target="_blank" rel="noopener">Google Calendar</a></div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ics]"); if(!b) return;
+  const dl=taxDeadline(taxStatus()); if(!dl) return;
+  const url=URL.createObjectURL(new Blob([icsFor(dl)],{type:"text/calendar;charset=utf-8"}));
+  const a=document.createElement("a"); a.href=url; a.download="tax-deadline.ics"; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+
 function renderFile(p, s, hits){
   if(hits) LAST_HITS = hits; else hits = LAST_HITS;
   if(!p){
@@ -824,11 +1075,12 @@ function renderFile(p, s, hits){
     <div class="eyebrow">${gated?(s.confirmed?"যাচাই করা খসড়া":"খসড়া · আপনার যাচাই বাকি"):"ফর্মের খসড়া · আপনি যাচাই করে জমা দেবেন"}</div>
     <h2>${esc(p.form.title)}${s.confirmed?`<span class="stamp">✓ আপনি যাচাই করেছেন</span>`:""}</h2>
     <dl>${p.form.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd class="${v==null?"miss":v&&v.pending?"pending":""}">${v==null?"এখনো জানা নেই":v.pending?esc(v.t):esc(v)}</dd>`).join("")}</dl>
-    ${missing.length?`<div class="note">বাকি: ${missing.map(esc).join(", ")}। চ্যাটে বললেই এখানে বসে যাবে।</div>`:""}
+    ${missing.length?`<div class="note">বাকি: ${missing.map(esc).join(", ")}। চ্যাটে বলুন${FORMS[s.svc]?", অথবা নিচের ফর্ম গাইডে একে একে দিন":""}।</div>`:""}
     ${gated&&!s.confirmed?`<div class="note">ডকুমেন্ট থেকে নেওয়া তথ্য আপনি নিশ্চিত না করা পর্যন্ত খসড়া চূড়ান্ত হবে না।</div>`:""}
     <div class="note">NID বা পাসপোর্ট নম্বর এখানে নয়, শুধু অফিসিয়াল পোর্টালে নিজে লিখবেন।</div>
     <div class="row">${gated&&!s.confirmed?`<button class="btn solid" type="button" id="confirmDraft" ${canConfirm?"":"disabled"}>খসড়া চূড়ান্ত করুন</button>`:`<a class="btn solid" href="${SVC[s.svc].portal}" target="_blank" rel="noopener">${esc(SVC[s.svc].portalName)} খুলুন</a>`}<button class="btn" type="button" id="copyForm" ${gated&&!s.confirmed?"disabled":""}>খসড়া কপি করুন</button></div>
   </div>
+  ${formGuideCard(p,s)}
   <div class="card share-card">
     <div class="eyebrow">সাথে রাখুন বা পাঠান</div>
     <p class="note" style="margin-top:0">চেকলিস্ট, ফি আর খসড়া অফিসে নিয়ে যেতে প্রিন্ট বা PDF করুন, অথবা দেশে পরিবারকে WhatsApp-এ পাঠান।${gated&&!s.confirmed?" খসড়া চূড়ান্ত না হওয়া পর্যন্ত ডকুমেন্ট থেকে পড়া তথ্য এতে থাকবে না।":""}</p>
@@ -882,6 +1134,7 @@ function renderFile(p, s, hits){
     catch{ e.target.textContent="কপি করা যায়নি"; }
     setTimeout(()=>e.target.textContent="খসড়া কপি করুন",1800);
   });
+  wireFormGuide(p,s);
 }
 
 /* ---------------- AI status pill ---------------- */
@@ -1217,6 +1470,7 @@ const fileLink = () => matchMedia("(max-width:880px)").matches ? `<button class=
 if(matchMedia("(max-width:520px)").matches) document.getElementById("q").placeholder="প্রশ্ন লিখুন…";
 $("#reset").addEventListener("click",()=>start(false));
 start(true);
+vaultLoad();
 msgs.scrollTop=0; // first visit: show the welcome guide first, the example conversation below it
 
 </script>

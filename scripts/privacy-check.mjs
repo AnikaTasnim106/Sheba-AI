@@ -28,7 +28,12 @@ const allFiles = [];
 } })(".");
 ok(allFiles.every(f => !/AIza[0-9A-Za-z_\-]{30,}/.test(read(f))), `no Gemini API key in any of ${allFiles.length} repo files`);
 const html = read("public/index.html");
-ok(!/\b(localStorage|sessionStorage|indexedDB)\b/.test(html), "the browser app keeps nothing in localStorage, sessionStorage or IndexedDB");
+ok(!/\b(localStorage|sessionStorage)\b/.test(html), "the browser app keeps nothing in localStorage or sessionStorage");
+// "My documents" is the one exception: a scan the citizen chooses to keep, stored only in their own browser (IndexedDB).
+const vault = html.slice(html.indexOf("/* ---------------- \"আমার কাগজ\""), html.indexOf("async function vaultLoad"));
+ok(vault.length > 0 && html.replace(vault, "").split("indexedDB").length - 1 === 0, "IndexedDB is used only inside the opt-in \"My documents\" block");
+ok((html.match(/vaultPut\(/g) || []).length === 2 && /fileIn\?\.addEventListener\("change"/.test(html), "a scan is kept only when the citizen picks a file for \"My documents\" (document-check photos are never kept)");
+ok(!/vault[A-Za-z]*\([^)]*\)[^;]*fetch\(|fetch\([^)]*vault/i.test(html) && /id="vaultClear"/.test(html), "kept scans are never sent anywhere, and one button deletes them all");
 ok(/function maskPII/.test(html) && /maskPII\(raw/.test(html), "ID-like numbers typed in chat are masked in the browser before sending");
 ok(/scrubIds\(/.test(read("lib/doccheck.js")), "AI output passes through scrubIds before it leaves the server");
 

@@ -18,6 +18,8 @@ The public demo runs on the **Gemini API free tier**. Google's terms let it use 
 | ID, roll and registration numbers on documents | The AI is told never to output them. On our server, any 10+ digit number anywhere in its reply is removed, any run of 5+ digits is removed from its free-text note, and a name containing digits is treated as unreadable | Not returned (tested with a planted 13-digit ID and a 6-digit roll number) | No |
 | IP address | Our function's memory, for rate limiting only (timestamps of the last 60 s); Vercel's platform request logs | Ours: 60 s, in memory. Vercel runtime logs: 1 h on Hobby, 1 day on Pro | No |
 | Form draft | Browser memory; copied to the clipboard only when the user presses "copy" | Until the tab is closed | No |
+| Portal form guide answers (name, address, emergency contact and similar, typed by the citizen) | Browser memory only; copied to the clipboard only when the user presses "copy". Never sent to our server or the AI. NID and passport numbers are not asked for | Until the tab is closed | No |
+| "My documents" scans (optional) | Only if the citizen presses "ফাইল রাখুন" and picks a file: kept in that browser's IndexedDB on their own device. Never uploaded; "সব মুছে ফেলুন" deletes them all. The app warns not to use it on a shared computer. Photos sent for the document check are never kept here | On the citizen's device until they delete them | No |
 | Voice input (🎤, optional) | The browser's own speech recognition turns speech into text. In Chrome the audio goes to Google for this, under Google's terms, before Sheba AI can mask anything, so the first press of 🎤 only shows a notice (audio goes to Google; do not say ID numbers) and listening starts on the second press. Sheba AI never receives or records audio, only the resulting text, which is masked like typed text | Sheba AI: never | No |
 | Shared or printed case file | Only when the user presses "WhatsApp-এ পাঠান" or "প্রিন্ট / PDF". The text holds the checklist, fee, portal link and draft; values read from documents are left out until the citizen has confirmed them. For income tax, the draft includes the figures the citizen typed (taxable income, rebate, tax already paid) and the estimate. No ID numbers are in it | Wherever the user sends or saves it | No |
 
@@ -28,7 +30,7 @@ There are no accounts, no database, no cookies set by Sheba AI, and no analytics
 1. **In the browser** (`public/index.html`)
    - Before the user's own photos are sent, they must tick a consent notice (photos are not stored, they go to Google Gemini only to be read, and the demo is for sample documents only). The built-in sample documents need no consent.
    - The user picks a photo. It is drawn onto a canvas, scaled down to at most 1400 px and re-encoded as JPEG. Re-encoding drops the photo's EXIF metadata, including any GPS location and camera details.
-   - Photos stay in page memory. Old previews are released (`URL.revokeObjectURL`) when replaced. Nothing is written to localStorage, sessionStorage, IndexedDB or cookies.
+   - Photos stay in page memory. Old previews are released (`URL.revokeObjectURL`) when replaced. Nothing is written to localStorage, sessionStorage or cookies, and document-check photos are never written to IndexedDB. The only IndexedDB use is the optional "My documents" list above, filled only by files the citizen picks for it.
    - Chat text is checked for ID-like numbers, which are masked before anything is sent.
 2. **To our server** over HTTPS (`POST /api/vision`, 4 MB at most). The app sends 2 photos (NID and one proof document); the endpoint accepts up to 3, so a second proof document (for example a birth certificate next to the SSC) can be checked against the first.
 3. **In our Vercel serverless function** (`api/vision.js`, `lib/doccheck.js`)
@@ -79,7 +81,7 @@ There are no accounts, no database, no cookies set by Sheba AI, and no analytics
 - Photos go only to the Gemini endpoint.
 - The user's IP is not sent to the AI provider, and nothing besides the photos is sent.
 
-Current result: 17/17 checks pass.
+Current result: 20/20 checks pass.
 
 ## The MCP server
 

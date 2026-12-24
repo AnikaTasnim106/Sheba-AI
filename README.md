@@ -17,6 +17,12 @@ Live demo: https://sheba-ai-three.vercel.app
 
 The AI never decides on its own that a field is wrong: it reads, rules compare, and the citizen confirms. A misreading can still make the rules flag a field that is right, which is why every flagged field is shown to the citizen with both values before the draft is final.
 
+**Portal form guide.** For e-passport and NID correction, the case file lists the official online form's sections in the order the portal asks for them. What Sheba AI already knows (the service options chosen in chat, names and dates read from documents) is filled in; the rest is asked one question at a time, with "don't know, later" always allowed. Each value has a copy button for pasting into the portal. NID and passport numbers are never asked for: those rows say "type this on the portal yourself". The guide also lists the scanned copies to have ready. Values stay in page memory only and are never sent to the server or the AI.
+
+**My documents (optional).** Next to each scan on that list, the citizen can keep the file in their own browser (IndexedDB), to have everything in one place when the portal asks for uploads. Files never leave the device; one button deletes them all. The app warns not to use this on a shared computer.
+
+**Tax deadline reminder.** For income tax, one button adds the next filing deadline (with reminders 3 days and 1 day before) to the phone's calendar as an .ics file, or opens it in Google Calendar. The event holds only the date and the e-Return link.
+
 The case file can be printed or saved as PDF to take to the office, or sent on WhatsApp, for example by a worker abroad to family at home. Values read from documents are only included after the citizen has confirmed them.
 
 ## Evidence
@@ -27,7 +33,7 @@ The case file can be printed or saved as PDF to take to the office, or sent on W
 | Behaviour on damaged photos (blur, glare, tilt, dim room, heavy compression) | [EVALUATION.md](EVALUATION.md), damaged-photo run: the same 40 pairs, results per kind of damage, what went wrong and the fix (each photo now read in its own request) |
 | Comparison rules (spelling, MD./MOHAMMAD, Bangla vs English script, date formats) | `node eval/test-compare.mjs` (32 tests) |
 | Income tax estimate, filing window by date, extra tax (hand-computed expected values) | `node eval/test-tax.mjs` (28 checks) |
-| Sheba AI never stores or logs photos, and never returns ID or roll numbers (Google's own handling is described in PRIVACY.md) | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (17 checks, including a runtime test of the real handler) |
+| Sheba AI never stores or logs photos, and never returns ID or roll numbers (Google's own handling is described in PRIVACY.md) | [PRIVACY.md](PRIVACY.md) and `node scripts/privacy-check.mjs` (20 checks, including a runtime test of the real handler) |
 | Facts come from verified sources and are re-checked | `kb/knowledge-base.json` (source type and verification date per source) and `node scripts/check-sources.mjs`, run every Monday by GitHub Actions. Some Bangladeshi government sites (epassport.gov.bd, nidw.gov.bd) block foreign servers; the report lists them as "blocked" and they are checked by running the same script from Bangladesh. A changed official page or a missing key fact fails the run; a changed news page is listed for review. |
 | Other assistants can reuse the verified sources and rules | `mcp/`: an MCP server with 3 read-only tools, tested end to end over the protocol by `cd mcp && node test.mjs` (25 checks) |
 
@@ -35,7 +41,7 @@ All checks except the live evaluation run on every push (`.github/workflows/chec
 
 ## Knowledge base
 
-42 passages from 22 sources; 8 are official government pages (e-passport portal fees and instructions, NID Wing portal and fee calculator, NID Wing duplicate card page, the Dubai consulate, and two NBR documents for income tax: the e-Return FAQ and a press release on expatriate taxpayers), and 23 of the 42 passages cite one of them. News reports are kept only where no official page states the fact (for example the 45-day settlement directive), and are labelled as news in the app.
+44 passages from 24 sources; 9 are official government pages (e-passport portal fees and instructions, NID Wing portal and fee calculator, NID Wing duplicate card page, the Dubai consulate, the Bangladesh High Commission London's e-passport form guide, and two NBR documents for income tax: the e-Return FAQ and a press release on expatriate taxpayers), and 24 of the 44 passages cite one of them. News reports are kept only where no official page states the fact (for example the 45-day settlement directive), and are labelled as news in the app.
 
 `kb/knowledge-base.json` is the single source of truth. After editing it:
 
