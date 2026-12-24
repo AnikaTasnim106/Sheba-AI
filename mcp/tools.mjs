@@ -60,12 +60,12 @@ export function getServiceGuide({ service, location = "bd" }) {
   return out;
 }
 
-/** Tool 3: compare NID text against an SSC certificate or birth certificate with the app's deterministic rules. */
+/** Tool 3: compare NID text against an SSC/HSC certificate, board registration card or birth certificate with the app's deterministic rules. */
 export function compareDocuments({ nid, proof }) {
   // Values typed or confirmed by a person count as "high" confidence; a caller that read a photo itself
   // should pass its own confidence so unsure reads are not treated as facts.
   const toDoc = (type, fields) => ({
-    type, quality: "good", label_bn: type === "nid" ? "জাতীয় পরিচয়পত্র" : type === "ssc_certificate" ? "SSC সনদ" : "জন্ম নিবন্ধন",
+    type, quality: "good", label_bn: { nid: "জাতীয় পরিচয়পত্র", ssc_certificate: "SSC সনদ", hsc_certificate: "HSC সনদ", registration_card: "রেজিস্ট্রেশন কার্ড" }[type] || "জন্ম নিবন্ধন",
     fields: Object.fromEntries(Object.entries(fields || {}).map(([k, v]) =>
       [k, typeof v === "object" && v ? { value: v.value, conf: v.confidence || "high" } : { value: v, conf: "high" }])),
   });

@@ -12,9 +12,10 @@ Supported services:
 - passport: new e-passport or renewal
 - passport_lost: a lost, stolen or damaged passport
 - income_tax: individual income tax: getting a TIN (e-TIN), the income tax return (e-Return), the return deadline, how much tax to pay, the tax-free limit
+- edu_correction: fixing a wrong name or date of birth on an SSC/HSC certificate, mark sheet or board registration card (at the education board)
 Anything else government-related (trade license, land, birth registration, VAT...) is "unsupported"; small talk or unclear is "unknown".
 Return ONLY this JSON (null when not stated, never guess):
-{"service":"nid_correction|nid_lost|passport|passport_lost|income_tax|unsupported|unknown",
+{"service":"nid_correction|nid_lost|passport|passport_lost|income_tax|edu_correction|unsupported|unknown",
  "unsupported_name_bn":string|null,
  "location":"bd|abroad"|null,
  "country_bn":string|null,
@@ -95,7 +96,7 @@ export default async function handler(req, res) {
       });
       const j = json || {};
       const f = {};
-      if (["nid_correction", "nid_lost", "passport", "passport_lost", "income_tax"].includes(j.service)) f.svc = j.service;
+      if (["nid_correction", "nid_lost", "passport", "passport_lost", "income_tax", "edu_correction"].includes(j.service)) f.svc = j.service;
       if (j.service === "unsupported") f.soon = j.unsupported_name_bn || "এই সেবা";
       if (j.location === "bd" || j.location === "abroad") f.loc = j.location;
       if (j.country_bn && j.location === "abroad") f.country = String(j.country_bn).slice(0, 40);

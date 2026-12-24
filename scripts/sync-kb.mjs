@@ -10,7 +10,7 @@ const kb = JSON.parse(fs.readFileSync(path.join(root, "kb/knowledge-base.json"),
 
 // ---------- schema validation ----------
 const errors = [];
-const SVCS = new Set(["nid_correction", "nid_lost", "passport", "passport_lost", "income_tax"]);
+const SVCS = new Set(["nid_correction", "nid_lost", "passport", "passport_lost", "income_tax", "edu_correction"]);
 const SCOPES = new Set(["all", "bd", "abroad"]);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 if (!ISO.test(kb.verified)) errors.push("verified: not YYYY-MM-DD");

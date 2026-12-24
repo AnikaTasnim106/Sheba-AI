@@ -49,6 +49,29 @@ t("two proofs that disagree = conflict", () => {
   assert.equal(decide([doc("nid", NID), doc("ssc_certificate", SSC), brc]).comparisons.find(c => c.field === "dob").status, "conflict");
 });
 t("no NID = blocked", () => assert.equal(decide([doc("ssc_certificate", SSC)]).review.level, "blocked"));
+// More proof documents (HSC certificate, board registration card) for NID correction
+t("HSC certificate works as proof", () => assert.deepEqual(decide([doc("nid", NID), doc("hsc_certificate", SSC)]).mismatches.map(m => m.field), ["dob"]));
+t("registration card without a printed DOB: names compared, DOB not flagged missing", () => {
+  const r = decide([doc("nid", NID), doc("registration_card", { ...SSC, dob: null })]);
+  assert.equal(r.review.level, "ok"); assert.ok(!r.comparisons.some(c => c.field === "dob"));
+});
+t("registration card with a DOB: DOB compared too", () => assert.deepEqual(decide([doc("nid", NID), doc("registration_card", SSC)]).mismatches.map(m => m.field), ["dob"]));
+t("a passport is not a proof document for NID correction", () => assert.equal(decide([doc("nid", NID), doc("passport", SSC)]).review.level, "blocked"));
+// Passport application mode: NID alone fills the form; with the old passport, the two are compared
+t("passport mode, NID alone: read only, nothing compared", () => {
+  const r = decide([doc("nid", NID)], "passport"); assert.equal(r.review.level, "ok"); assert.equal(r.comparisons.length, 0); assert.equal(r.nid_field_to_correct, null);
+});
+t("passport mode, NID alone with an unsure read goes to the citizen", () => assert.equal(decide([doc("nid", { ...NID, dob: "1998-03-12" }, "low")], "passport").review.level, "human"));
+t("passport mode: old passport DOB differs from NID", () => {
+  const r = decide([doc("nid", NID), doc("passport", { name_en: "RAHIMA KHATUN", dob: "1998-03-21" })], "passport");
+  assert.deepEqual(r.mismatches.map(m => m.field), ["dob"]); assert.equal(r.review.level, "ok"); assert.match(r.recommendation_bn, /NID অনুযায়ী/);
+});
+t("passport mode: father not on the passport page is not flagged", () => {
+  const r = decide([doc("nid", NID), doc("passport", { name_en: "RAHIMA KHATUN", dob: "1998-03-12" })], "passport");
+  assert.equal(r.review.level, "ok"); assert.equal(r.mismatches.length, 0); assert.ok(!r.comparisons.some(c => c.field === "father"));
+});
+t("passport mode: no NID = blocked", () => assert.equal(decide([doc("passport", SSC)], "passport").review.level, "blocked"));
+t("unknown mode falls back to NID correction", () => assert.equal(decide([doc("nid", NID), doc("ssc_certificate", SSC)], "x").mode, "nid"));
 t("characters from another script force low confidence (seen in the live evaluation)", () => {
   const d = cleanDocs([{ type: "nid", fields: { father: { value: "জয়\u1293\u120d আবেদীন", conf: "high" } } }])[0];
   assert.equal(d.fields.father.conf, "low");

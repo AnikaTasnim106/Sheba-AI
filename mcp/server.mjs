@@ -44,7 +44,7 @@ server.registerTool("get_service_guide", {
   description: "Get every verified fact Sheba AI has for one service: rules, required papers, fees, time, helpline and " +
     "the official portal to apply on, each with its source. For passports it also returns the official fee table; for income_tax it returns the tax-free limits, slabs, minimum tax and the filing windows with today's status.",
   inputSchema: {
-    service: service.describe("nid_correction, nid_lost, passport, passport_lost or income_tax"),
+    service: service.describe("nid_correction, nid_lost, passport, passport_lost, income_tax or edu_correction"),
     location: location.optional().describe("\"bd\" (default) or \"abroad\""),
   },
   annotations: READ_ONLY,
@@ -71,7 +71,7 @@ server.registerTool("compare_documents", {
   inputSchema: {
     nid: z.object(fields).describe("Details as printed on the NID"),
     proof: z.object({
-      type: z.enum(["ssc_certificate", "birth_certificate"]),
+      type: z.enum(["ssc_certificate", "hsc_certificate", "registration_card", "birth_certificate"]),
       fields: z.object(fields),
     }).describe("Details as printed on the proof document"),
   },
