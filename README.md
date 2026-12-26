@@ -109,3 +109,6 @@ The server tries several Gemini models in order and remembers the first that ans
 - Willingness to pay is untested: the prices in BUSINESS_MODEL.md are assumptions until they are tested in the free trial described there.
 - The MCP server is local (stdio) and text-only; a hosted version would need authentication and rate limits first.
 - Rules and fees change. The app always tells users to confirm on the official portal.
+
+
+
