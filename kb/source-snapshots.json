@@ -94,5 +94,17 @@
   "length": 2681627,
   "checked": "2026-12-21",
   "how": "fetch"
+ },
+ "bhc_guide": {
+  "hash": "f8ab873b53f8249d",
+  "length": 471862,
+  "checked": "2026-12-28",
+  "how": "fetch"
+ },
+ "unb_renew": {
+  "hash": "d5e97ea001a5d78b",
+  "length": 9856,
+  "checked": "2026-12-28",
+  "how": "fetch"
  }
 }
